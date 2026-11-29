@@ -12,7 +12,7 @@
 //   label      what that documentation set is called in the docs' sidebar
 //              and contents page; a driver's is "<language> driver" by default
 //   kubernetes official ways to run it on Kubernetes
-//   performance  Turborel's forks of standard benchmark tools
+//   testing      Turborel's forks of standard benchmark and test tools
 //   community  drivers and tools written by others. Wrote one? Add it here
 //              and open a pull request:
 //                { language: "Elixir", name: "turborel_ex",
@@ -45,9 +45,10 @@ export default {
     { name: "Operator", label: "Kubernetes operator", repo: "turborel/turborel-operator", url: gh("turborel-operator"), docs: "kubernetes/operator", description: "A Kubernetes operator for running Turborel." },
   ],
 
-  performance: [
+  testing: [
     { name: "sysbench", repo: "turborel/sysbench", url: gh("sysbench"), description: "Scriptable database and system benchmarks, with OLTP read and write workloads, run against Turborel." },
     { name: "HammerDB", repo: "turborel/HammerDB", url: gh("HammerDB"), description: "The industry-standard TPROC-C and TPROC-H workloads, derived from TPC-C and TPC-H, run against Turborel." },
+    { name: "Jepsen", repo: "turborel/jepsen", url: gh("jepsen"), description: "Checks that a replicated Turborel stays consistent while faults such as network partitions and crashed nodes are injected." },
   ],
 
   community: [],
