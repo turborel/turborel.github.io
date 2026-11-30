@@ -1,0 +1,115 @@
+---
+layout: base.njk
+permalink: /legal/privacy/
+section: legal
+title: Privacy Policy — Turborel
+description: What turborel.com collects when you visit it, why, who else handles it, and the choices you have. Analytics only run if you accept them.
+crumbs: [{ label: "Turborel", url: "/" }, { label: "Legal", url: "/legal/" }, { label: "Privacy Policy" }]
+---
+{%- from "legal-fill.njk" import fill, email %}
+{%- set L = site.legal %}
+<div class="wrap layout single">
+  <main id="content" class="sheet">
+    <article class="doc legal">
+      <h1 class="page-title">Privacy Policy</h1>
+      <p class="updated">Last updated {{ L.updated | longDate }}</p>
+
+      <p>This policy explains what {{ L.entity }} (&ldquo;Turborel&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) collects when you visit turborel.com, including its documentation and blog, and what we do with it.</p>
+
+      <h2 id="short-version">The short version</h2>
+      <ul>
+        <li>There are no accounts on this site, no ads, and we don&rsquo;t sell personal information.</li>
+        <li>Analytics run only if you accept them, and you can change your mind at any time.</li>
+        <li>The things this site remembers for you, such as your light or dark theme, stay in your own browser.</li>
+        <li>The Turborel software doesn&rsquo;t send us anything.</li>
+      </ul>
+
+      <h2 id="scope">What this policy covers</h2>
+      <p>It covers turborel.com and every page under it. It doesn&rsquo;t cover:</p>
+      <ul>
+        <li><strong>The Turborel software.</strong> The database, its command-line client, Studio and the drivers run on your own machines, and none of them sends us telemetry, usage statistics or crash reports. What you store in Turborel stays with you.</li>
+        <li><strong>Turborel&rsquo;s hosted services</strong>, such as cloud.turborel.com and console.turborel.com, when they open. Each will have its own privacy notice and customer agreement, a data processing agreement for customers&rsquo; data and, for health information covered by HIPAA, a Business Associate Agreement (<a href="#health-information">Health information</a>).</li>
+        <li><strong>Other sites we link to</strong>, such as GitHub, Discord, X, LinkedIn, Reddit, YouTube and Facebook. Their own policies apply there.</li>
+      </ul>
+
+      <h2 id="what-we-collect">What we collect, and why</h2>
+
+      <h3 id="hosting">When you open a page</h3>
+      <p>The site is hosted on GitHub Pages. As with any web server, GitHub receives your IP address, your browser&rsquo;s details and the address of the page you asked for, and may keep these in logs to run and protect its service. We don&rsquo;t receive those logs. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>.</p>
+
+      <h3 id="fonts">Fonts</h3>
+      <p>The site&rsquo;s typefaces load from Google Fonts, so your browser asks Google&rsquo;s servers for them, and Google receives your IP address and browser details. Google says it doesn&rsquo;t set cookies for this or use it to build profiles; see the <a href="https://developers.google.com/fonts/faq/privacy">Google Fonts privacy FAQ</a>.</p>
+
+      <h3 id="analytics">Analytics, if you accept them</h3>
+      <p>If you choose <strong>Accept</strong> in the cookie bar, the site loads Google Analytics, which tells us how many people visit, which pages they read, how they got here (the page that linked to us, or a search), and their approximate location (country and city), device type, browser, screen size and language. We use this only to see which pages help and what to improve.</p>
+      <p>Google Analytics doesn&rsquo;t store IP addresses. We&rsquo;ve turned off Google signals and advertising features, so this data isn&rsquo;t used for ads or joined with your Google account. Google holds it for us for no more than 14 months. If you choose <strong>Reject</strong>, or make no choice, Google Analytics doesn&rsquo;t load at all. See <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from sites that use its services</a>.</p>
+
+      <h3 id="newsletter">The newsletter</h3>
+      <p>If you sign up for release news, the sign-up form (a Google Form) collects your email address and anything else you choose to enter in it. We use it only to send you news about Turborel, and keep it until you ask us to remove you, which you can do at any time by writing to {{ email(L.email) }}.</p>
+
+      <h3 id="contact-us">When you write to us</h3>
+      <p>If you email us, we receive your address and whatever you send, and use them to reply. We keep the conversation as long as we need it to help you, and then delete it.</p>
+
+      <h3 id="search">Search</h3>
+      <p>The documentation&rsquo;s search runs in your browser. What you type isn&rsquo;t sent anywhere.</p>
+
+      <h2 id="cookies">Cookies and browser storage</h2>
+      <p>This site sets no cookies of its own. It keeps a few small settings in your browser&rsquo;s local storage, which never leave your device, and Google Analytics sets cookies only if you accept it.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Name</th><th>Kind</th><th>What for</th><th>Kept</th></tr></thead>
+        <tbody>
+          <tr><td><code>turborel-consent</code></td><td>Local storage</td><td>Your answer in the cookie bar, so we don&rsquo;t ask again.</td><td>Until you clear it</td></tr>
+          <tr><td><code>turborel-theme</code></td><td>Local storage</td><td>The light or dark theme you picked, if you picked one.</td><td>Until you clear it</td></tr>
+          <tr><td><code>turborel-notice-closed</code></td><td>Local storage</td><td>The notice at the top of the home page you closed.</td><td>Until you clear it</td></tr>
+          <tr><td><code>_ga</code></td><td>Cookie, Google Analytics, only if you accept</td><td>Tells one visitor&rsquo;s visits apart from another&rsquo;s.</td><td>2 years</td></tr>
+          <tr><td><code>_ga_&lt;id&gt;</code></td><td>Cookie, Google Analytics, only if you accept</td><td>Keeps track of the current visit.</td><td>2 years</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>To change your choice</strong>, use <a href="#cookies" data-consent-open>Cookie settings</a>, at the foot of every page. If you reject analytics after accepting them, the site deletes Google Analytics&rsquo; cookies. Clearing this site&rsquo;s data in your browser removes all of the above.</p>
+
+      <h2 id="legal-bases">Why we&rsquo;re allowed to</h2>
+      <p>{{ L.entity }} is a Canadian company, and handles personal information as Canada&rsquo;s privacy laws require: with your consent, for the purposes this policy names. For visitors in the European Economic Area, the UK and Switzerland, the legal bases are:</p>
+      <ul>
+        <li><strong>Analytics and the newsletter:</strong> your consent, which you can withdraw at any time.</li>
+        <li><strong>Hosting and fonts:</strong> our legitimate interest in delivering the site to you and keeping it secure.</li>
+        <li><strong>Replying to you:</strong> our legitimate interest in answering what you ask.</li>
+      </ul>
+
+      <h2 id="sharing">Who else handles it</h2>
+      <p>Only the service providers named above: GitHub, which hosts the site, and Google, which serves the fonts, runs the analytics and holds the newsletter&rsquo;s sign-ups. They handle it on our behalf or under their own policies as described. We don&rsquo;t sell personal information or share it for advertising. We disclose information to authorities only when the law requires it.</p>
+
+      <h2 id="transfers">International transfers</h2>
+      <p>We&rsquo;re based in Canada, and GitHub and Google process data in the United States and elsewhere, so your information may be handled outside the country you live in, where its laws may differ. Both are certified under the EU&ndash;U.S. Data Privacy Framework, with its UK extension and the Swiss&ndash;U.S. framework, and use the European Commission&rsquo;s Standard Contractual Clauses where needed.</p>
+
+      <h2 id="your-rights">Your rights</h2>
+      <p>Depending on where you live, you may have the right to:</p>
+      <ul>
+        <li>know what we hold about you and get a copy of it;</li>
+        <li>have it corrected or deleted;</li>
+        <li>object to or restrict how we use it, and withdraw your consent;</li>
+        <li>receive it in a portable form;</li>
+        <li>complain to your data protection authority.</li>
+      </ul>
+      <p>In Canada, the <em>Personal Information Protection and Electronic Documents Act</em> (PIPEDA) and, in Quebec, Law 25 give you the rights to access and correct your personal information and to withdraw your consent, and you can complain to the <a href="https://www.priv.gc.ca/">Office of the Privacy Commissioner of Canada</a> or, in Quebec, the Commission d&rsquo;acc&egrave;s &agrave; l&rsquo;information.</p>
+      <p>Residents of California and other U.S. states with privacy laws have the rights to know, correct and delete personal information, and to opt out of its sale or sharing for advertising, which we don&rsquo;t do. We won&rsquo;t treat you differently for using any of these rights.</p>
+      <p>To use them, write to {{ email(L.email) }}. We&rsquo;ll answer within one month. Most of what this site keeps about you is in your own browser, where you can delete it yourself.</p>
+
+      <h2 id="health-information">Health information</h2>
+      <p>This website, the newsletter, our email and community channels (GitHub, Discord and the others) aren&rsquo;t meant for health information. Please don&rsquo;t send protected health information (PHI) through them.</p>
+      <p>Turborel&rsquo;s hosted services for health data will be offered under a Business Associate Agreement, as HIPAA requires, along with their own terms. Until a Business Associate Agreement is signed with us, don&rsquo;t send us PHI by any means.</p>
+
+      <h2 id="children">Children</h2>
+      <p>This site isn&rsquo;t directed at children under 16, and we don&rsquo;t knowingly collect their personal information. If you think a child has given us some, write to us and we&rsquo;ll delete it.</p>
+
+      <h2 id="security">Security</h2>
+      <p>The site is served only over HTTPS, and we collect as little as we can. No method of sending or storing information is completely secure, but we take care to protect what we hold. To report a vulnerability, see the <a href="https://github.com/turborel/turborel/blob/main/SECURITY.md">security policy</a>.</p>
+
+      <h2 id="changes">Changes to this policy</h2>
+      <p>When this policy changes, we&rsquo;ll update the date at the top. If a change is significant, such as a new kind of data or a new service provider, we&rsquo;ll say so on this page and ask for your consent again where it&rsquo;s needed.</p>
+
+      <h2 id="contact">Contact</h2>
+      <p>Write to us with any question or request about this policy. It goes to Turborel&rsquo;s Privacy Officer, who is responsible for how we handle personal information.</p>
+      <p>{{ L.entity }}<br>{{ fill(L.address, "postal address") }}<br>{{ email(L.email) }}</p>
+    </article>
+  </main>
+</div>

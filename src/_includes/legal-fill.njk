@@ -1,0 +1,4 @@
+{#- fill(value, what): the value from site.legal, or a highlighted gap
+    naming what is missing, until it is filled in. -#}
+{% macro fill(value, what) %}{% if value %}{{ value }}{% else %}<mark class="todo">[{{ what }}]</mark>{% endif %}{% endmacro %}
+{% macro email(value) %}{% if value %}<a href="mailto:{{ value }}">{{ value }}</a>{% else %}<mark class="todo">[contact email]</mark>{% endif %}{% endmacro %}

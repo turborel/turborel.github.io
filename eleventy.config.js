@@ -7,6 +7,10 @@ import { icon, shareTargets, socialLinks } from "./lib/icons.js";
 import site from "./src/_data/site.js";
 
 export default function (eleventyConfig) {
+  // The privacy policy and terms take the company's details from site.legal.
+  const missing = Object.entries(site.legal || {}).filter(([, v]) => !v).map(([k]) => k);
+  if (missing.length) console.warn(`[legal] site.legal is missing ${missing.join(", ")}: the privacy policy and terms show a gap for each.`);
+
   // Blog posts use the same renderer as the docs: same highlighting, same ¶ links.
   eleventyConfig.setLibrary("md", createMarkdown());
 

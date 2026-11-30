@@ -1,0 +1,64 @@
+---
+layout: base.njk
+permalink: /legal/terms/
+section: legal
+title: Terms of Use — Turborel
+description: The terms for using turborel.com, its documentation and blog. The Turborel software is under its own open-source license.
+crumbs: [{ label: "Turborel", url: "/" }, { label: "Legal", url: "/legal/" }, { label: "Terms of Use" }]
+---
+{%- from "legal-fill.njk" import fill, email %}
+{%- set L = site.legal %}
+<div class="wrap layout single">
+  <main id="content" class="sheet">
+    <article class="doc legal">
+      <h1 class="page-title">Terms of Use</h1>
+      <p class="updated">Last updated {{ L.updated | longDate }}</p>
+
+      <p>These terms cover your use of turborel.com, including its documentation and blog (the &ldquo;site&rdquo;), run by {{ L.entity }} (&ldquo;Turborel&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;). By using the site you agree to them. If you don&rsquo;t agree, please don&rsquo;t use it.</p>
+
+      <h2 id="software">The software has its own license</h2>
+      <p>Turborel, its command-line client, Studio, the drivers and our other tools are open source. Your use of them is governed by their licenses, the <a href="https://github.com/turborel/turborel/blob/main/LICENSE">BSD-2-Clause Plus Patent License</a> unless a repository says otherwise, not by these terms.</p>
+      <p>Turborel&rsquo;s hosted services, such as cloud.turborel.com and console.turborel.com, will have their own customer agreement when they open. These terms don&rsquo;t cover them.</p>
+
+      <h2 id="content">Content on the site</h2>
+      <ul>
+        <li><strong>Documentation</strong> comes from the Turborel repositories on GitHub, under the same license as the code in each.</li>
+        <li><strong>The site&rsquo;s own source</strong> is published in <a href="https://github.com/turborel/turborel.github.io">turborel/turborel.github.io</a>, under the license in that repository.</li>
+        <li><strong>Blog posts, artwork and everything else</strong> are &copy; {{ L.entity }} or their authors unless they say otherwise. You may quote from them with a link back.</li>
+      </ul>
+
+      <h2 id="trademarks">Name and logos</h2>
+      <p>&ldquo;Turborel&rdquo;, the Turborel logo and the mascot are trademarks of {{ L.entity }}, and the open-source licenses don&rsquo;t grant rights to them. The <a href="https://github.com/turborel/turborel/blob/main/TRADEMARK.md">trademark policy</a> says how you may use them, for example to refer to Turborel or to say your project works with it.</p>
+
+      <h2 id="acceptable-use">Using the site</h2>
+      <p>Please don&rsquo;t:</p>
+      <ul>
+        <li>try to break into, disrupt or overload the site or the systems behind it;</li>
+        <li>use the site to break the law or infringe anyone&rsquo;s rights;</li>
+        <li>suggest that we endorse you or your product when we don&rsquo;t.</li>
+      </ul>
+      <p>If you find a security problem, please report it as the <a href="https://github.com/turborel/turborel/blob/main/SECURITY.md">security policy</a> describes, rather than testing it on the site.</p>
+
+      <h2 id="contributions">Contributions</h2>
+      <p>Contributions to Turborel&rsquo;s repositories, this site&rsquo;s included, are made through GitHub under the Contributor License Agreement, which each pull request asks you to sign once.</p>
+
+      <h2 id="links">Other sites</h2>
+      <p>The site links to sites we don&rsquo;t control, such as GitHub, Discord and social networks. We aren&rsquo;t responsible for their content or practices, and their own terms apply there.</p>
+
+      <h2 id="no-warranty">No warranty</h2>
+      <p>The site and its content are provided &ldquo;as is&rdquo;, without warranties of any kind, express or implied, including fitness for a particular purpose and non-infringement. Turborel is in active development, and the documentation may be incomplete, out of date or wrong. Check it before relying on it, especially for anything important.</p>
+
+      <h2 id="liability">Limitation of liability</h2>
+      <p>To the extent the law allows, {{ L.entity }} isn&rsquo;t liable for any indirect, incidental, special, consequential or punitive damages, or for lost profits, data or goodwill, arising from your use of the site. Our total liability for any claim about the site is limited to one hundred Canadian dollars (CAD 100). Some places don&rsquo;t allow these limits, so they may not all apply to you.</p>
+
+      <h2 id="changes">Changes</h2>
+      <p>We may change these terms. When we do, we&rsquo;ll update the date at the top, and the new terms apply from then on. If you keep using the site, you accept them.</p>
+
+      <h2 id="law">Governing law</h2>
+      <p>These terms are governed by the laws of {{ fill(L.governingLaw, "province, and the federal laws of Canada that apply there") }}, and any dispute about them goes to the courts of that province, unless the law where you live gives you the right to bring it elsewhere.</p>
+
+      <h2 id="contact">Contact</h2>
+      <p>{{ L.entity }}<br>{{ fill(L.address, "postal address") }}<br>{{ email(L.email) }}</p>
+    </article>
+  </main>
+</div>

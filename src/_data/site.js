@@ -27,7 +27,19 @@ export default {
     id: "in-alpha",
     text: "Alpha in progress ⭐ Star the repo to stay in the loop.",
   },
-  analytics: "G-XDW3XF90B8", // Google Analytics, as on the home page; "" to drop it
+  // Google Analytics: loaded only after a reader accepts it in the consent
+  // bar (src/_includes/consent.njk). "" drops it, and the bar with it.
+  analytics: "G-XDW3XF90B8",
+  // For the privacy policy and terms (src/legal/). Fill these in before
+  // publishing: an empty one shows as a highlighted gap on the page and
+  // warns in the build.
+  legal: {
+    entity: "Turborel Inc.", // the legal name of the company, a Canadian federal corporation
+    email: "hello@turborel.com", // where privacy and legal requests go
+    address: "1163 Mathews Ave, Sarnia, ON N7V 3T7, Canada", // the company's postal address
+    governingLaw: "the Province of Ontario and the federal laws of Canada that apply there", // a federal (CBCA) corporation, under Ontario law
+    updated: "2026-11-29", // the policies' "Last updated" date; change it with them
+  },
   author: "Turborel contributors",
   // The copyright holder (as in the Turborel repo's LICENSE) and owner of
   // the name and logos; shown in every page's footer.

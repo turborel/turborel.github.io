@@ -32,8 +32,6 @@
 {% include "theme-head.njk" %}
 {% for block in extraHead or [] %}{{ block | safe }}
 {% endfor %}{% if jsonld %}<script type="application/ld+json">{{ jsonld | jsonld | safe }}</script>
-{% endif %}{% if site.analytics %}<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.analytics }}"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','{{ site.analytics }}');</script>
 {% endif %}</head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -80,6 +78,8 @@
   <p>© {{ site.year }} {{ site.company }}</p>
   {%- endif %}
   {% if footerNote %}<p>{{ footerNote | safe }}</p>{% endif %}
+  {% include "legal-links.njk" %}
 </footer>
+{% include "consent.njk" %}
 </body>
 </html>

@@ -1,0 +1,37 @@
+---
+layout: base.njk
+permalink: /legal/
+section: legal
+title: Legal — Turborel
+description: Turborel's privacy policy, the terms for this site, and the licenses and policies of the Turborel software.
+crumbs: [{ label: "Turborel", url: "/" }, { label: "Legal" }]
+---
+{#- The hosted services' documents (customer agreement, data processing
+    agreement, Business Associate Agreement, subprocessors) go here too
+    when cloud.turborel.com and console.turborel.com open. -#}
+{%- set L = site.legal %}
+<div class="wrap layout single">
+  <main id="content" class="sheet">
+    <article class="doc legal">
+      <h1 class="page-title">Legal</h1>
+      <p class="lede">The policies for this site, and for the Turborel software, from {{ L.entity }}.</p>
+
+      <h2 id="this-site">This site</h2>
+      <ul>
+        <li><a href="/legal/privacy/">Privacy Policy</a>: what turborel.com collects, why, and your choices.{% if site.analytics %} Change your cookie choice with <a href="/legal/privacy/#cookies" data-consent-open>Cookie settings</a>.{% endif %}</li>
+        <li><a href="/legal/terms/">Terms of Use</a>: the terms for using turborel.com, its documentation and blog.</li>
+      </ul>
+
+      <h2 id="the-software">The software</h2>
+      <ul>
+        <li><a href="https://github.com/turborel/turborel/blob/main/LICENSE">License</a>: Turborel is open source under the BSD-2-Clause Plus Patent License.</li>
+        <li><a href="https://github.com/turborel/turborel/blob/main/TRADEMARK.md">Trademark policy</a>: how you may use the name Turborel and its logos.</li>
+        <li><a href="https://github.com/turborel/turborel/blob/main/SECURITY.md">Security policy</a>: how to report a vulnerability.</li>
+        <li><a href="https://github.com/turborel/turborel/blob/main/CLA.md">Contributor License Agreement</a>: what contributors agree to.</li>
+      </ul>
+
+      <h2 id="hosted-services">Hosted services</h2>
+      <p>When Turborel&rsquo;s hosted services open, their customer agreement, data processing agreement, Business Associate Agreement and list of subprocessors will be published here.</p>
+    </article>
+  </main>
+</div>

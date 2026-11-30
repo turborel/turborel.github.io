@@ -26,14 +26,6 @@ eleventyExcludeFromCollections: true
     <meta name="theme-color" content="#5C282B" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#120D0E" media="(prefers-color-scheme: dark)">
     <link rel="alternate" type="application/atom+xml" title="The Turborel blog" href="/blog/feed.xml">
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XDW3XF90B8"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-    
-      gtag('config', 'G-XDW3XF90B8');
-    </script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Work+Sans:ital,wght@0,100..900;1,100..900&family=IBM+Plex+Mono:wght@400;600&display=swap');
         
@@ -651,6 +643,10 @@ eleventyExcludeFromCollections: true
         .footer a:hover {
             color: #FFFFFF;
             text-decoration: underline;
+        }
+
+        .footer .legal-links {
+            margin-top: 4px;
         }
 
         /* the project's accounts, as in site.css */
@@ -1470,7 +1466,9 @@ eleventyExcludeFromCollections: true
         <footer class="footer">
             {% include "social-links.njk" %}
             <p>&copy; {{ site.year }} {{ site.company }}</p>
+            {% include "legal-links.njk" %}
         </footer>
     </div>
+    {% include "consent.njk" %}
 </body>
 </html>
