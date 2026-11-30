@@ -669,6 +669,18 @@ eleventyExcludeFromCollections: true
             display: block;
         }
 
+        /* ---- the first screen: the cover and the introduction fill the
+           window below the header, so "What's inside" starts below the
+           fold. --above is the height above it (notice, header), set by
+           the script after it; 64px without JavaScript. */
+        .fold {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: calc(100vh - var(--above, 64px));
+            min-height: calc(100svh - var(--above, 64px));
+        }
+
         /* ---- cover: tagline and the still life ------------------------ */
         .cover {
             display: grid;
@@ -1143,6 +1155,7 @@ eleventyExcludeFromCollections: true
     </header>
     <div class="container">
         <main>
+            <div class="fold">
             <section class="cover">
                 <div class="cover-text">
                     <h2 class="tagline">Relational Is <em>Back</em>, and It Brought Everything You Need to Build</h2>
@@ -1209,6 +1222,24 @@ eleventyExcludeFromCollections: true
                     <p class="lic">Open source under the <a target="_blank" href="https://github.com/turborel/turborel/blob/main/LICENSE">BSD-2-Clause Plus Patent License</a>.</p>
                 </div>
             </div>
+            </div>
+            <script>
+            // How much sits above the first screen (the notice, the header), so
+            // it fills exactly what's left of the window. Again on resize and
+            // when the notice is closed.
+            (function () {
+                var fold = document.currentScript.previousElementSibling;
+                function measure() {
+                    var top = fold.getBoundingClientRect().top + (window.scrollY || 0);
+                    fold.style.setProperty("--above", Math.round(top) + "px");
+                }
+                measure();
+                window.addEventListener("resize", measure, { passive: true });
+                window.addEventListener("load", measure);
+                var notice = document.querySelector(".notice-close");
+                if (notice) notice.addEventListener("click", function () { setTimeout(measure, 0); });
+            })();
+            </script>
 
             {#- Features (src/_data/features.js): the names run as one line of
                 type; pick one and the card shows its text. Without JavaScript

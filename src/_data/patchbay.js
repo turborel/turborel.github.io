@@ -35,7 +35,7 @@ function cylinder(x, y, top, pid) {
 
 function entries() {
   return [
-    { label: ecosystem.builtin.language, sub: "built in", url: ecosystem.builtin.url, native: true },
+    { label: ecosystem.builtin.language, sub: "", url: ecosystem.builtin.url, native: true },
     ...ecosystem.official.map((d) => ({ label: d.language, url: docsUrl(d) })),
   ].map((d, i) => ({ ...d, color: d.native ? "#FFFFFF" : COLORS[(i - 1) % COLORS.length] }));
 }
