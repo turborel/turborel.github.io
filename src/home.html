@@ -226,17 +226,18 @@ eleventyExcludeFromCollections: true
             opacity: 0.75;
         }
 
+        /* a hovered or focused name takes its cable's colour (--c, from
+           src/_data/patchbay.js), the cable lights up with it */
         .bay .jack:hover .lang,
         .bay .jack:hover .tool,
         .bay .jack:focus-visible .lang,
         .bay .jack:focus-visible .tool {
-            fill: #F4B08A;
-            text-decoration: underline;
+            fill: var(--c, #F4B08A);
         }
 
         .bay .jack:focus-visible .socket,
         .bay .jack:focus-visible .screen {
-            stroke: #F4B08A;
+            stroke: var(--c, #F4B08A);
             stroke-width: 3;
         }
 
@@ -1432,14 +1433,14 @@ eleventyExcludeFromCollections: true
                         <g class="node{% if loop.index0 not in patchbay.live %} off{% endif %}">{{ patchbay.cylinder(s[0], s[1], "#E58A5C" if loop.index0 % 2 else "#F4B08A", pid) | safe }}</g>
                         {%- endfor %}
                     </g>
-                    <a class="jack" href="{{ patchbay.cliUrl }}" data-i="cli">
+                    <a class="jack" href="{{ patchbay.cliUrl }}" data-i="cli" style="--c: {{ patchbay.colors.cli }}">
                         <g transform="translate({{ L.cli.x }} {{ L.cli.y }})">
                             <image href="/assets/suite/turborel-cli.svg" x="14" y="-14" width="92" height="92"/>
                             <rect class="screen" x="18" y="-10" width="84" height="84" rx="20" fill="none"/>
                         </g>
                         <text class="tool" x="{{ L.cli.lx }}" y="{{ L.cli.ly }}" text-anchor="{{ L.cli.anchor }}">CLI</text><text class="sub" x="{{ L.cli.lx }}" y="{{ L.cli.ly + (26 if L.tall else 20) }}" text-anchor="{{ L.cli.anchor }}">Comes with the server</text>
                     </a>
-                    <a class="jack" href="{{ patchbay.studioUrl }}" data-i="studio">
+                    <a class="jack" href="{{ patchbay.studioUrl }}" data-i="studio" style="--c: {{ patchbay.colors.studio }}">
                         <g transform="translate({{ L.studio.x }} {{ L.studio.y }})">
                             <image href="/assets/suite/turborel-studio.svg" x="14" y="-14" width="92" height="92"/>
                             <rect class="screen" x="18" y="-10" width="84" height="84" rx="20" fill="none"/>
@@ -1447,7 +1448,7 @@ eleventyExcludeFromCollections: true
                         <text class="tool" x="{{ L.studio.lx }}" y="{{ L.studio.ly }}" text-anchor="{{ L.studio.anchor }}">Studio</text><text class="sub" x="{{ L.studio.lx }}" y="{{ L.studio.ly + (26 if L.tall else 20) }}" text-anchor="{{ L.studio.anchor }}"><tspan>Query, model, tune, administer </tspan><tspan x="{{ L.studio.lx }}" dy="{{ 20 if L.tall else 15 }}">Turborel from one desktop app</tspan></text>
                     </a>
                     {%- for j in L.jacks %}
-                    <a class="jack" href="{{ j.url }}" data-i="{{ loop.index0 }}">
+                    <a class="jack" href="{{ j.url }}" data-i="{{ loop.index0 }}" style="--c: {{ j.color }}">
                         <circle class="socket" cx="{{ j.x }}" cy="{{ j.y }}" r="{{ L.sock }}"/>
                         <circle cx="{{ j.x }}" cy="{{ j.y }}" r="{{ L.sock * 0.4 }}" fill="{{ j.color }}"/>
                         <text class="lang" x="{{ j.tx }}" y="{{ j.ty }}" text-anchor="{{ j.anchor }}">{{ j.label }}</text>
