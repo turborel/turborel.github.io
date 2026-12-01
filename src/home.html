@@ -6,6 +6,7 @@ eleventyExcludeFromCollections: true
 <html lang="en">
 <head>
     {% include "theme-head.njk" %}
+    <script>document.documentElement.classList.add("fx-js");</script>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Turborel - Open-source relational database</title>
@@ -140,7 +141,7 @@ eleventyExcludeFromCollections: true
         }
 
         .connect h2 em {
-            color: #F4B08A;
+            color: #FFFFFF;
         }
 
         .connect .lede {
@@ -330,7 +331,7 @@ eleventyExcludeFromCollections: true
         }
 
         .features h2 em {
-            color: #F4B08A;
+            color: #FFFFFF;
         }
 
         .features-grid {
@@ -712,7 +713,72 @@ eleventyExcludeFromCollections: true
 
         .cover .tagline em {
             font-style: italic;
-            color: #F4B08A;
+            color: #FFFFFF;
+        }
+
+        /* ---- confetti: a few of the still life's shapes around each accent
+           word (src/_data/confetti.js), which burst out of it the first time
+           it comes into view ("Back" as the page opens) and drift out a
+           little on hover. Until the script has run they wait unseen
+           (.fx-js, set in the head); without JavaScript, or with reduced
+           motion, they simply sit in place. */
+        em.fx {
+            position: relative;
+            display: inline-block; /* margins (in its style) make room for the shapes */
+        }
+
+        .fx-glue {
+            white-space: nowrap; /* "Back," stays together */
+        }
+
+        em.fx i {
+            position: absolute;
+            display: block;
+            pointer-events: none;
+            width: var(--w);
+            height: var(--h);
+            left: var(--l, auto);
+            right: var(--r, auto);
+            top: var(--t, auto);
+            bottom: var(--b, auto);
+            rotate: var(--rot, 0deg);
+        }
+
+        em.fx i svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+            transition: translate 0.45s cubic-bezier(.3, 0, .2, 1);
+        }
+
+        em.fx:hover i svg {
+            translate: var(--hx, 0) var(--hy, 0);
+        }
+
+        .fx-js em.fx i {
+            opacity: 0;
+        }
+
+        .fx-js em.fx.on i {
+            opacity: 1;
+            animation: fx-burst 0.62s cubic-bezier(.2, 1.25, .35, 1) backwards;
+            animation-delay: calc(var(--n) * 0.07s);
+        }
+
+        @keyframes fx-burst {
+            from { opacity: 0; translate: var(--fx) var(--fy); scale: 0.2; }
+            40% { opacity: 1; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .fx-js em.fx i { opacity: 1; }
+            .fx-js em.fx.on i { animation: none; }
+            em.fx i svg { transition: none; }
+        }
+
+        @media print {
+            em.fx i { display: none; }
         }
 
         /* the still life: Memphis-style shapes around a database cylinder.
@@ -755,7 +821,48 @@ eleventyExcludeFromCollections: true
             color: #8A2600;
         }
 
+        /* site.notice.url: the whole bar is the link (its ::after covers
+           it), all but the close button, which sits above it */
+        .notice a.notice-link {
+            margin: 0;
+            color: inherit;
+            font-weight: inherit;
+            white-space: normal;
+            text-decoration: none;
+        }
+
+        .notice a.notice-link::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+        }
+
+        /* on hover a linked bar takes site.notice.hover (hoverDark in the
+           dark theme); "" there, and it keeps its own colour */
+        .notice:has(a.notice-link) {
+            transition: background-color 0.2s;
+        }
+
+        .notice:has(a.notice-link:hover) {
+            background-color: var(--notice-hover, #F7EDE6);
+        }
+
+        .notice:hover a.notice-link {
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .notice a.notice-link:focus-visible {
+            outline: none;
+        }
+
+        .notice a.notice-link:focus-visible::after {
+            outline: 2px solid #BB3400;
+            outline-offset: -3px;
+        }
+
         .notice-close {
+            z-index: 1;
             position: absolute;
             top: 50%;
             right: 10px;
@@ -1098,6 +1205,10 @@ eleventyExcludeFromCollections: true
                 color: #EADBD3;
             }
 
+            :where(:root[data-theme="dark"]) .notice:has(a.notice-link:hover) {
+                background-color: var(--notice-hover-dark, #2A2021);
+            }
+
             :where(:root[data-theme="dark"]) .notice a {
                 color: #F4B08A;
             }
@@ -1118,8 +1229,8 @@ eleventyExcludeFromCollections: true
 </head>
 <body>
     {%- if site.notice and site.notice.text %}
-    <div class="notice" role="region" aria-label="Notice" data-notice="{{ site.notice.id }}">
-        <span>{{ site.notice.text }}</span>{% if site.notice.link %}<a href="{{ site.notice.link }}">{{ site.notice.linkText or "Read more" }} &rarr;</a>{% endif %}
+    <div class="notice" role="region" aria-label="Notice" data-notice="{{ site.notice.id }}"{% if site.notice.url %} style="{% if site.notice.hover %}--notice-hover: {{ site.notice.hover }};{% endif %}{% if site.notice.hoverDark %} --notice-hover-dark: {{ site.notice.hoverDark }};{% endif %}"{% endif %}>
+        {% if site.notice.url %}<a class="notice-link" href="{{ site.notice.url }}">{{ site.notice.text }}</a>{% else %}<span>{{ site.notice.text }}</span>{% endif %}{% if site.notice.link %}<a href="{{ site.notice.link }}">{{ site.notice.linkText or "Read more" }} &rarr;</a>{% endif %}
         <button class="notice-close" type="button" aria-label="Close this notice" hidden>&times;</button>
     </div>
     <script>
@@ -1158,7 +1269,7 @@ eleventyExcludeFromCollections: true
             <div class="fold">
             <section class="cover">
                 <div class="cover-text">
-                    <h2 class="tagline">Relational Is <em>Back</em>, and It Brought Everything You Need to Build</h2>
+                    <h2 class="tagline">Relational Is <span class="fx-glue"><em class="fx" data-fx="load" style="{{ confetti.back.style }}">Back{%- for p in confetti.back.pieces %}<i aria-hidden="true" style="{{ p.style }}">{{ p.svg | safe }}</i>{%- endfor %}</em>,</span> and It Brought Everything You Need to Build</h2>
                     <p class="subline">Tables, graphs, vectors, JSON, XML, geospatial and full-text search. One database, embedded or distributed.</p>
                 </div>
 
@@ -1245,7 +1356,7 @@ eleventyExcludeFromCollections: true
                 type; pick one and the card shows its text. Without JavaScript
                 the card simply lists them all. #}
             <section class="features" aria-labelledby="home-features">
-                <h2 id="home-features">What&rsquo;s <em>inside</em></h2>
+                <h2 id="home-features">What&rsquo;s <em class="fx" data-fx="view" style="{{ confetti.inside.style }}">inside{%- for p in confetti.inside.pieces %}<i aria-hidden="true" style="{{ p.style }}">{{ p.svg | safe }}</i>{%- endfor %}</em></h2>
                 <div class="features-grid">
                     <div class="feature-names" role="tablist" aria-label="Features" hidden>
                         {%- for f in features %}
@@ -1299,7 +1410,7 @@ eleventyExcludeFromCollections: true
                 between them. Two layouts (src/_data/patchbay.js): wide, and a
                 tall one for phones and tablets. #}
             <section class="connect" aria-labelledby="home-connect">
-                <h2 id="home-connect">Connect it to <em>your</em> stack</h2>
+                <h2 id="home-connect">Connect it to <em class="fx" data-fx="view" style="{{ confetti.your.style }}">your{%- for p in confetti.your.pieces %}<i aria-hidden="true" style="{{ p.style }}">{{ p.svg | safe }}</i>{%- endfor %}</em> stack</h2>
                 <p class="lede">Use it from Rust, where it&rsquo;s built in, or from {{ (["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"])[ecosystem.official.length] or ecosystem.official.length }} other languages with official drivers released alongside the server.</p>
                 {%- for L in patchbay.layouts %}
                 <svg class="bay {{ 'tall' if L.tall else 'wide' }}" viewBox="{{ L.viewBox }}" role="group" aria-label="Rust, the official drivers, the CLI and Studio, wired to Turborel">
@@ -1500,6 +1611,23 @@ eleventyExcludeFromCollections: true
             {% include "legal-links.njk" %}
         </footer>
     </div>
+    <script>
+    // Confetti (em.fx): "Back" bursts as the page opens, the others once,
+    // the first time each is well into view.
+    (function () {
+        function fire(w) { w.classList.add("on"); }
+        var later = [];
+        [].forEach.call(document.querySelectorAll("em.fx"), function (w) {
+            if (w.getAttribute("data-fx") === "load") requestAnimationFrame(function () { fire(w); });
+            else later.push(w);
+        });
+        if (!("IntersectionObserver" in window)) { later.forEach(fire); return; }
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) { if (e.isIntersecting) { fire(e.target); io.unobserve(e.target); } });
+        }, { rootMargin: "0px 0px -20% 0px" });
+        later.forEach(function (w) { io.observe(w); });
+    })();
+    </script>
     {% include "consent.njk" %}
 </body>
 </html>

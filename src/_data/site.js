@@ -22,10 +22,15 @@ export default {
   },
   // The bar across the top of the home page. Readers can close it; give a
   // new notice a new id and it shows again, even to those who closed the
-  // last one. text: "" hides it.
+  // last one. text: "" hides it. url: the whole bar links there, and
+  // hover / hoverDark colour it while the pointer is on it (light and dark
+  // themes; "" keeps it as it is). Without a url there's no hover colour.
   notice: {
-    id: "in-alpha",
-    text: "Alpha in progress ⭐ Star the repo to stay in the loop.",
+    id: "star-repos",
+    text: "Like what we’re building? Give our repos a ⭐ on GitHub.",
+    url: "https://github.com/turborel",
+    hover: "#FCEFC4", // pale star yellow
+    hoverDark: "#3B3020",
   },
   // Google Analytics: loaded only after a reader accepts it in the consent
   // bar (src/_includes/consent.njk). "" drops it, and the bar with it.
