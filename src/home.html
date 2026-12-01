@@ -112,7 +112,6 @@ eleventyExcludeFromCollections: true
             padding-top: 12px;
             border-top: 1px solid rgba(241, 221, 210, 0.22);
             font-size: 17px;
-            font-style: italic;
         }
 
         .entry a {
@@ -148,7 +147,6 @@ eleventyExcludeFromCollections: true
             margin: 0 0 12px;
             max-width: 60ch;
             font-family: "EB Garamond", serif;
-            font-style: italic;
             font-size: 20px;
             line-height: 1.45;
         }
@@ -287,7 +285,7 @@ eleventyExcludeFromCollections: true
         .connect .more {
             margin: 8px 0 0;
             text-align: center;
-            font-size: 15px;
+            font-size: 14px; /* as the blog's and releases' "All posts »" links */
         }
 
         .connect .more a {
@@ -705,7 +703,6 @@ eleventyExcludeFromCollections: true
         .cover .subline {
             margin: 18px 0 0;
             font-family: "EB Garamond", serif;
-            font-style: italic;
             font-size: clamp(20px, 2.2vw, 24px);
             line-height: 1.35;
             color: #F1DDD2;
@@ -719,9 +716,10 @@ eleventyExcludeFromCollections: true
         /* ---- confetti: a few of the still life's shapes around each accent
            word (src/_data/confetti.js), which burst out of it the first time
            it comes into view ("Back" as the page opens) and drift out a
-           little on hover. Until the script has run they wait unseen
-           (.fx-js, set in the head); without JavaScript, or with reduced
-           motion, they simply sit in place. */
+           little on hover. Until then they wait unseen (.fx-js, set in the
+           head), so none peek in from below the fold; with reduced motion
+           they appear without moving, and without JavaScript they simply
+           sit in place. */
         em.fx {
             position: relative;
             display: inline-block; /* margins (in its style) make room for the shapes */
@@ -772,8 +770,7 @@ eleventyExcludeFromCollections: true
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .fx-js em.fx i { opacity: 1; }
-            .fx-js em.fx.on i { animation: none; }
+            .fx-js em.fx.on i { animation: none; } /* they appear in place, no burst */
             em.fx i svg { transition: none; }
         }
 
@@ -1442,7 +1439,7 @@ eleventyExcludeFromCollections: true
                             <rect x="12" y="11" width="96" height="46" rx="4" fill="#2A1A1B"/>
                             <rect x="20" y="39" width="13" height="12" fill="#F4B08A"/><rect x="38" y="29" width="13" height="22" fill="#E58A5C"/><rect x="56" y="19" width="13" height="32" fill="#F1DDD2"/><circle cx="90" cy="35" r="11" fill="none" stroke="#F4B08A" stroke-width="4.5" stroke-dasharray="42 30"/>
                         </g>
-                        <text class="tool" x="{{ L.studio.lx }}" y="{{ L.studio.ly }}" text-anchor="{{ L.studio.anchor }}">Studio</text><text class="sub" x="{{ L.studio.lx }}" y="{{ L.studio.ly + (26 if L.tall else 20) }}" text-anchor="{{ L.studio.anchor }}"><tspan>Query, model, tune, administer</tspan><tspan x="{{ L.studio.lx }}" dy="{{ 26 if L.tall else 20 }}">Turborel from one desktop app.</tspan></text>
+                        <text class="tool" x="{{ L.studio.lx }}" y="{{ L.studio.ly }}" text-anchor="{{ L.studio.anchor }}">Studio</text><text class="sub" x="{{ L.studio.lx }}" y="{{ L.studio.ly + (26 if L.tall else 20) }}" text-anchor="{{ L.studio.anchor }}"><tspan>Query, model, tune, administer </tspan><tspan x="{{ L.studio.lx }}" dy="{{ 20 if L.tall else 15 }}">Turborel from one desktop app</tspan></text>
                     </a>
                     {%- for j in L.jacks %}
                     <a class="jack" href="{{ j.url }}" data-i="{{ loop.index0 }}">
