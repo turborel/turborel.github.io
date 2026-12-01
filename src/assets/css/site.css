@@ -357,6 +357,26 @@ pre.code.output { background: var(--out-bg); border-color: var(--rule); }
 .share a:hover, .share button:hover { border-color: var(--rust); color: var(--rust); text-decoration: none; }
 .share .icon { flex: none; }
 
+/* ---- brand (src/brand.njk) -------------------------------------------- */
+/* Each piece of artwork on the background it's meant for, in either theme. */
+
+.brand-kit .kit { display: inline-block; padding: 8px 16px; border: 1px solid var(--rule); border-radius: 6px; font-weight: 600; }
+.brand-kit .kit:hover { border-color: currentColor; text-decoration: none; }
+.brand-kit .assets { list-style: none; padding: 0; margin: 0 0 18px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr)); gap: 18px; }
+.brand-kit .assets-logo, .brand-kit .assets-studio-logo { grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); }
+.brand-kit .assets li { margin: 0; }
+.brand-kit .tile { display: flex; align-items: center; justify-content: center; height: 180px; padding: 24px; border: 1px solid var(--rule); border-radius: 6px; }
+.brand-kit .tile-light { background: #FBF6F2; }
+.brand-kit .tile-dark { background: var(--maroon); border-color: var(--maroon); }
+.brand-kit .tile img { max-width: 100%; max-height: 100%; width: auto; height: auto; }
+.brand-kit .assets-logo .tile img, .brand-kit .assets-studio-logo .tile img { width: 100%; }
+.brand-kit .assets-icons .tile img { height: 120px; }
+.brand-kit .assets .name { margin: 10px 0 2px; font-weight: 600; color: var(--maroon-ink); }
+.brand-kit .assets .files { margin: 0; font-size: 14px; }
+.brand-kit .swatches td { white-space: nowrap; }
+.brand-kit .swatches th[scope="row"] { background: none; font-weight: 600; }
+.brand-kit .chip { display: inline-block; vertical-align: middle; width: 22px; height: 22px; margin-right: 8px; border-radius: 4px; border: 1px solid var(--rule); }
+
 /* ---- dark mode -------------------------------------------------------- */
 /* On when <html data-theme="dark">: set before drawing by theme-head.njk,
    from the reader's choice (the sun/moon button) or else the system's.

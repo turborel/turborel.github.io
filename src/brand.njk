@@ -1,0 +1,68 @@
+---
+layout: base.njk
+permalink: /brand/
+section: brand
+title: Brand — Turborel
+description: Turborel's logos, icon, mascots and product icons as SVG and PNG, its colours, and how you may use them.
+crumbs: [{ label: "Turborel", url: "/" }, { label: "Brand" }]
+---
+{#- The press kit. The artwork, its PNG sizes and the colours are listed in
+    src/_data/brand.js; the files are in src/assets/brand/ (npm run brand
+    draws the PNGs and the zip; the colours come from site.css). The rules below follow the Turborel repo's
+    TRADEMARK.md; change them together. -#}
+{%- set base = "/assets/brand/" %}
+<div class="wrap layout single">
+  <main id="content" class="sheet">
+    <article class="doc brand-kit">
+      <h1 class="page-title">Brand</h1>
+      <p class="lede">Turborel&rsquo;s logos, icon, mascots and product icons, for articles, talks, slides and links back to Turborel.</p>
+      <p><a class="kit" href="{{ base }}{{ brand.zip }}" download>Download everything (.zip)</a></p>
+
+      {%- for g in brand.groups %}
+      <h2 id="{{ g.id }}">{{ g.title }}</h2>
+      <p>{{ g.note }}</p>
+      <ul class="assets assets-{{ g.id }}">
+        {%- for item in g.items %}
+        <li>
+          <div class="tile tile-{{ item.tile }}"><img src="{{ base }}{{ item.file }}.svg" alt="{{ item.label }}" loading="lazy"></div>
+          <p class="name">{{ item.label }}</p>
+          <p class="files"><a href="{{ base }}{{ item.file }}.svg" download>SVG</a>
+            {%- for p in item.pngs %} · <a href="{{ base }}{{ p.name }}" download>PNG {{ p.width or p.height }}{{ "w" if p.width else "h" }}</a>{% endfor %}
+            {%- for x in item.extra %} · <a href="{{ base }}{{ x }}" download>{{ x.split(".").pop() | upper }}</a>{% endfor %}</p>
+        </li>
+        {%- endfor %}
+      </ul>
+      {%- endfor %}
+
+      <h2 id="colours">Colours</h2>
+      <p>The site&rsquo;s palette in its light and dark themes, read from its stylesheet each time the site is built.</p>
+      <div class="table-wrap"><table class="swatches">
+        <thead><tr><th scope="col">Colour</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead>
+        <tbody>
+        {%- for c in brand.colors %}
+          <tr><th scope="row">{{ c.name }}</th>
+            <td><span class="chip" style="background: {{ c.light }}"></span><code>{{ c.light }}</code></td>
+            <td><span class="chip" style="background: {{ c.dark }}"></span><code>{{ c.dark }}</code></td></tr>
+        {%- endfor %}
+        </tbody>
+      </table></div>
+
+      <h2 id="usage">Using them</h2>
+      <p>&ldquo;Turborel&rdquo;, &ldquo;Turborel Studio&rdquo;, their logos, the icon, the mascots and the product icons are trademarks of {{ site.legal.entity }}, and Turborel&rsquo;s open-source license covers its code, not these. You may use them, without asking, to:</p>
+      <ul>
+        <li>refer to Turborel in articles, reviews, books, courses and talks;</li>
+        <li>say that your software uses, is built on or works with Turborel;</li>
+        <li>link back to Turborel.</li>
+      </ul>
+      <p>Use the files as they are: don&rsquo;t recolour, stretch, crop, animate or redraw them, or combine them with other marks. Leave some space around them, and pick the version that stands out against your background.</p>
+      <p>Please ask us first before:</p>
+      <ul>
+        <li>using them for anything other than referring or linking to Turborel;</li>
+        <li>putting the name or logos in the name of a product, service, company, domain or package;</li>
+        <li>suggesting that {{ site.legal.entity }} endorses or sponsors you;</li>
+        <li>distributing a modified version or fork under the Turborel name.</li>
+      </ul>
+      <p>The <a href="https://github.com/turborel/turborel/blob/main/TRADEMARK.md">trademark policy</a> has the full terms. For permission, write to <a href="mailto:{{ site.legal.email }}">{{ site.legal.email }}</a>.</p>
+    </article>
+  </main>
+</div>
