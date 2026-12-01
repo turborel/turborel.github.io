@@ -368,6 +368,9 @@ pre.code.output { background: var(--out-bg); border-color: var(--rule); }
 .brand-kit .tile { display: flex; align-items: center; justify-content: center; height: 180px; padding: 24px; border: 1px solid var(--rule); border-radius: 6px; }
 .brand-kit .tile-light { background: #FBF6F2; }
 .brand-kit .tile-dark { background: var(--maroon); border-color: var(--maroon); }
+.brand-kit .tile-round { background: var(--band); }
+.brand-kit .tile-round-dark { background: var(--maroon); border-color: var(--maroon); }
+.brand-kit .tile-round img, .brand-kit .tile-round-dark img { height: 100%; border-radius: 50%; box-shadow: 0 1px 3px rgba(0,0,0,0.18); }
 .brand-kit .tile img { max-width: 100%; max-height: 100%; width: auto; height: auto; }
 .brand-kit .assets-logo .tile img, .brand-kit .assets-studio-logo .tile img { width: 100%; }
 .brand-kit .assets-icons .tile img { height: 120px; }

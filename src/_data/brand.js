@@ -3,7 +3,8 @@
 // them (npm run brand), and the zip of it all.
 //
 // Each item: file (the SVG's name, without .svg), a label, the tile behind
-// its preview (light, for the dark artwork, or dark, for the white), the
+// its preview (light, for the dark artwork; dark, for the white; round, cropped
+// to a circle as profile pictures are, on light, or round-dark, on dark), the
 // PNGs to draw, each by width or height in pixels, and any other files
 // offered with it (extra, already in src/assets/brand/).
 
@@ -89,11 +90,19 @@ export default {
     {
       id: "icon",
       title: "Icon",
-      note: "The mark on its own, for where the full logo won’t fit. The square one is for profile pictures and app icons; platforms round or circle it themselves.",
+      note: "The mark on its own, for where the full logo won’t fit.",
       items: [
         { file: "turborel-icon", label: "Icon", tile: "light", pngs: px("turborel-icon", { h: 512 }, { h: 1024 }, { h: 2048 }) },
         { file: "turborel-icon-white", label: "Icon, white", tile: "dark", pngs: px("turborel-icon-white", { h: 512 }, { h: 1024 }, { h: 2048 }) },
-        { file: "turborel-avatar", label: "Square icon", tile: "light", pngs: px("turborel-avatar", { w: 512 }, { w: 1024 }, { w: 2048 }) },
+      ],
+    },
+    {
+      id: "avatar",
+      title: "Avatar",
+      note: "Turborel’s profile picture on GitHub, LinkedIn, X and elsewhere. Square, with the spiral inside the circle most sites crop it to. Upload the largest PNG; the site makes the smaller ones.",
+      items: [
+        { file: "turborel-avatar-dark", label: "Avatar, dark", tile: "round", pngs: px("turborel-avatar-dark", { w: 400 }, { w: 1024 }, { w: 2048 }, { w: 4096 }) },
+        { file: "turborel-avatar-light", label: "Avatar, light", tile: "round-dark", pngs: px("turborel-avatar-light", { w: 400 }, { w: 1024 }, { w: 2048 }, { w: 4096 }) },
       ],
     },
     {
