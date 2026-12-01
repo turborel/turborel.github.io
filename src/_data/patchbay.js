@@ -19,6 +19,23 @@ try {
 } catch {}
 const docsUrl = (e) => (e.docs && published.has(e.docs) ? `/docs/${e.docs}/` : e.url);
 
+// Each cable, and the dot in its socket, takes its language's brand colour,
+// lightened so it sits on the maroon with the rest of the palette. A
+// language not listed takes the next of COLORS instead.
+const BRAND = {
+  Rust: "#EDA57F", // Rust's orange
+  JavaScript: "#F5E48A", // JavaScript's yellow
+  Python: "#8DB6DC", // Python's blue
+  Go: "#86D4E8", // Go's cyan
+  Java: "#F2A866", // Java's orange
+  "C#": "#C7A0D6", // .NET's purple
+  "C++": "#86AFD6", // C++'s blue
+  C: "#B9C8DA", // C's grey-blue
+  PHP: "#AEB1DA", // PHP's lavender
+  Ruby: "#E8918C", // Ruby's red
+};
+// The CLI's and Studio's cables match their icons (src/assets/suite/).
+const TOOLS = { cli: "#93D1AB", studio: "#EBA27C" };
 const COLORS = ["#F4B08A", "#E58A5C", "#F1DDD2", "#FFFFFF"];
 const f = (n) => +n.toFixed(1);
 const rad = (d) => (d * Math.PI) / 180;
@@ -37,7 +54,7 @@ function entries() {
   return [
     { label: ecosystem.builtin.language, sub: "", url: ecosystem.builtin.url, native: true },
     ...ecosystem.official.map((d) => ({ label: d.language, url: docsUrl(d) })),
-  ].map((d, i) => ({ ...d, color: d.native ? "#FFFFFF" : COLORS[(i - 1) % COLORS.length] }));
+  ].map((d, i) => ({ ...d, color: BRAND[d.label] || COLORS[i % COLORS.length] }));
 }
 
 // node positions: the middle and six around it, scaled to the ring
@@ -97,6 +114,7 @@ export default function () {
   return {
     layouts: [wide(list), tall(list)],
     cliUrl: tool("CLI").url,
+    colors: TOOLS,
     studioUrl: docsUrl(tool("Studio")),
     live: [0, 2, 5], // the nodes shown at first, and without JavaScript
     cylinder,

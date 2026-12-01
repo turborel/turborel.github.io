@@ -171,7 +171,7 @@ eleventyExcludeFromCollections: true
             fill: none;
             stroke-width: 3;
             stroke-linecap: round;
-            opacity: 0.55;
+            opacity: 0.85; /* enough for each language's colour to read on the maroon */
             transition: opacity 0.2s, stroke-width 0.2s;
         }
 
@@ -226,11 +226,6 @@ eleventyExcludeFromCollections: true
             opacity: 0.75;
         }
 
-        .bay .prompt {
-            font: 600 13px "IBM Plex Mono", ui-monospace, monospace;
-            fill: #F1DDD2;
-        }
-
         .bay .jack:hover .lang,
         .bay .jack:hover .tool,
         .bay .jack:focus-visible .lang,
@@ -277,9 +272,10 @@ eleventyExcludeFromCollections: true
             font-size: 15px;
         }
 
+        /* the CLI's and Studio's icons (src/assets/suite/); .screen is the
+           ring drawn round one when it has keyboard focus */
         .bay .screen {
-            stroke: #F1DDD2;
-            stroke-width: 2.5;
+            stroke: none;
         }
 
         .connect .more {
@@ -904,6 +900,17 @@ eleventyExcludeFromCollections: true
             margin: 0 0 16px; /* the same gap above the footer as on the docs and blog */
         }
 
+        /* Releases: the server's icon (turboreld, src/assets/suite/) beside the heading */
+        .updates h2.with-icon {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .updates h2.with-icon img {
+            margin: -10px 4px -10px -12px; /* trims the tile's own padding, so the coil lines up with the text below and sits close to the word */
+        }
+
         .updates h2 {
             margin: 0 0 4px;
             font-family: "EB Garamond", serif;
@@ -1417,8 +1424,8 @@ eleventyExcludeFromCollections: true
                     <path class="cable{% if j.native %} native{% endif %}" data-i="{{ loop.index0 }}" stroke="{{ j.color }}" d="{{ j.cable }}"/>
                     <circle cx="{{ j.end[0] }}" cy="{{ j.end[1] }}" r="4" fill="#F1DDD2"/>
                     {%- endfor %}
-                    <path class="cable" data-i="studio" stroke="#FFFFFF" d="{{ L.studio.cable }}"/>
-                    <path class="cable" data-i="cli" stroke="#F4B08A" d="{{ L.cli.cable }}"/>
+                    <path class="cable" data-i="studio" stroke="{{ patchbay.colors.studio }}" d="{{ L.studio.cable }}"/>
+                    <path class="cable" data-i="cli" stroke="{{ patchbay.colors.cli }}" d="{{ L.cli.cable }}"/>
                     {%- set pid = "bay-dots-" + loop.index %}
                     <g class="nodes">
                         {%- for s in L.slots %}
@@ -1427,17 +1434,15 @@ eleventyExcludeFromCollections: true
                     </g>
                     <a class="jack" href="{{ patchbay.cliUrl }}" data-i="cli">
                         <g transform="translate({{ L.cli.x }} {{ L.cli.y }})">
-                            <rect class="screen" width="120" height="76" rx="9" fill="#2A1A1B"/>
-                            <circle cx="14" cy="13" r="3" fill="#E58A5C"/><circle cx="24" cy="13" r="3" fill="#F4B08A"/><circle cx="34" cy="13" r="3" fill="#F1DDD2"/>
-                            <text class="prompt" x="14" y="40">turborel&gt;</text><rect x="14" y="50" width="9" height="14" fill="#F4B08A"/>
+                            <image href="/assets/suite/turborel-cli.svg" x="14" y="-14" width="92" height="92"/>
+                            <rect class="screen" x="18" y="-10" width="84" height="84" rx="20" fill="none"/>
                         </g>
                         <text class="tool" x="{{ L.cli.lx }}" y="{{ L.cli.ly }}" text-anchor="{{ L.cli.anchor }}">CLI</text><text class="sub" x="{{ L.cli.lx }}" y="{{ L.cli.ly + (26 if L.tall else 20) }}" text-anchor="{{ L.cli.anchor }}">Comes with the server</text>
                     </a>
                     <a class="jack" href="{{ patchbay.studioUrl }}" data-i="studio">
                         <g transform="translate({{ L.studio.x }} {{ L.studio.y }})">
-                            <rect class="screen" width="120" height="76" rx="9" fill="#45191C"/>
-                            <rect x="12" y="11" width="96" height="46" rx="4" fill="#2A1A1B"/>
-                            <rect x="20" y="39" width="13" height="12" fill="#F4B08A"/><rect x="38" y="29" width="13" height="22" fill="#E58A5C"/><rect x="56" y="19" width="13" height="32" fill="#F1DDD2"/><circle cx="90" cy="35" r="11" fill="none" stroke="#F4B08A" stroke-width="4.5" stroke-dasharray="42 30"/>
+                            <image href="/assets/suite/turborel-studio.svg" x="14" y="-14" width="92" height="92"/>
+                            <rect class="screen" x="18" y="-10" width="84" height="84" rx="20" fill="none"/>
                         </g>
                         <text class="tool" x="{{ L.studio.lx }}" y="{{ L.studio.ly }}" text-anchor="{{ L.studio.anchor }}">Studio</text><text class="sub" x="{{ L.studio.lx }}" y="{{ L.studio.ly + (26 if L.tall else 20) }}" text-anchor="{{ L.studio.anchor }}"><tspan>Query, model, tune, administer </tspan><tspan x="{{ L.studio.lx }}" dy="{{ 20 if L.tall else 15 }}">Turborel from one desktop app</tspan></text>
                     </a>
@@ -1550,7 +1555,7 @@ eleventyExcludeFromCollections: true
                 </section>
 
                 <section class="box" aria-labelledby="home-releases">
-                    <h2 id="home-releases">Releases</h2>
+                    <h2 id="home-releases" class="with-icon"><img src="/assets/suite/turboreld.svg" width="56" height="56" alt="">Releases</h2>
                     {%- set rels = releases.slice(0, site.homeReleases) %}
                     {%- if rels.length or nightly %}
                     <ul class="feed">
