@@ -1,7 +1,7 @@
-<!-- Home-screen icon (iOS, Android): the mascot as drawn, square corners (the phone rounds them). Regenerate: npm run favicons -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1056 162 9279 9279" width="512" height="512">
+<!-- Home-screen icon (iOS, Android): the mascot as drawn, square corners (the phone rounds them), centred on its visible ink. Regenerate: npm run favicons -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1056 41 9279 9279" width="512" height="512">
 <defs><clipPath id="r"><rect x="1220" y="812" width="4728" height="7980"/></clipPath></defs>
-<rect x="-1056" y="162" width="9279" height="9279" fill="#4A181C"/>
+<rect x="-1056" y="41" width="9279" height="9279" fill="#4A181C"/>
 <g clip-path="url(#r)">
 <g transform="translate(0.000000,9600.000000) scale(1.000000,-1.000000)"
 fill="#F9F9F3" stroke="none">

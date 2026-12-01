@@ -1,7 +1,7 @@
-<!-- Tab favicon: the mascot as drawn, on a rounded square. Square, home-screen version: favicon-square.svg. Regenerate: npm run favicons -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-753 465 8674 8674" width="512" height="512">
+<!-- Tab favicon: the mascot as drawn, on a rounded square, centred on its visible ink and sized so at 16×16 it has a pixel of margin above and below. Square, home-screen version: favicon-square.svg. Regenerate: npm run favicons -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-466 631 8100 8100" width="512" height="512">
 <defs><clipPath id="r"><rect x="1220" y="812" width="4728" height="7980"/></clipPath></defs>
-<rect x="-753" y="465" width="8674" height="8674" rx="1388" fill="#4A181C"/>
+<rect x="-466" y="631" width="8100" height="8100" rx="1296" fill="#4A181C"/>
 <g clip-path="url(#r)">
 <g transform="translate(0.000000,9600.000000) scale(1.000000,-1.000000)"
 fill="#F9F9F3" stroke="none">
