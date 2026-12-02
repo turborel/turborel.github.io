@@ -333,15 +333,16 @@ pre.code.output { background: var(--out-bg); border-color: var(--rule); }
 
 /* ---- footer ----------------------------------------------------------- */
 
-.site-footer { max-width: 1100px; margin: 0 auto; padding: 18px 20px 30px; text-align: center; color: #D9C2B6; font-size: 13px; line-height: 1.6; }
+.site-footer { max-width: 1100px; margin: 0 auto; padding: 56px 20px 44px; text-align: center; color: #D9C2B6; font-size: 13px; line-height: 1.6; }
 .site-footer p { margin: 0; }
 .site-footer a { color: #F1DDD2; }
 .site-footer a:hover { color: #fff; }
-.site-footer .legal-links { margin-top: 4px; }
+.site-footer .legal-links { margin-top: 8px; }
 
 /* the project's accounts, above the copyright line (same in home.html) */
-.social { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; margin: 0 0 10px; padding: 0; }
-.social a { display: inline-flex; padding: 4px; }
+.social { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; margin: 0 0 18px; padding: 0; }
+.social a { display: inline-flex; padding: 4px; color: var(--c, #F1DDD2); transition: color 0.2s, translate 0.2s; } /* each in its brand colour, lightened (lib/icons.js) */
+.site-footer .social a:hover { color: color-mix(in srgb, var(--c, #F1DDD2) 55%, #fff); translate: 0 -1px; }
 .social svg { display: block; }
 
 /* share buttons, at the end of a post */

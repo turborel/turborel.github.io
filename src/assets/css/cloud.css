@@ -58,8 +58,20 @@
 .cloud-card button[type="submit"]:hover { background: #45191C; }
 .cloud-card .nl-done { margin: 0; font-weight: 600; color: #3F6B1E; }
 
+/* ---- the footer's ground: a darker maroon under the whole footer, the
+   full width of the window, with a fine light line along its top edge. ---- */
+.footer, .site-footer { position: relative; isolation: isolate; margin-top: 48px; }
+.footer::before, .site-footer::before {
+  content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; translate: -50% 0;
+  background: #45191C; box-shadow: inset 0 1px 0 rgba(241, 221, 210, 0.1); pointer-events: none;
+}
+.footer::before { bottom: -10px; } /* the home page's column pads 10px below its footer */
+:where(:root[data-theme="dark"]) .footer::before, :where(:root[data-theme="dark"]) .site-footer::before { background: #0A0708; box-shadow: inset 0 1px 0 rgba(241, 221, 210, 0.07); }
+@media print { .footer::before, .site-footer::before { display: none; } }
+
 /* ---- the footer's one line: the field underlined with the homepage's
-   zigzag, which turns peach and runs while you type ---- */
+   zigzag, which turns peach and runs while you type; the shapes below
+   it stay still until the form is hovered or in use ---- */
 .nl-foot { margin: 0 0 4px; }
 .nl-foot .nl-form { display: inline-flex; align-items: baseline; flex-wrap: wrap; justify-content: center; gap: 6px 14px; font-size: 14px; }
 .nl-foot label { color: #F1DDD2; letter-spacing: 0.01em; }
@@ -79,10 +91,11 @@
 .nl-foot button:hover span { translate: 4px 0; }
 .nl-foot button:focus-visible { outline: 1px dashed rgba(255, 255, 255, 0.7); outline-offset: 4px; }
 .nl-foot .nl-done { margin: 0; font-size: 14px; color: #fff; }
-.nl-sep { display: block; margin: 18px auto 14px; overflow: visible; }
-.nl-sep > * { animation: nl-float 4s ease-in-out infinite; }
-.nl-sep > :nth-child(2) { animation-delay: -1.3s; }
-.nl-sep > :nth-child(3) { animation-delay: -2.6s; }
+.nl-sep { display: block; margin: 30px auto 26px; overflow: visible; }
+/* still at rest; they float only while the form is hovered or in use */
+.nl-foot:hover + .nl-sep > *, .nl-foot:focus-within + .nl-sep > * { animation: nl-float 1.6s ease-in-out infinite; }
+.nl-sep > :nth-child(2) { animation-delay: -0.5s; }
+.nl-sep > :nth-child(3) { animation-delay: -1s; }
 @keyframes nl-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -2px; } }
 
 /* sent: the fields go, the thanks stays */
@@ -99,6 +112,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cloud-btn::before, .cloud-btn::after, .nl-foot input:focus, .nl-sep > * { animation: none; }
+  .cloud-btn::before, .cloud-btn::after, .nl-foot input:focus, .nl-foot + .nl-sep > * { animation: none !important; }
 }
 @media print { .cloud, .nl-foot, .nl-sep { display: none; } }
