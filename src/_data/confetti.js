@@ -20,19 +20,17 @@ const SHAPES = {
 
 const SETS = {
   // The cover: triangle, dot, zigzag, dash. A comma follows the word, so its
-  // shapes sit above and below the line rather than beside it, and the
-  // tagline wraps as it did without them.
+  // shapes sit above and below the line, and the dot out past the comma,
+  // and the tagline wraps as it did without them.
   back: { k: 1.25, before: 0.08, after: 0, pieces: [
     { s: "tri", c: "white", w: .32, h: .28, l: -.3, t: -.26, rot: -12, fx: .6, fy: .3, hx: -.08, hy: -.08 },
-    { s: "dot", c: "peach", w: .14, h: .14, r: -.2, b: -.16, fx: -.6, fy: .3, hx: .08, hy: -.1 },
+    { s: "dot", c: "peach", w: .13, h: .13, r: -.56, b: .1, fx: -.8, fy: .1, hx: .08, hy: -.06 },
     { s: "zig", c: "peach", w: .5, h: .18, r: -.5, t: -.24, fx: -.7, fy: -.1, hx: .1, hy: .04 },
     { s: "dash", c: "orange", w: .3, h: .09, l: .02, b: -.12, rot: -24, fx: .4, fy: -.4, hx: -.06, hy: .07 },
   ] },
-  // Features: dots rising out of the word, a triangle and a dash.
-  inside: { k: 1.6, after: 0.24, pieces: [
-    { s: "dot", c: "peach", w: .1, h: .1, r: -.2, b: .1, fx: -.4, fy: -.2, hx: .04, hy: .02 },
-    { s: "dot", c: "peach", w: .13, h: .13, r: -.36, b: .34, fx: -.5, fy: 0, hx: .08, hy: -.02 },
-    { s: "dot", c: "white", w: .16, h: .16, r: -.5, b: .62, fx: -.6, fy: .3, hx: .12, hy: -.06 },
+  // Features: just a triangle and a dash, kept light: each feature named
+  // below it has a shape of its own (src/_data/featureMarks.js).
+  inside: { k: 1.6, after: 0.12, pieces: [
     { s: "tri", c: "white", w: .3, h: .27, l: -.4, b: -.04, rot: 16, fx: .6, fy: -.2, hx: -.08, hy: .06 },
     { s: "dash", c: "orange", w: .3, h: .09, l: .1, t: -.14, rot: 8, fx: .3, fy: .5, hx: -.04, hy: -.08 },
   ] },

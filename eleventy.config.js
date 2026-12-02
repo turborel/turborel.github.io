@@ -11,6 +11,11 @@ export default function (eleventyConfig) {
   const missing = Object.entries(site.legal || {}).filter(([, v]) => !v).map(([k]) => k);
   if (missing.length) console.warn(`[legal] site.legal is missing ${missing.join(", ")}: the privacy policy and terms show a gap for each.`);
 
+  // The home page's feature names each want a shape of their own.
+  Promise.all([import("./src/_data/features.js"), import("./src/_data/featureMarks.js")]).then(([f, m]) => {
+    if (m.default.length < f.default.length - 1) console.warn(`[features] ${f.default.length - 1} shapes needed between the feature names, src/_data/featureMarks.js has ${m.default.length}: the rest show none.`);
+  });
+
   // Blog posts use the same renderer as the docs: same highlighting, same ¶ links.
   eleventyConfig.setLibrary("md", createMarkdown());
 
