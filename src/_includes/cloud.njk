@@ -1,0 +1,22 @@
+{#- The Cloud button in the header, on every page (styles and script in
+    assets/css/cloud.css and assets/js/cloud.js). Until Cloud opens
+    (site.cloud.live false) it opens a card about Cloud with the newsletter
+    sign-up, on hover, focus or tap; then it becomes a plain link to
+    site.cloud.url. -#}
+{%- if site.cloud and site.cloud.url %}
+<div class="cloud">
+  {%- if site.cloud.live %}
+  <a class="cloud-btn" href="{{ site.cloud.url }}">Cloud</a>
+  {%- else %}
+  <button class="cloud-btn" type="button" aria-expanded="false" aria-controls="cloud-card">Cloud</button>
+  <div class="cloud-card" id="cloud-card" role="region" aria-label="Turborel Cloud">
+    <p class="cc-title">Turborel Cloud is coming.</p>
+    <p class="cc-lead">Write anywhere. Query everything. Scale from zero to petabytes, and pay only while it runs.</p>
+    <p>Every node takes writes, and big queries spread across the whole cluster. Transactions and analytics live in one database, with no pipelines in between. It wakes in under a second, branches in a click, rewinds to any moment, and shows you every query live.</p>
+    <p class="cc-cta">Join the newsletter and hear the day it opens.</p>
+    {%- set nl = { id: "cloud-email", label: "Email address", show: false, button: "Notify me" } %}
+    {% include "newsletter-form.njk" %}
+  </div>
+  {%- endif %}
+</div>
+{%- endif %}

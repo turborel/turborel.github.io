@@ -1,0 +1,8 @@
+{#- The newsletter on one line at the top of every footer, then the
+    homepage's triangle, dot and dash between it and the social icons.
+    Styles in assets/css/cloud.css. -#}
+<div class="nl-foot">
+  {%- set nl = { id: "footer-email", label: "Get the Turborel newsletter", show: true, button: "Subscribe <span aria-hidden=\"true\">&rarr;</span>" } %}
+  {% include "newsletter-form.njk" %}
+</div>
+<svg class="nl-sep" viewBox="0 0 64 16" width="64" height="16" aria-hidden="true" focusable="false"><path d="M6 13 11 4l5 9z" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"/><circle cx="32" cy="9" r="2.6" fill="#F4B08A"/><rect x="46" y="7.5" width="12" height="3" rx="1.5" fill="#E58A5C" transform="rotate(-18 52 9)"/></svg>

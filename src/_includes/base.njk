@@ -29,6 +29,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Work+Sans:ital,wght@0,400..700;1,400..700&family=IBM+Plex+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="{{ '/assets/css/site.css' | versioned }}">
+<link rel="stylesheet" href="{{ '/assets/css/cloud.css' | versioned }}">
 {% include "theme-head.njk" %}
 {% for block in extraHead or [] %}{{ block | safe }}
 {% endfor %}{% if jsonld %}<script type="application/ld+json">{{ jsonld | jsonld | safe }}</script>
@@ -49,8 +50,8 @@
       <a href="/blog/"{% if section == "blog" %} aria-current="page"{% endif %}>Blog</a>
       <a href="/ecosystem/"{% if section == "ecosystem" %} aria-current="page"{% endif %}>Ecosystem</a>
       <a href="{{ site.github }}">GitHub</a>
-      <a href="{{ site.newsletter }}">Newsletter</a>
     </nav>
+    {% include "cloud.njk" %}
   </div>
 </header>
 
@@ -70,6 +71,7 @@
 {{ content | safe }}
 
 <footer class="site-footer">
+  {% include "newsletter-footer.njk" %}
   {% include "social-links.njk" %}
   {#- docs keep the full licence line; elsewhere just the copyright #}
   {%- if page.url and page.url.startsWith("/docs/") %}
@@ -81,5 +83,6 @@
   {% include "legal-links.njk" %}
 </footer>
 {% include "consent.njk" %}
+<script src="{{ '/assets/js/cloud.js' | versioned }}" defer></script>
 </body>
 </html>

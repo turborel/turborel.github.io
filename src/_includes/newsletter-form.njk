@@ -1,0 +1,12 @@
+{#- A newsletter sign-up form: an email field and a button that post into
+    the Google Form (site.newsletterPost). With JavaScript (cloud.js) it's
+    sent in the background and the form says thanks; without, it opens
+    Google's own confirmation in a new tab. Set nl = { id, label, show,
+    button } before including: show false keeps the label for screen
+    readers only. Styles in assets/css/cloud.css. -#}
+<form class="nl-form" action="{{ site.newsletterPost }}" method="post" target="_blank" data-newsletter>
+  <label for="{{ nl.id }}"{% if not nl.show %} class="vh"{% endif %}>{{ nl.label }}</label>
+  <input id="{{ nl.id }}" name="{{ site.newsletterField }}" type="email" required autocomplete="email" placeholder="you@company.com">
+  <button type="submit">{{ nl.button | safe }}</button>
+  <p class="nl-done" role="status" hidden>Thanks, you&rsquo;re on the list.</p>
+</form>

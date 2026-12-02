@@ -6,6 +6,20 @@ export default {
   repo: "turborel/turborel",
   github: "https://github.com/turborel/turborel",
   newsletter: "https://forms.gle/YNJ5YGpBTFW9vvTj8",
+  // The newsletter's sign-up forms (in every footer, and in the Cloud card)
+  // post straight into that Google Form: its formResponse address, and the
+  // name of its email field ("emailAddress" while the form collects email
+  // addresses itself, set to "Responder input").
+  newsletterPost:
+    "https://docs.google.com/forms/d/e/1FAIpQLSdmwj_8NXL_K9LCGvJJmfEEBO2s84njMOE0PVrlB5Hpn2cwrw/formResponse",
+  newsletterField: "emailAddress",
+  // The Cloud button in the header (src/_includes/cloud.njk). While live is
+  // false it opens a card about Cloud with the newsletter sign-up; set it to
+  // true when cloud.turborel.com opens and it becomes a plain link there.
+  cloud: {
+    url: "https://cloud.turborel.com",
+    live: false,
+  },
   // The project's accounts, shown as icons in every page's footer next to
   // GitHub. Leave "" to hide one.
   social: {

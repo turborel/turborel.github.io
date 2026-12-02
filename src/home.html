@@ -1231,6 +1231,7 @@ eleventyExcludeFromCollections: true
             }
         }
     </style>
+    <link rel="stylesheet" href="{{ '/assets/css/cloud.css' | versioned }}">
 </head>
 <body>
     {%- if site.notice and site.notice.text %}
@@ -1266,8 +1267,8 @@ eleventyExcludeFromCollections: true
             <a href="/blog/">Blog</a>
             <a href="/ecosystem/">Ecosystem</a>
             <a href="https://github.com/turborel/turborel">GitHub</a>
-            <a href="https://forms.gle/YNJ5YGpBTFW9vvTj8">Newsletter</a>
         </nav>
+        {% include "cloud.njk" %}
     </header>
     <div class="container">
         <main>
@@ -1609,6 +1610,7 @@ eleventyExcludeFromCollections: true
         </main>
 
         <footer class="footer">
+            {% include "newsletter-footer.njk" %}
             {% include "social-links.njk" %}
             <p>&copy; {{ site.year }} {{ site.company }}</p>
             {% include "legal-links.njk" %}
@@ -1632,5 +1634,6 @@ eleventyExcludeFromCollections: true
     })();
     </script>
     {% include "consent.njk" %}
+    <script src="{{ '/assets/js/cloud.js' | versioned }}" defer></script>
 </body>
 </html>

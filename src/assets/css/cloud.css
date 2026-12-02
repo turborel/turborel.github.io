@@ -1,0 +1,104 @@
+/* The Cloud button and its card (src/_includes/cloud.njk), and the
+   newsletter's sign-up forms (newsletter-form.njk, newsletter-footer.njk).
+   Loaded by every page, the home page's included, after its own styles. */
+
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---- the Cloud button: frosted glass with two layers of colour drifting
+   against each other behind it ---- */
+.cloud { position: relative; order: 1; margin-left: 8px; font-family: "Work Sans", system-ui, sans-serif; }
+.cloud-btn {
+  position: relative; overflow: hidden; isolation: isolate; display: inline-flex; align-items: center;
+  padding: 6px 17px; border-radius: 999px; font: inherit; font-size: 14.5px; font-weight: 500; line-height: 1.2;
+  letter-spacing: 0.02em; color: #fff; text-decoration: none; text-shadow: 0 0 8px rgba(60, 20, 25, 0.35); cursor: pointer;
+  background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 0 16px rgba(244, 176, 138, 0.18);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.cloud-btn::before, .cloud-btn::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; filter: blur(9px); pointer-events: none; }
+.cloud-btn::before {
+  width: 120%; height: 260%; left: -10%; top: -80%;
+  background:
+    radial-gradient(closest-side, rgba(244, 176, 138, 0.95), rgba(244, 176, 138, 0) 70%) -30% 50% / 70% 70% no-repeat,
+    radial-gradient(closest-side, rgba(199, 160, 214, 0.9), rgba(199, 160, 214, 0) 70%) 130% 50% / 70% 70% no-repeat;
+  animation: cloud-a 5s ease-in-out infinite alternate;
+}
+.cloud-btn::after {
+  width: 90%; height: 220%; left: 5%; top: -60%;
+  background:
+    radial-gradient(closest-side, rgba(134, 212, 232, 0.7), rgba(134, 212, 232, 0) 70%) 50% 50% / 60% 70% no-repeat,
+    radial-gradient(closest-side, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 70%) 0% 50% / 45% 60% no-repeat;
+  animation: cloud-b 6.5s ease-in-out infinite alternate;
+}
+.cloud-btn:hover, .cloud-btn[aria-expanded="true"] { color: #fff; text-decoration: none; border-color: rgba(255, 255, 255, 0.6); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 0 22px rgba(244, 176, 138, 0.35); }
+.cloud-btn:hover::before, .cloud-btn:hover::after { animation-duration: 2.2s; }
+.cloud-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+@keyframes cloud-a { 0% { translate: -28% 6%; rotate: -10deg; } 50% { translate: 8% -8%; rotate: 12deg; } 100% { translate: 30% 4%; rotate: 28deg; } }
+@keyframes cloud-b { 0% { translate: 34% -6%; scale: 0.9; } 50% { translate: -6% 8%; scale: 1.15; } 100% { translate: -32% -4%; scale: 0.95; } }
+
+/* ---- the card, until Cloud opens: on hover and focus, or .open (tap) ---- */
+.cloud-card {
+  position: absolute; top: calc(100% + 12px); right: -8px; z-index: 40; width: 380px; max-width: calc(100vw - 32px);
+  padding: 18px 18px 16px; border-radius: 10px; text-align: left; background: #FFFDF6; color: #24201F;
+  box-shadow: 0 14px 34px rgba(10, 4, 4, 0.4);
+  opacity: 0; visibility: hidden; translate: 0 -4px; transition: opacity 0.18s, translate 0.18s, visibility 0s 0.18s;
+}
+.cloud-card::before { content: ""; position: absolute; top: -12px; left: 0; right: 0; height: 12px; } /* keeps hover across the gap */
+.cloud-card::after { content: ""; position: absolute; top: -6px; right: 34px; width: 12px; height: 12px; background: inherit; rotate: 45deg; border-radius: 2px; }
+@media (hover: hover) { .cloud:hover .cloud-card { opacity: 1; visibility: visible; translate: 0 0; transition-delay: 0s; } }
+.cloud:focus-within .cloud-card, .cloud.open .cloud-card { opacity: 1; visibility: visible; translate: 0 0; transition-delay: 0s; }
+.cloud-card p { margin: 0 0 10px; font-size: 13.5px; line-height: 1.5; color: #5A4D49; }
+.cloud-card .cc-title { margin-bottom: 6px; font-family: "EB Garamond", Georgia, serif; font-size: 20px; font-weight: 600; line-height: 1.2; color: #2E1214; }
+.cloud-card .cc-lead { font-family: "EB Garamond", Georgia, serif; font-size: 17px; line-height: 1.3; color: #2E1214; }
+.cloud-card .cc-cta { margin-bottom: 12px; font-weight: 600; color: #2E1214; }
+.cloud-card .nl-form { display: flex; flex-wrap: wrap; gap: 6px; }
+.cloud-card input { flex: 1; min-width: 0; padding: 8px 10px; font: inherit; font-size: 13.5px; color: #24201F; background: #fff; border: 1px solid #DCCFC6; border-radius: 6px; }
+.cloud-card input:focus { outline: 2px solid #5C282B; outline-offset: 0; border-color: transparent; }
+.cloud-card button[type="submit"] { padding: 8px 12px; font: inherit; font-size: 13.5px; font-weight: 600; color: #fff; background: #5C282B; border: 0; border-radius: 6px; cursor: pointer; }
+.cloud-card button[type="submit"]:hover { background: #45191C; }
+.cloud-card .nl-done { margin: 0; font-weight: 600; color: #3F6B1E; }
+
+/* ---- the footer's one line: the field underlined with the homepage's
+   zigzag, which turns peach and runs while you type ---- */
+.nl-foot { margin: 0 0 4px; }
+.nl-foot .nl-form { display: inline-flex; align-items: baseline; flex-wrap: wrap; justify-content: center; gap: 6px 14px; font-size: 14px; }
+.nl-foot label { color: #F1DDD2; letter-spacing: 0.01em; }
+.nl-foot input {
+  width: 220px; max-width: 100%; min-width: 0; padding: 4px 2px 9px; font: inherit; font-size: 14px; color: #fff; border: 0; border-radius: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6'%3E%3Cpath d='M0 5 3 1l3 4 3-4 3 4' fill='none' stroke='%23F1DDD2' stroke-opacity='.45' stroke-width='1.3' stroke-linejoin='round'/%3E%3C/svg%3E") repeat-x 0 100% / 12px 6px;
+}
+.nl-foot input::placeholder { color: rgba(241, 221, 210, 0.5); }
+.nl-foot input:focus {
+  outline: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6'%3E%3Cpath d='M0 5 3 1l3 4 3-4 3 4' fill='none' stroke='%23F4B08A' stroke-width='1.3' stroke-linejoin='round'/%3E%3C/svg%3E");
+  animation: nl-run 0.9s linear infinite;
+}
+@keyframes nl-run { to { background-position-x: 12px; } }
+.nl-foot button { padding: 0; font: inherit; font-size: 14px; font-weight: 600; color: #fff; background: none; border: 0; cursor: pointer; }
+.nl-foot button span { display: inline-block; color: #F4B08A; transition: translate 0.25s; }
+.nl-foot button:hover span { translate: 4px 0; }
+.nl-foot button:focus-visible { outline: 1px dashed rgba(255, 255, 255, 0.7); outline-offset: 4px; }
+.nl-foot .nl-done { margin: 0; font-size: 14px; color: #fff; }
+.nl-sep { display: block; margin: 18px auto 14px; overflow: visible; }
+.nl-sep > * { animation: nl-float 4s ease-in-out infinite; }
+.nl-sep > :nth-child(2) { animation-delay: -1.3s; }
+.nl-sep > :nth-child(3) { animation-delay: -2.6s; }
+@keyframes nl-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -2px; } }
+
+/* sent: the fields go, the thanks stays */
+.nl-form.sent > :not(.nl-done) { display: none; }
+
+/* ---- phones: the nav folds into the menu; Cloud stays in the bar ---- */
+@media (max-width: 520px) {
+  /* the card hangs from the whole header (sticky, so it's the card's
+     containing block), the width of the screen less a margin */
+  .cloud { position: static; margin-left: auto; }
+  header:has(.cloud) .theme-toggle { margin-left: 0; }
+  .cloud-card { top: calc(100% - 4px); right: 16px; left: 16px; width: auto; max-width: none; }
+  .cloud-card::after { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cloud-btn::before, .cloud-btn::after, .nl-foot input:focus, .nl-sep > * { animation: none; }
+}
+@media print { .cloud, .nl-foot, .nl-sep { display: none; } }
