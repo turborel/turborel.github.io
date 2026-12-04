@@ -25,4 +25,6 @@ export default [
   { name: "cross", w: 9, h: 9, svg: svg("0 0 20 20", `<path d="M4 4l12 12M16 4 4 16" stroke="${peach}" stroke-width="4" stroke-linecap="round"/>`) },
   { name: "open diamond", w: 10, h: 10, svg: svg("0 0 20 20", `<path d="M10 2.5 17.5 10 10 17.5 2.5 10z" fill="none" stroke="${cream}" stroke-width="3" stroke-linejoin="round"/>`) },
   { name: "dots", w: 13, h: 5, svg: svg("0 0 26 10", `<circle cx="4" cy="5" r="3.5" fill="${orange}"/><circle cx="13" cy="5" r="3.5" fill="${orange}"/><circle cx="22" cy="5" r="3.5" fill="${orange}"/>`) },
+  { name: "chevron", w: 11, h: 8, svg: svg("0 0 22 16", `<path d="M3 3l8 10 8-10" fill="none" stroke="${peach}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`) },
+  { name: "sparkle", w: 11, h: 11, svg: svg("0 0 20 20", `<path d="M10 0c1 6 4 9 10 10-6 1-9 4-10 10-1-6-4-9-10-10 6-1 9-4 10-10z" fill="${white}"/>`) },
 ].map((m) => ({ ...m, url: `url("data:image/svg+xml,${encodeURIComponent(m.svg)}")` }));

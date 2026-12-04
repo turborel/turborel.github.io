@@ -15,6 +15,14 @@ export default [
     text: "Each table picks row storage for transactional work or columnar storage for analytics, under the same SQL, and a table can be partitioned. Transactions use multi-version concurrency control, savepoints, a write-ahead log and crash recovery, at any level up to <code>SERIALIZABLE</code>.",
   },
   {
+    name: "Massively parallel queries",
+    text: "Queries run vectorized on every core, their tables read in morsels by whichever thread is free. On a replica group a query spreads its parallel parts over the other members, each reading its own copy, and a member lost midway costs only time, never rows.",
+  },
+  {
+    name: "Disaggregated compute and storage",
+    text: "A cluster splits a database across log, page and compute nodes. A compute node keeps no files, so it starts on any machine with no data copied, and each range of the database gets a writer of its own. Files can live in an object store, where copies of a database as of any point share its files.",
+  },
+  {
     name: "An index for each kind of data",
     text: "B-link trees and hash tables, over expressions too, R-trees, inverted indexes for full text, JSON and XML, reachability indexes for graphs, and DiskANN, HNSW and IVF for vectors come built in, and each is built in parallel. A cost-based planner picks among them.",
   },
@@ -44,7 +52,7 @@ export default [
   },
   {
     name: "Analytics",
-    text: "Window functions, grouping sets, recursive queries and <code>MATCH_RECOGNIZE</code>, run in parallel and vectorized. Sorts and joins spill to disk under one memory budget, and <code>EXPLAIN ANALYZE</code> shows what each operator did.",
+    text: "Window functions, grouping sets, recursive queries and <code>MATCH_RECOGNIZE</code>. Sorts and joins spill to disk under one memory budget, and <code>EXPLAIN ANALYZE</code> shows what each operator did.",
   },
   {
     name: "Logic in the database",
@@ -55,8 +63,8 @@ export default [
     text: "Encryption at rest with AES-256-GCM or ChaCha20-Poly1305, LZ4 compression, roles and privileges, and TLS 1.3 with post-quantum key exchange. Each user can be held to limits on connections, statements and workers.",
   },
   {
-    name: "Replicated and distributed",
-    text: "Viewstamped Replication over mutual TLS chooses a new primary within seconds, and a query can spread its parallel parts over the replica group. A cluster splits the work across log, page and compute nodes, and online backups restore to a point in time.",
+    name: "Replicated",
+    text: "Viewstamped Replication over mutual TLS chooses a new primary within seconds, and a new member is seeded from a backup. Online backups restore to a point in time.",
   },
   {
     name: "Embedded or as a server",
