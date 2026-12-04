@@ -144,4 +144,12 @@ export default {
     },
   ],
   colors: palette(),
+
+  // The typefaces, as site.css sets them (--serif, --sans, --mono). All
+  // three are free under the SIL Open Font License, from Google Fonts.
+  fonts: [
+    { name: "EB Garamond", css: "var(--serif)", role: "Headings, the Turborel wordmark in the site header, and the homepage's large type.", weights: "Regular to ExtraBold, with italics", sample: "Relational Is <em>Back</em>", url: "https://fonts.google.com/specimen/EB+Garamond" },
+    { name: "Work Sans", css: "var(--sans)", role: "Body text, navigation, buttons and labels.", weights: "Regular to Bold, with italics", sample: "One database, embedded or distributed.", url: "https://fonts.google.com/specimen/Work+Sans" },
+    { name: "IBM Plex Mono", css: "var(--mono)", role: "Code, commands and query output.", weights: "Regular and SemiBold", sample: "SELECT * FROM turborel;", url: "https://fonts.google.com/specimen/IBM+Plex+Mono" },
+  ],
 };

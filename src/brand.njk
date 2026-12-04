@@ -8,7 +8,7 @@ crumbs: [{ label: "Turborel", url: "/" }, { label: "Brand" }]
 ---
 {#- The press kit. The artwork, its PNG sizes and the colours are listed in
     src/_data/brand.js; the files are in src/assets/brand/ (npm run brand
-    draws the PNGs and the zip; the colours come from site.css). The rules below follow the Turborel repo's
+    draws the PNGs and the zip; the colours come from site.css, the typefaces are listed there too). The rules below follow the Turborel repo's
     TRADEMARK.md; change them together. -#}
 {%- set base = "/assets/brand/" %}
 <div class="wrap layout single">
@@ -46,6 +46,18 @@ crumbs: [{ label: "Turborel", url: "/" }, { label: "Brand" }]
         {%- endfor %}
         </tbody>
       </table></div>
+
+      <h2 id="type">Typefaces</h2>
+      <p>Turborel is set in three typefaces, all free under the SIL Open Font License from Google Fonts.</p>
+      <ul class="fonts">
+        {%- for f in brand.fonts %}
+        <li>
+          <p class="specimen" style="font-family: {{ f.css }}"><span>{{ f.sample | safe }}</span></p>
+          <p class="name"><a href="{{ f.url }}">{{ f.name }}</a></p>
+          <p class="role">{{ f.role }} {{ f.weights }}.</p>
+        </li>
+        {%- endfor %}
+      </ul>
 
       <h2 id="usage">Using them</h2>
       <p>&ldquo;Turborel&rdquo;, &ldquo;Turborel Studio&rdquo;, their logos, the icon, the mascots and the product icons are trademarks of {{ site.legal.entity }}, and Turborel&rsquo;s open-source license covers its code, not these. You may use them, without asking, to:</p>

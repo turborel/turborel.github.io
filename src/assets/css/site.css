@@ -377,6 +377,13 @@ pre.code.output { background: var(--out-bg); border-color: var(--rule); }
 .brand-kit .assets-icons .tile img { height: 120px; }
 .brand-kit .assets .name { margin: 10px 0 2px; font-weight: 600; color: var(--maroon-ink); }
 .brand-kit .assets .files { margin: 0; font-size: 14px; }
+.brand-kit .fonts { list-style: none; padding: 0; margin: 0 0 18px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 18px; }
+.brand-kit .fonts li { margin: 0; }
+.brand-kit .specimen { margin: 0; display: flex; align-items: center; min-height: 130px; padding: 20px; border: 1px solid var(--rule); border-radius: 6px; font-size: 26px; line-height: 1.2; color: var(--maroon-ink); overflow-wrap: anywhere; }
+.brand-kit .fonts li:nth-child(2) .specimen { font-size: 20px; }
+.brand-kit .fonts li:nth-child(3) .specimen { font-size: 18px; }
+.brand-kit .fonts .name { margin: 10px 0 2px; font-weight: 600; }
+.brand-kit .fonts .role { margin: 0; font-size: 14px; color: var(--muted); }
 .brand-kit .swatches td { white-space: nowrap; }
 .brand-kit .swatches th[scope="row"] { background: none; font-weight: 600; }
 .brand-kit .chip { display: inline-block; vertical-align: middle; width: 22px; height: 22px; margin-right: 8px; border-radius: 4px; border: 1px solid var(--rule); }
