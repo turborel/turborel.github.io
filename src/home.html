@@ -1652,7 +1652,7 @@ eleventyExcludeFromCollections: true
                     </ul>
                     {%- endif %}
                     {%- if not rels.length %}
-                    <p class="empty">No numbered releases yet. Turborel is in alpha{% if nightly %}: the nightly above is the way to try it, and the{% else %}, and everything is built from the <code>{{ docs.latest.refName if docs.latest else "main" }}</code> branch{% if docs.latest and docs.latest.sha %}, currently at commit <a href="{{ site.github }}/commit/{{ docs.latest.sha }}">{{ docs.latest.sha }}</a> ({{ docs.latest.date | longDate }}){% endif %}. The{% endif %} <a href="/docs/">documentation</a> follows <code>main</code> as it changes.</p>
+                    <p class="empty">No numbered releases yet. Turborel is in alpha{% if nightly %}, and the nightly above is the way to try it. The{% else %}, and everything is built from the <code>{{ docs.latest.refName if docs.latest else "main" }}</code> branch{% if docs.latest and docs.latest.sha %}, currently at commit <a href="{{ site.github }}/commit/{{ docs.latest.sha }}">{{ docs.latest.sha }}</a> ({{ docs.latest.date | longDate }}){% endif %}. The{% endif %} <a href="/docs/">documentation</a> follows <code>main</code> as it changes.</p>
                     <p class="empty">Subscribe to the <a href="{{ site.newsletter }}">newsletter</a> to hear when the first release is out.</p>
                     {%- endif %}
                     <p class="more"><a href="{{ site.github }}/releases">All releases on GitHub &raquo;</a></p>

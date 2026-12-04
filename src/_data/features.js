@@ -4,31 +4,31 @@
 export default [
   {
     name: "Strict SQL conformance",
-    text: "Standard SQL is treated as one language, from SQL-86 through SQL:2023, and built clause by clause from the standards’ own text. <a target='_blank' href='https://github.com/turborel/turborel/blob/main/CONFORMANCE.md'>CONFORMANCE.md</a> lists the features it claims.",
+    text: "Standard SQL is treated as one language, from SQL-86 through SQL:2023, and built clause by clause from the standards’ own text. <a target='_blank' href='https://github.com/turborel/turborel/blob/main/CONFORMANCE.md'>CONFORMANCE.md</a> lists every feature it claims.",
   },
   {
     name: "Highly extensible",
-    text: "Nearly every part is a plug-in point: storage engines, index methods, data types, functions, optimizer rules, encodings, authentication, wire protocols and more. Each has a built-in version you can replace or add to, and a plug-in can also run as a program of its own, installed from a signed package.",
+    text: "Storage engines, index methods, data types, functions, optimizer rules, encodings, collations, full-text languages, embedding models, authentication and more are all plug-in points. Each has a built-in version you can replace or add to, and a plug-in can also run as a program of its own, installed from a signed package.",
   },
   {
     name: "Row and columnar engines",
-    text: "Each table picks its storage engine: row-oriented for transactional work, or columnar for analytics, under the same SQL. Transactions use multi-version concurrency control, a write-ahead log and crash recovery, at any level up to <code>SERIALIZABLE</code>.",
+    text: "Each table picks row storage for transactional work or columnar storage for analytics, under the same SQL, and a table can be partitioned. Transactions use multi-version concurrency control, savepoints, a write-ahead log and crash recovery, at any level up to <code>SERIALIZABLE</code>.",
   },
   {
     name: "An index for each kind of data",
-    text: "B-link trees, hash tables, R-trees, inverted indexes for full text and JSON, and HNSW, DiskANN and IVF for vectors are built in. A cost-based planner picks among them.",
+    text: "B-link trees and hash tables, over expressions too, R-trees, inverted indexes for full text, JSON and XML, reachability indexes for graphs, and DiskANN, HNSW and IVF for vectors come built in, and each is built in parallel. A cost-based planner picks among them.",
   },
   {
     name: "Vectors",
-    text: "Dense and sparse embeddings, with HNSW, DiskANN and IVF indexes. Hybrid search combines vector similarity, full-text ranking and SQL filters in one query.",
+    text: "Dense and sparse embeddings, with DiskANN, HNSW and IVF indexes, and embedding models defined in the database. Hybrid search combines vector similarity, full-text ranking and SQL filters in one query.",
   },
   {
     name: "Graphs",
-    text: "GQL and SQL/PGQ property graphs, or native node and edge tables, over the same transactions as the rest of your data. Algorithms such as PageRank run in parallel.",
+    text: "GQL, SQL/PGQ and openCypher over property graphs or native node and edge tables, in the same transactions as the rest of your data. Algorithms such as PageRank, Louvain and betweenness run on many threads.",
   },
   {
     name: "JSON",
-    text: "The SQL/JSON path language, <code>JSON_VALUE</code>, <code>JSON_QUERY</code> and <code>JSON_EXISTS</code>, and the JSON constructors and aggregates.",
+    text: "A JSON type, the SQL/JSON path language, <code>JSON_TABLE</code>, <code>JSON_VALUE</code>, <code>JSON_QUERY</code> and <code>JSON_EXISTS</code>, and the JSON constructors and aggregates.",
   },
   {
     name: "XML",
@@ -36,7 +36,7 @@ export default [
   },
   {
     name: "Spatial and full-text search",
-    text: "Geometries in WKT and WKB, spatial joins and nearest-neighbour queries. SQL/MM Full-Text, with stemming, thesauri and BM25 ranking.",
+    text: "SQL/MM Spatial with geometries in WKT and WKB, topologies, spatial networks and linear referencing. Full-text search in 43 languages, with stemming, thesauri and BM25 ranking.",
   },
   {
     name: "Time-aware data",
@@ -44,18 +44,22 @@ export default [
   },
   {
     name: "Analytics",
-    text: "Window functions, grouping sets, recursive queries and <code>MATCH_RECOGNIZE</code>. Sorts and joins spill to disk under one memory budget.",
+    text: "Window functions, grouping sets, recursive queries and <code>MATCH_RECOGNIZE</code>, run in parallel and vectorized. Sorts and joins spill to disk under one memory budget, and <code>EXPLAIN ANALYZE</code> shows what each operator did.",
   },
   {
     name: "Logic in the database",
-    text: "Stored procedures in SQL/PSM, triggers, user-defined and structured types, and polymorphic table functions.",
+    text: "Stored procedures in SQL/PSM, triggers, user-defined and structured types, and polymorphic table functions, with a debugger for routines.",
   },
   {
-    name: "Secure and replicated",
-    text: "Encryption at rest with AES-256-GCM or ChaCha20-Poly1305, LZ4 compression and TLS. Viewstamped Replication fails over automatically within seconds, and online backups restore to a point in time.",
+    name: "Secure",
+    text: "Encryption at rest with AES-256-GCM or ChaCha20-Poly1305, LZ4 compression, roles and privileges, and TLS 1.3 with post-quantum key exchange. Each user can be held to limits on connections, statements and workers.",
+  },
+  {
+    name: "Replicated and distributed",
+    text: "Viewstamped Replication over mutual TLS chooses a new primary within seconds, and a query can spread its parallel parts over the replica group. A cluster splits the work across log, page and compute nodes, and online backups restore to a point in time.",
   },
   {
     name: "Embedded or as a server",
-    text: "Run it inside your Rust app as a library, or as the <code>turboreld</code> server over TCP, Unix sockets or Windows named pipes.",
+    text: "Run it inside your Rust app as a library, or as the <code>turboreld</code> server over TCP, Unix sockets or Windows named pipes, with several databases in one server.",
   },
 ];

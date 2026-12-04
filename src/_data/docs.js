@@ -294,7 +294,7 @@ function load() {
         if (v.kind === "alpha") {
           banner = {
             title: "Alpha",
-            text: `These pages are built from ${set.main ? "" : set.name + "’s "}${set.refName}, Turborel 0.0.0. Anything may change from one build to the next: SQL, API, protocol and files alike.`,
+            text: `These pages are built from ${set.main ? "" : set.name + "’s "}${set.refName}, Turborel 0.0.0. SQL, API, protocol and files alike may change from one build to the next.`,
           };
         } else if (v.kind === "dev") {
           banner = {
@@ -318,7 +318,7 @@ function load() {
           title: titleOf.get(p.rel),
           setTitle,
           isRoot,
-          description: description || `${titleOf.get(p.rel)}: ${setTitle}.`,
+          description: description || `${titleOf.get(p.rel)}, in ${setTitle}.`,
           html,
           toc,
           crumbs,
@@ -382,8 +382,8 @@ function load() {
     pages,
     redirects,
     menuNote: released
-      ? "One entry per release line, newest first; dev follows main."
-      : "No releases yet: the docs follow main. Each GitHub release adds a version here.",
+      ? "One entry per release line, newest first. Dev follows main."
+      : "No releases yet, so the docs follow main. Each GitHub release adds a version here.",
   };
 }
 
