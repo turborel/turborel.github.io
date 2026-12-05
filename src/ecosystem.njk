@@ -36,14 +36,21 @@ crumbs: [{ label: "Turborel", url: "/" }, { label: "Ecosystem" }]
           <p>Rust is built in. Every other language has an official driver, released with the server. Start a server, connect with the client, then pick your language below.</p>
           <p class="eco-links"><a href="/docs/alpha/user/getting-started/">Getting started <span aria-hidden="true">&rarr;</span></a><a href="#languages">See the drivers <span aria-hidden="true">&rarr;</span></a></p>
         </div>
+        {#- run and checked against turboreld and turborel 0.1.0 (main at 04e50da):
+            a new database has no user until --owner names one #}
         <figure class="term" aria-label="Starting a server and connecting">
           <div class="term-bar"><i></i><i></i><i></i></div>
 <pre><code><span class="c"># a database in a directory, with TLS of its own</span>
 <span class="p">$</span> turboreld --dir db tls init
-<span class="p">$</span> turboreld --dir db
+<span class="p">$</span> turboreld --dir db --owner ann
+<span class="o">password:</span>
+<span class="o">turboreld: listening at 127.0.0.1:7422</span>
+
+<span class="c"># then, in another terminal</span>
 <span class="p">$</span> turborel -U ann -W --tls db/tls/ca.pem
-<span class="o">Connected to turborel 0.1.0 as ANN.</span>
-<span class="o">turborel&gt;</span> <span class="k">SELECT</span> <span class="s">'hello'</span>;</code></pre>
+<span class="o">password:</span>
+<span class="o">Connected to turborel 0.1.0 at localhost:7422 over TLS, as ANN.</span>
+<span class="o">turborel&gt;</span></code></pre>
         </figure>
       </div>
     </header>

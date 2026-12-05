@@ -206,7 +206,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .connect .aur { opacity: 0.8; }
 
 .connect { padding-block: clamp(96px, 18vh, 220px) clamp(72px, 12vh, 160px); }
-.connect h2.big { font-size: clamp(40px, 4.4vw, 76px); max-width: 22ch; }
+.connect h2.big, .news h2.big { font-size: clamp(40px, 4.4vw, 76px); max-width: 22ch; }
 .lw { display: flex; flex-wrap: wrap; gap: 4px 0.55em; margin-top: 12vh; font-weight: 200; font-size: clamp(44px, 6.6vw, 118px); letter-spacing: -0.035em; line-height: 1.08; }
 .lw a { position: relative; text-decoration: none; color: rgba(241, 221, 210, 0.3); transition: color 0.5s; }
 .lw a:hover, .lw a:focus-visible { color: var(--white); }
@@ -232,7 +232,17 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .item { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; min-height: 460px; padding: 40px; min-width: 0; border-radius: 14px; border: 1px solid var(--hair);
   background: radial-gradient(ellipse 90% 70% at 85% 0%, rgba(92, 40, 43, 0.75), transparent 70%), var(--black); }
 .item:nth-child(2) { background: radial-gradient(ellipse 90% 80% at 100% 0%, rgba(228, 83, 47, 0.22), transparent 60%), radial-gradient(ellipse 70% 60% at 70% 10%, rgba(92, 40, 43, 0.8), transparent 70%), var(--black); }
-.item .tag { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cream); }
+/* each card: what it is and when at the top, the story at the foot */
+.ihead { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: auto; padding-bottom: 32px; font-size: 14px; }
+.kind { display: inline-flex; align-items: center; gap: 10px; font-weight: 500; color: var(--white); }
+.ihead time { color: var(--muted); font-weight: 300; }
+.ifoot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--hair); font-size: 14px; }
+.ifoot .go { color: var(--white); font-weight: 500; text-decoration: none; }
+.ifoot .go span { display: inline-block; color: var(--ember); transition: translate 0.25s; }
+.ifoot .go:hover span { translate: 4px 0; }
+.ifoot .alt { display: flex; gap: 18px; }
+.ifoot .alt a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
+.ifoot .alt a:hover { color: var(--white); }
 
 .item .label { display: block; }
 .item h3 { margin: 16px 0 0; font-weight: 300; font-size: clamp(26px, 2.4vw, 38px); letter-spacing: -0.02em; line-height: 1.1; color: var(--white); }
@@ -241,9 +251,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .item p { margin: 14px 0 0; max-width: 56ch; font-size: 15px; font-weight: 300; color: var(--muted); }
 .item p a { color: var(--cream); }
 .item code { font-family: var(--mono); font-size: 0.9em; color: var(--cream); }
-.dl { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 18px; font-size: 14px; }
-.dl a { color: var(--cream); text-decoration: none; border-bottom: 1px solid var(--hair); padding-bottom: 2px; }
-.dl a:hover { border-color: var(--ember); color: var(--white); }
+.dl { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; font-size: 13.5px; }
+.dl a { display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px; border: 1px solid var(--hair); border-radius: 999px; color: var(--cream); text-decoration: none; transition: border-color 0.2s, color 0.2s, background 0.2s; }
+.dl a svg { flex: none; width: 14px; height: 14px; opacity: 0.85; }
+.dl a:hover { border-color: rgba(228, 83, 47, 0.6); background: rgba(228, 83, 47, 0.08); color: var(--white); }
 .pull { margin-top: 18px; font-family: var(--mono); font-size: 13px; color: var(--cream); padding: 14px 18px; border: 1px solid var(--hair); border-radius: 6px; overflow-wrap: anywhere; }
 .pull span { color: var(--faint); }
 @media (max-width: 800px) { .news .grid { grid-template-columns: 1fr; } .item { min-height: 0; padding: 28px; } }
@@ -269,7 +280,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .xl button { font-size: 23px; padding: 6px 0; }
   .xm { margin: 8px 0 16px; padding: 16px 18px; border-radius: 10px; border: 1px solid rgba(241, 221, 210, 0.08); background: rgba(11, 6, 7, 0.45); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); font-size: 14.5px; line-height: 1.6; color: var(--cream); }
   .connect { padding-block: 72px 64px; }
-  .connect h2.big { font-size: clamp(34px, 9.6vw, 46px); }
+  .connect h2.big, .news h2.big { font-size: clamp(34px, 9.6vw, 46px); }
   .lw { margin-top: 36px; font-size: clamp(34px, 10vw, 48px); gap: 0 0.45em; }
   .tools { margin-top: 48px; }
   .tool { grid-template-columns: 44px minmax(0, 1fr) auto; gap: 16px; padding: 22px 0; }
@@ -345,7 +356,7 @@ html:not(.js) .xp { display: none; }
   <canvas id="silk" aria-hidden="true"></canvas>
   <div class="glow" id="sglow"></div>
   <div class="wrap">
-    <p class="big lead reveal">Built from scratch in <a href="https://rust-lang.org/">Rust</a>, Turborel (TUR-boh-rel) is a relational database designed for high performance and a small footprint, with broad compatibility across the modern ecosystem.</p>
+    <p class="big lead reveal">Built from scratch in Rust, Turborel (TUR-boh-rel) is a relational database designed for high performance and a small footprint, with broad compatibility across the modern ecosystem.</p>
     <h2 id="h-inside" class="vh">What&rsquo;s inside</h2>
     <div class="xp reveal">
       <ul class="xl" id="xl" role="tablist" aria-label="Features" aria-orientation="vertical"></ul>
@@ -367,33 +378,34 @@ html:not(.js) .xp { display: none; }
 </div></section>
 
 <section class="news pad" aria-labelledby="h-news"><div class="wrap">
-  <span class="label reveal" id="h-news"><b>News</b></span>
+  <h2 class="big reveal" id="h-news">What&rsquo;s new</h2>
   <div class="grid reveal">
     {%- set post = collections.posts | last %}
     {%- if post %}
     <article class="item">
-      <span class="tag">Blog &middot; {{ post.date | longDate }}</span>
+      <div class="ihead"><span class="kind">From the blog</span><time datetime="{{ post.date | isoDate }}">{{ post.date | longDate }}</time></div>
       <h3><a href="{{ post.url }}">{{ post.data.title }}</a></h3>
       {%- if post.data.summary or post.data.description %}
       <p>{{ post.data.summary or post.data.description }}</p>
       {%- endif %}
-      <div class="dl"><a href="/blog/">All posts</a><a href="/blog/feed.xml">Atom feed</a></div>
+      <div class="ifoot"><a class="go" href="{{ post.url }}">Read the post <span aria-hidden="true">&rarr;</span></a><span class="alt"><a href="/blog/">All posts</a><a href="/blog/feed.xml">Atom feed</a></span></div>
     </article>
     {%- endif %}
     {%- set rel = releases[0] %}
     {%- if rel %}
     <article class="item">
-      <span class="tag">Release &middot; {{ rel.date | longDate }}</span>
+      <div class="ihead"><span class="kind">Release</span><time>{{ rel.date | longDate }}</time></div>
       <h3><a href="{{ rel.url }}">Turborel {{ rel.version }}{% if rel.codename %} &ldquo;{{ rel.codename }}&rdquo;{% endif %}</a></h3>
-      <div class="dl"><a href="{{ rel.url }}">Release notes</a><a href="{{ site.github }}/releases">All releases</a></div>
+      <div class="ifoot"><a class="go" href="{{ rel.url }}">Release notes <span aria-hidden="true">&rarr;</span></a><span class="alt"><a href="{{ site.github }}/releases">All releases</a></span></div>
     </article>
     {%- elif nightly %}
     <article class="item">
-      <span class="tag">Release &middot; {{ nightly.date | longDate }}</span>
+      <div class="ihead"><span class="kind">Latest build</span><time datetime="{{ nightly.date }}">{{ nightly.date | longDate }}</time></div>
       <h3><a href="{{ nightly.url }}">Nightly build</a></h3>
       <p>In alpha, with no numbered releases yet. Built from <code>main</code>{% if nightly.sha %} at <a href="{{ site.github }}/commit/{{ nightly.sha }}">{{ nightly.sha }}</a>{% endif %} after passing every check.</p>
-      <div class="dl">{% for d in nightly.downloads %}<a href="{{ d.url }}">{{ d.platform }}</a>{% endfor %}<a href="{{ site.github }}/pkgs/container/turborel">Container</a><a href="{{ site.github }}/releases">All releases</a></div>
+      <div class="dl">{% for d in nightly.downloads %}{% set os = "linux" if "Linux" in d.platform else ("apple" if "macOS" in d.platform else ("windows" if "Windows" in d.platform else "")) %}<a href="{{ d.url }}" title="{{ d.name }}">{% if os %}{{ os | icon(14) | safe }}{% endif %}{{ d.platform }}</a>{% endfor %}<a href="{{ site.github }}/pkgs/container/turborel" title="Built from the latest main, for amd64 and arm64">{{ "docker" | icon(14) | safe }}Container</a></div>
       <div class="pull"><span aria-hidden="true">$</span> docker pull ghcr.io/turborel/turborel:nightly</div>
+      <div class="ifoot"><a class="go" href="{{ nightly.url }}">Release notes <span aria-hidden="true">&rarr;</span></a><span class="alt"><a href="{{ site.github }}/releases">All releases</a></span></div>
     </article>
     {%- endif %}
   </div>
