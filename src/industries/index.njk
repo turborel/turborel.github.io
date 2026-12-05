@@ -10,7 +10,7 @@
   faq: [
     { q: "What is a relational database used for?", a: "A relational database keeps data in tables of rows and columns, linked by keys, and answers questions in SQL. It suits anything that must stay correct, like orders, accounts, records and inventories." },
     { q: "What are OLTP and OLAP?", a: "OLTP is online transaction processing, the many small reads and writes of an application. OLAP is online analytical processing, the large scans and aggregates of reports. Turborel does both on the same tables." },
-    { q: "Do I need a separate data warehouse?", a: "No. Turborel is HTAP. A column store table takes every insert, update and delete in the same transactions, so your main table is your analytics table. There is nothing to sync or copy." },
+    { q: "Do I need a separate data warehouse?", a: "No. Turborel is HTAP. Reports run on the tables your application writes, live and in parallel. A table stays in the row store, the default, or moves to the column store for faster scans, and both take the same transactions. There is nothing to sync or copy." },
     { q: "Is Turborel open source?", a: "Yes. Turborel is open source under the BSD-2-Clause Plus Patent License, and runs on Linux, macOS and Windows, embedded in a program or as a server." },
   ],
   eleventyComputed: {
@@ -55,8 +55,8 @@
       <h2 id="why">Why one database</h2>
       <div class="ind-mix three">
         <div><h3>Transactions</h3><p>Serializable isolation, crash recovery and every constraint checked, on many threads.</p></div>
-        <div><h3>Analytics on the same tables</h3><p>A column store table takes every write in the same transactions. Reports read it live, in parallel, with nothing to sync.</p></div>
-        <div><h3>Every kind of data</h3><p>Vectors, graphs, JSON, XML, spatial and full-text search, all in standard SQL.</p></div>
+        <div><h3>Analytics on the same tables</h3><p>Reports read the tables the application writes, live and in parallel. A table read in bulk can move to the column store and still take every write.</p></div>
+        <div><h3>Every kind of data</h3><p>Vectors, graphs, JSON, XML, spatial and full-text search, all in SQL.</p></div>
       </div>
     </div>
   </section>

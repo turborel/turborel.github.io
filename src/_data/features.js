@@ -5,12 +5,12 @@
 export default [
   {
     name: "Standard SQL",
-    text: "SQL from SQL-86 through SQL:2023, implemented clause by clause from the standards’ own text.",
+    text: "SQL-86 in full, SQL-92 nearly so, and SQL:2023 feature by feature, written from the standards’ own text.",
     example: "SELECT NAME, RANK() OVER (ORDER BY SALARY DESC NULLS LAST) AS R\n  FROM STAFF ORDER BY R;",
   },
   {
     name: "Row or columnar",
-    text: "Row storage for transactions, columnar for analytics, chosen per table under the same SQL. MVCC, a write-ahead log and crash recovery, up to <code>SERIALIZABLE</code>.",
+    text: "The row store, the default, for rows fetched by key and changed. The column store for tables read in bulk. Chosen per table, both take every statement in the same transactions, with MVCC, a write-ahead log and crash recovery, up to <code>SERIALIZABLE</code>.",
     example: "CREATE TABLE VISITS (ID INTEGER PRIMARY KEY, ROOM CHAR(4), MINUTES INTEGER)\n  USING COLUMNSTORE WITH (COLUMNSTORE.ORDER = 'ROOM');",
   },
   {
@@ -45,7 +45,7 @@ export default [
   },
   {
     name: "Full-text search",
-    text: "43 languages, with stemming, thesauri and BM25 ranking.",
+    text: "43 languages, with stemming where a language has it, thesauri and BM25 ranking.",
     example: "SELECT ID, SUBJECT FROM TICKETS WHERE TEXT_MATCHES(BODY, 'password reset');",
   },
   {
@@ -65,7 +65,7 @@ export default [
   },
   {
     name: "Security",
-    text: "Encryption at rest, TLS 1.3 with post-quantum key exchange, roles and privileges, a log of each user’s statements, and per-user limits on connections, statements and workers.",
+    text: "Encryption at rest, TLS 1.3 with post-quantum key exchange, roles and privileges, a statement log per user you choose, and per-user limits on connections, statements and workers.",
     example: "turboreld --dir db --keys keys --set STORAGE.ENCODINGS=LZ4,AES-256-GCM:MASTER\nturboreld --dir db tls init",
   },
   {

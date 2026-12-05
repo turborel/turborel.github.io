@@ -126,6 +126,14 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 @keyframes drift3 { to { transform: translate(16%, -10%) scale(1.2); } }
 /* a section marker lands with its heading in view below the header, not under it */
 #h-connect, #h-inds, #h-news { scroll-margin-top: clamp(110px, 16vh, 150px); }
+/* the scrollbar: a thin ember pill on a track a shade off the page, as on the other pages in dark */
+@supports not selector(::-webkit-scrollbar) { html { scrollbar-color: #E4532F #140C0D; } * { scrollbar-width: thin; } }
+::-webkit-scrollbar { width: 12px; height: 12px; background: transparent; }
+::-webkit-scrollbar-track { background: transparent; }
+html::-webkit-scrollbar-track { background: #140C0D; }
+::-webkit-scrollbar-thumb { background: #E4532F; background-clip: padding-box; border: 3px solid transparent; border-radius: 999px; min-height: 40px; }
+::-webkit-scrollbar-thumb:hover { background-color: #F07A4E; }
+::-webkit-scrollbar-corner { background: transparent; }
 .pager { position: fixed; right: max(20px, env(safe-area-inset-right, 0px)); top: 50%; z-index: 45; translate: 0 -50%; display: grid; gap: 14px; justify-items: end; }
 .pager a { display: flex; align-items: center; gap: 14px; text-decoration: none; font-size: 12px; font-weight: 400; letter-spacing: 0.06em; color: var(--muted); }
 .pager span { opacity: 0; translate: 6px 0; transition: opacity 0.4s, translate 0.4s; }
@@ -389,7 +397,7 @@ html:not(.js) .xp { display: none; }
   <canvas id="silk" aria-hidden="true"></canvas>
   <div class="glow" id="sglow"></div>
   <div class="wrap">
-    <p class="big lead reveal">Built from scratch in Rust, Turborel (TUR-boh-rel) is a relational database designed for high performance and a small footprint, with broad compatibility across the modern ecosystem.</p>
+    <p class="big lead reveal">A relational database built in Rust. Turborel (TUR-boh-rel) keeps transactions, analytics and every kind of data in one place.</p>
     <h2 id="h-inside" class="vh">What&rsquo;s inside</h2>
     <div class="xp reveal">
       <ul class="xl" id="xl" role="tablist" aria-label="Features" aria-orientation="vertical"></ul>
