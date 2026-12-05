@@ -32,10 +32,11 @@
       <article class="card{% if loop.first and pagination.pageNumber == 0 %} lead{% endif %}">
         {% if post.data.coverSrc %}<span class="art"><img src="{{ post.data.coverSrc }}" alt="" width="1200" height="630" loading="lazy"></span>{% else %}<span class="art mark"><img src="/assets/turborel-mascot-white.svg" alt="" width="40" height="52"></span>{% endif %}
         <div class="body">
-          <p class="kicker"><time datetime="{{ post.date | isoDate }}">{{ post.date | longDate }}</time>{% for t in post.data.tags | postTags %} · {{ t }}{% endfor %}</p>
           <h2><a href="{{ post.url }}">{{ post.data.title }}</a></h2>
           {% if post.data.description %}<p>{{ post.data.description }}</p>{% endif %}
-          <p class="by">By {{ post.data.postAuthors | authorLinks | safe }}</p>
+          <p class="by">By {{ post.data.postAuthors | authorLinks | safe }} · <time datetime="{{ post.date | isoDate }}">{{ post.date | longDate }}</time></p>
+          {%- set ptags = post.data.tags | postTags %}{% if ptags.length %}
+          <ul class="tags" aria-label="Tags">{% for t in ptags %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
         </div>
       </article>
     {%- else %}

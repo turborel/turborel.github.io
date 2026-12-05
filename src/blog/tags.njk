@@ -19,9 +19,8 @@
     {% for post in collections[tag] | reverse %}{% if post.url %}
     <article class="post-summary">
       {% if post.data.coverSrc %}<a class="summary-cover" href="{{ post.url }}" tabindex="-1" aria-hidden="true"><img src="{{ post.data.coverSrc }}" alt="" width="1200" height="630" loading="lazy"></a>{% endif %}
-      <p class="kicker"><time datetime="{{ post.date | isoDate }}">{{ post.date | longDate }}</time></p>
       <h2><a href="{{ post.url }}">{{ post.data.title }}</a></h2>
-      <p class="summary-by">By {{ post.data.postAuthors | authorLinks | safe }}</p>
+      <p class="summary-by">By {{ post.data.postAuthors | authorLinks | safe }} · <time datetime="{{ post.date | isoDate }}">{{ post.date | longDate }}</time></p>
       {% if post.data.description %}<p>{{ post.data.description }}</p>{% endif %}
     </article>
     {% endif %}{% endfor %}

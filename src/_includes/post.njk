@@ -5,9 +5,10 @@ ogType: article
 ---
 <div class="wrap">
   <header class="post-head">
-    <p class="kicker"><a href="/blog/">Blog</a>{% for t in tags | postTags %} · <a href="/blog/tags/{{ t | tagSlug }}/">{{ t }}</a>{% endfor %}</p>
     <h1>{{ title }}</h1>
     {% if description %}<p class="dek">{{ description }}</p>{% endif %}
+    {%- set ptags = tags | postTags %}{% if ptags.length %}
+    <ul class="tags" aria-label="Tags">{% for t in ptags %}<li><a href="/blog/tags/{{ t | tagSlug }}/">{{ t }}</a></li>{% endfor %}</ul>{% endif %}
   </header>
   <div class="post-grid">
     <aside class="post-meta" data-pagefind-ignore>
