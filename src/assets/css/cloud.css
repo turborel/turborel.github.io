@@ -30,24 +30,28 @@
 
 /* ---- the card, until Cloud opens: on hover and focus, or .open (tap) ---- */
 .cloud-card {
-  position: absolute; top: calc(100% + 12px); right: -8px; z-index: 40; width: 380px; max-width: calc(100vw - 32px);
-  padding: 18px 18px 16px; border-radius: 10px; text-align: left; background: #FFFDF6; color: #24201F;
-  box-shadow: 0 14px 34px rgba(10, 4, 4, 0.4);
+  position: absolute; top: calc(100% + 12px); right: -8px; z-index: 40; width: 440px; max-width: calc(100vw - 32px);
+  overflow: visible; border-radius: 14px; text-align: left; background: #FFFDF8; color: #24201F;
+  box-shadow: 0 0 0 1px rgba(46, 18, 20, 0.08), 0 24px 50px -16px rgba(20, 6, 8, 0.55);
   opacity: 0; visibility: hidden; translate: 0 -4px; transition: opacity 0.18s, translate 0.18s, visibility 0s 0.18s;
 }
 .cloud-card::before { content: ""; position: absolute; top: -12px; left: 0; right: 0; height: 12px; } /* keeps hover across the gap */
-.cloud-card::after { content: ""; position: absolute; top: -6px; right: 34px; width: 12px; height: 12px; background: inherit; rotate: 45deg; border-radius: 2px; }
+.cloud-card::after { content: ""; position: absolute; top: -6px; right: 34px; width: 12px; height: 12px; background: #1A0D0E; rotate: 45deg; border-radius: 2px; }
 @media (hover: hover) { .cloud:hover .cloud-card { opacity: 1; visibility: visible; translate: 0 0; transition-delay: 0s; } }
 .cloud:focus-within .cloud-card, .cloud.open .cloud-card { opacity: 1; visibility: visible; translate: 0 0; transition-delay: 0s; }
-.cloud-card p { margin: 0 0 10px; font-size: 13.5px; line-height: 1.5; color: #5A4D49; }
-.cloud-card .cc-title { margin-bottom: 6px; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.25; color: #2E1214; }
-.cloud-card .cc-lead { font-size: 15px; font-weight: 500; line-height: 1.4; color: #2E1214; }
-.cloud-card .cc-cta { margin-bottom: 12px; font-weight: 600; color: #2E1214; }
+/* the head: ink with an ember glow and contour lines, as on the home page's cover */
+.cc-head { position: relative; overflow: hidden; padding: 22px 22px 20px; border-radius: 14px 14px 0 0; background: radial-gradient(ellipse 70% 120% at 100% 0%, rgba(228, 83, 47, 0.45), transparent 65%), #1A0D0E; }
+.cc-lines { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.5; pointer-events: none; }
+.cloud-card .cc-title { position: relative; margin: 0; font-size: 26px; font-weight: 300; letter-spacing: -0.03em; line-height: 1.1; color: #fff; }
+.cloud-card .cc-lead { position: relative; margin: 8px 0 0; font-size: 14px; line-height: 1.45; color: rgba(241, 221, 210, 0.78); }
+.cc-body { padding: 16px 22px 18px; }
+.cloud-card .cc-body p { margin: 0 0 10px; font-size: 13.5px; line-height: 1.55; color: #5A4D49; }
+.cloud-card .cc-body .cc-cta { margin-bottom: 12px; color: #2E1214; }
 .cloud-card .nl-form { display: flex; flex-wrap: wrap; gap: 6px; }
-.cloud-card input { flex: 1; min-width: 0; padding: 8px 10px; font: inherit; font-size: 13.5px; color: #24201F; background: #fff; border: 1px solid #DCCFC6; border-radius: 6px; }
-.cloud-card input:focus { outline: 2px solid #5C282B; outline-offset: 0; border-color: transparent; }
-.cloud-card button[type="submit"] { padding: 8px 12px; font: inherit; font-size: 13.5px; font-weight: 600; color: #fff; background: #5C282B; border: 0; border-radius: 6px; cursor: pointer; }
-.cloud-card button[type="submit"]:hover { background: #45191C; }
+.cloud-card input { flex: 1; min-width: 0; padding: 9px 11px; font: inherit; font-size: 13.5px; color: #24201F; background: #fff; border: 1px solid #DCCFC6; border-radius: 8px; }
+.cloud-card input:focus { outline: 2px solid #E4532F; outline-offset: 0; border-color: transparent; }
+.cloud-card button[type="submit"] { padding: 9px 14px; font: inherit; font-size: 13.5px; font-weight: 600; color: #fff; background: #E4532F; border: 0; border-radius: 8px; cursor: pointer; }
+.cloud-card button[type="submit"]:hover { background: #C8431F; }
 .cloud-card .nl-done { margin: 0; font-weight: 600; color: #3F6B1E; }
 
 /* sent: the fields go, the thanks stays */
