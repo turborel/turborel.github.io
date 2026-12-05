@@ -681,3 +681,10 @@ pre.code.output { background: var(--out-bg); border-style: dashed; }
   :where(:root[data-theme="dark"]) .pa:hover, :where(:root[data-theme="dark"]) .copy-code:hover { color: #fff; border-color: #3A2B2C; }
 }
 @media print { .page-actions, .copy-code { display: none; } }
+
+/* GitHub in the nav as its mark; named in the phone menu */
+.site-nav .nav-gh { display: inline-flex; align-items: center; }
+.site-nav .nav-gh svg { display: block; }
+.site-nav .nav-gh span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.js .site-nav.open .nav-gh { gap: 10px; }
+.js .site-nav.open .nav-gh span { position: static; width: auto; height: auto; overflow: visible; clip: auto; }

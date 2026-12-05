@@ -50,10 +50,10 @@
     {% include "theme-toggle.njk" %}
     {% include "menu.njk" %}
     <nav class="site-nav" id="site-nav" aria-label="Site">
+      <a href="/ecosystem/"{% if section == "ecosystem" %} aria-current="page"{% endif %}>Ecosystem</a>
       <a href="/docs/"{% if section == "docs" %} aria-current="page"{% endif %}>Docs</a>
       <a href="/blog/"{% if section == "blog" %} aria-current="page"{% endif %}>Blog</a>
-      <a href="/ecosystem/"{% if section == "ecosystem" %} aria-current="page"{% endif %}>Ecosystem</a>
-      <a href="{{ site.github }}">GitHub</a>
+      <a class="nav-gh" href="{{ site.github }}" aria-label="GitHub" title="GitHub">{{ "github" | icon(19) | safe }}<span>GitHub</span></a>
     </nav>
     {% include "cloud.njk" %}
   </div>
