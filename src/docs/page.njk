@@ -120,6 +120,8 @@
       <p>{{ doc.banner.text }}{% if doc.banner.link %} <a href="{{ doc.banner.link.url }}">{{ doc.banner.link.label }}</a>{% endif %}</p>
     </div>
     {% endif %}
+    {%- set trail = "" %}{% for c in doc.crumbs.slice(1, -1) %}{% set trail = trail + (" › " if trail else "") + c.label %}{% endfor %}
+    <span hidden data-pagefind-meta="trail">{{ trail or "Documentation" }}</span>
     <article class="doc">
       {#- the page's actions under its title, as on Stripe's docs #}
       {%- set cut = doc.html.indexOf("</h1>") %}

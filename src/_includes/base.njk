@@ -44,9 +44,10 @@
     </a>
     <form class="hsearch" role="search" action="/search/" method="get">
       <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l3.6 3.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-      <input id="hq" name="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off">
+      <input id="hq" name="q" type="search" {% if section == "docs" %}placeholder="Search the docs" aria-label="Search the docs"{% else %}placeholder="Search" aria-label="Search the docs and blog"{% endif %} autocomplete="off">
       <kbd aria-hidden="true">/</kbd>
     </form>
+    <button class="search-btn" type="button" data-search-open aria-label="Search" hidden><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.6 3.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
     {% include "theme-toggle.njk" %}
     {% include "menu.njk" %}
     <nav class="site-nav" id="site-nav" aria-label="Site">
@@ -95,13 +96,6 @@
     fetch(cp.getAttribute("data-copy-page")).then(function (r) { if (!r.ok) throw 0; return r.text(); })
       .then(done, function () { done(document.querySelector("article.doc").innerText); });
   });
-  // "/" jumps to the header's search box, unless you're already typing.
-  var q = document.getElementById("hq");
-  document.addEventListener("keydown", function (e) {
-    if (!q || e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey) return;
-    var t = e.target; if (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
-    e.preventDefault(); q.focus();
-  });
   // On this page: mark the heading in view (docs' right column, a post's left).
   var links = [].slice.call(document.querySelectorAll(".otp a, .ptoc a, .eco-nav a"));
   if (!links.length || !("IntersectionObserver" in window)) return;
@@ -119,5 +113,6 @@
 </script>
 {% include "consent.njk" %}
 <script src="{{ '/assets/js/cloud.js' | versioned }}" defer></script>
+<script src="{{ '/assets/js/search.js' | versioned }}" defer></script>
 </body>
 </html>

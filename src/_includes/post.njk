@@ -24,6 +24,8 @@ ogType: article
       {% endif %}
     </aside>
     <main id="content" data-pagefind-body>
+      <span hidden data-pagefind-meta="trail">Blog</span>
+      <span hidden data-pagefind-meta="title">{{ title }}</span>
       <article class="post doc">
       {% if coverSrc %}<figure class="cover">
         <img src="{{ coverSrc }}" alt="{{ coverAlt }}" width="1200" height="630">

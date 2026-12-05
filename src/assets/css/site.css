@@ -75,7 +75,8 @@ a:hover { color: var(--rust-dark); text-decoration: underline; text-underline-of
 .brand .mark { display: block; width: 19px; height: 32px; background: currentColor; -webkit-mask: url(/assets/turborel-mascot-white.svg) center / contain no-repeat; mask: url(/assets/turborel-mascot-white.svg) center / contain no-repeat; }
 .brand span { font-family: var(--serif); font-size: 22px; font-weight: 700; line-height: 1; }
 
-/* the search box in the header: a pill that opens /search/ ("/" focuses it) */
+/* the search box in the header: a pill that opens the search dialog
+   (search.js; "/" or Ctrl/Cmd+K too), or the /search/ page without JavaScript */
 .hsearch { order: 1; flex: 0 1 300px; margin-left: 28px; position: relative; }
 .hsearch input {
   width: 100%; height: 38px; padding: 0 40px 0 36px; font: 14px var(--sans); color: var(--ink);
@@ -83,6 +84,59 @@ a:hover { color: var(--rust-dark); text-decoration: underline; text-underline-of
 }
 .hsearch input::placeholder { color: var(--muted); }
 .hsearch input:focus { outline: none; background: #fff; border-color: var(--accent); }
+.hsearch input[readonly] { cursor: pointer; }
+.hsearch input[readonly]:hover { border-color: #DCCFC8; }
+.search-btn { order: 4; display: none; align-items: center; justify-content: center; width: 36px; height: 36px; margin: -6px 0; padding: 0; border: 0; border-radius: 8px; background: none; color: #5A4D49; cursor: pointer; }
+.search-btn:hover { color: var(--maroon-ink); background: var(--hover); }
+
+/* the search dialog, after Stripe's: a panel near the top of the window,
+   the box, results grouped by where they're from, keys at its foot */
+.sx { position: fixed; inset: 0; z-index: 100; display: flex; justify-content: center; align-items: flex-start; padding: min(12vh, 120px) 16px 16px; }
+.sx[hidden] { display: none; }
+.sx-scrim { position: absolute; inset: 0; background: rgba(30, 14, 15, 0.32); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); opacity: 0; transition: opacity 0.16s; }
+.sx-panel {
+  position: relative; display: flex; flex-direction: column; width: 100%; max-width: 640px; max-height: min(640px, calc(100vh - min(12vh, 120px) - 32px));
+  background: #fff; border: 1px solid var(--rule); border-radius: 14px; overflow: hidden;
+  box-shadow: 0 1px 2px rgba(46, 18, 20, 0.06), 0 24px 64px -12px rgba(46, 18, 20, 0.28);
+  opacity: 0; transform: translateY(-6px) scale(0.985); transition: opacity 0.16s, transform 0.16s;
+}
+.sx.in .sx-scrim, .sx.in .sx-panel { opacity: 1; }
+.sx.in .sx-panel { transform: none; }
+.sx-bar { display: flex; align-items: center; gap: 12px; padding: 0 14px 0 18px; border-bottom: 1px solid var(--rule); color: var(--muted); }
+.sx-bar input { flex: 1; min-width: 0; height: 58px; padding: 0; border: 0; background: none; font: 17px var(--sans); color: var(--maroon-ink); outline: none; }
+.sx-bar input::placeholder { color: var(--muted); }
+.sx-bar input::-webkit-search-cancel-button { display: none; }
+.sx-esc { padding: 3px 8px; font: 12px var(--mono); color: var(--muted); background: var(--band); border: 1px solid var(--rule); border-radius: 6px; cursor: pointer; }
+.sx-esc:hover { color: var(--maroon-ink); }
+.sx-list { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 6px 8px 10px; scroll-padding: 34px 0 8px; }
+.sx-group { position: sticky; top: -6px; z-index: 1; margin: 0; padding: 12px 10px 6px; font-size: 12px; font-weight: 600; letter-spacing: 0.02em; color: var(--muted); background: #fff; }
+.sx-hit { display: flex; align-items: flex-start; gap: 12px; padding: 10px 12px; border-radius: 9px; color: var(--ink); text-decoration: none; scroll-margin: 6px; }
+.sx-hit.sub { padding-left: 40px; }
+.sx-ic { flex: none; display: grid; place-items: center; width: 28px; height: 28px; margin-top: 1px; border: 1px solid var(--rule); border-radius: 7px; color: var(--muted); background: #fff; }
+.sx-hit.sub { padding-top: 7px; padding-bottom: 7px; }
+.sx-hit.sub .sx-ic { width: 22px; height: 22px; border: 0; background: none; margin-top: 0; }
+.sx-hit.sub .sx-title { font-size: 14.5px; }
+.sx-hit.sub .sx-ex { -webkit-line-clamp: 1; }
+.sx-txt { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.sx-trail { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; color: var(--muted); }
+.sx-title { font-size: 15px; font-weight: 500; color: var(--maroon-ink); line-height: 1.35; }
+.sx-ex { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+.sx-ex mark, .sx-title mark { background: none; color: var(--rust); font-weight: 500; }
+.sx-go { flex: none; align-self: center; color: var(--muted); opacity: 0; }
+.sx-hit.on { background: var(--hover); }
+.sx-hit.on .sx-title { color: var(--accent); }
+.sx-hit.on .sx-ic { color: var(--accent); }
+.sx-hit.on .sx-go { opacity: 1; }
+.sx-none { margin: 0; padding: 28px 12px; text-align: center; font-size: 14.5px; color: var(--muted); }
+.sx-none a { color: var(--rust); }
+.sx-foot { display: flex; gap: 18px; padding: 10px 18px; border-top: 1px solid var(--rule); font-size: 12px; color: var(--muted); background: var(--band); }
+.sx-foot kbd { display: inline-grid; place-items: center; min-width: 20px; height: 20px; margin-right: 3px; padding: 0 5px; font: 11px var(--mono); color: var(--muted); background: #fff; border: 1px solid var(--rule); border-radius: 5px; }
+@media (max-width: 640px) {
+  .sx { padding: 0; }
+  .sx-panel { max-width: none; height: 100%; max-height: none; border: 0; border-radius: 0; }
+  .sx-foot { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .sx-scrim, .sx-panel { transition: none; } }
 .hsearch svg { position: absolute; left: 13px; top: 50%; translate: 0 -50%; color: var(--muted); pointer-events: none; }
 .hsearch kbd { position: absolute; right: 10px; top: 50%; translate: 0 -50%; padding: 1px 7px; font: 12px var(--mono); color: var(--muted); border: 1px solid var(--rule); border-radius: 5px; background: #fff; pointer-events: none; }
 
@@ -477,6 +531,16 @@ pre.code.output { background: var(--out-bg); border-style: dashed; }
   :where(:root[data-theme="dark"]) .site-nav a:hover { color: #fff; }
   :where(:root[data-theme="dark"]) .site-nav a[aria-current="page"] { color: var(--rust); }
   :where(:root[data-theme="dark"]) .hsearch input:focus, :where(:root[data-theme="dark"]) .hsearch kbd { background: #0B0607; }
+  :where(:root[data-theme="dark"]) .hsearch input[readonly]:hover { border-color: #3A2B2C; }
+  :where(:root[data-theme="dark"]) .search-btn { color: #CDBFB8; }
+  :where(:root[data-theme="dark"]) .sx-scrim { background: rgba(0, 0, 0, 0.55); }
+  :where(:root[data-theme="dark"]) .sx-panel { background: #110A0B; border-color: #2A1F20; box-shadow: 0 24px 64px -12px rgba(0, 0, 0, 0.7); }
+  :where(:root[data-theme="dark"]) .sx-group { background: #110A0B; }
+  :where(:root[data-theme="dark"]) .sx-ic, :where(:root[data-theme="dark"]) .sx-foot kbd { background: #0B0607; }
+  :where(:root[data-theme="dark"]) .sx-foot { background: #0D0708; }
+  :where(:root[data-theme="dark"]) .sx-esc { background: #0B0607; }
+  :where(:root[data-theme="dark"]) .sx-hit.on { background: #1C1213; }
+  :where(:root[data-theme="dark"]) .sx-hit.on .sx-title, :where(:root[data-theme="dark"]) .sx-hit.on .sx-ic { color: var(--rust); }
   :where(:root[data-theme="dark"]) .skip, :where(:root[data-theme="dark"]) .share a, :where(:root[data-theme="dark"]) .share button, :where(:root[data-theme="dark"]) .card { background: #110A0B; }
   :where(:root[data-theme="dark"]) .card:hover { border-color: #3A2B2C; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5); }
   :where(:root[data-theme="dark"]) .card p, :where(:root[data-theme="dark"]) .post-head .dek { color: #BFB1AA; }
@@ -541,11 +605,14 @@ pre.code.output { background: var(--out-bg); border-style: dashed; }
   .sidebar > .sb-block { order: 1; padding: 22px 0; border-top: 1px solid var(--rule); }
   .sidebar > .sb-top { order: -1; padding: 22px 0 0; border: 0; }
   .hsearch { display: none; }
+  .js .search-btn { display: inline-flex; }
 }
 @media (max-width: 520px) {
   .site-header .wrap { column-gap: 10px; } /* name, Cloud, theme and menu stay on one line at 390px */
   .site-nav { order: 6; width: 100%; margin-left: 0; }
   .theme-toggle { margin: 0 0 0 auto; }
+  .js .search-btn ~ .theme-toggle { margin-left: 0; }
+  .js .search-btn { margin-left: auto; }
   .js .menu-toggle { display: inline-flex; }
   .js .site-nav { display: none; }
   .js .site-nav.open { display: flex; flex-direction: column; gap: 0; margin-top: -4px; }
