@@ -153,8 +153,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 @media (max-width: 560px) { .strip .wrap { grid-template-columns: 1fr; } .strip a:nth-child(n+2) { border-top: 1px solid var(--hair); } }
 
 /* what's inside: a statement, then an explorer you can hover through */
-.seq { position: relative; overflow: hidden; padding-block: clamp(96px, 18vh, 240px) clamp(96px, 16vh, 220px); }
+.seq { position: relative; overflow: hidden; padding-block: clamp(96px, 18vh, 240px) clamp(80px, 12vh, 160px); }
 .seq canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+/* the contour lines thin out toward the section's foot, so Connect rises out of them with no edge */
+.seq canvas { -webkit-mask-image: linear-gradient(180deg, transparent, #000 12%, #000 62%, transparent 100%); mask-image: linear-gradient(180deg, transparent, #000 12%, #000 62%, transparent 100%); }
 .seq { transition: background-color 1.2s ease; }
 .seq .glow { transition: background 1.4s ease; }
 .seq .glow { position: absolute; inset: 0; background: radial-gradient(ellipse 55% 60% at 75% 62%, rgba(92, 40, 43, 0.6), transparent 70%); pointer-events: none; }
@@ -198,14 +200,15 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .cover { background: var(--black); }
 .cover::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(ellipse 70% 60% at 72% 46%, rgba(92, 40, 43, 0.6), transparent 72%); -webkit-mask-image: linear-gradient(180deg, transparent, #000 18%, #000 75%, transparent); mask-image: linear-gradient(180deg, transparent, #000 18%, #000 75%, transparent); }
 .cover canvas { z-index: 1; }
-.lglow { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity 0.9s ease, background-position 0.9s ease; -webkit-mask-image: linear-gradient(180deg, transparent, #000 20%, #000 80%, transparent); mask-image: linear-gradient(180deg, transparent, #000 20%, #000 80%, transparent); }
+.lglow { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity 0.9s ease, background-position 0.9s ease; -webkit-mask-image: linear-gradient(180deg, transparent 18%, #000 55%, #000 85%, transparent); mask-image: linear-gradient(180deg, transparent 18%, #000 55%, #000 85%, transparent); }
 .lglow.on { opacity: 1; }
 /* connect */
-.connect { position: relative; overflow: hidden; }
+/* not clipped top and bottom: its glows run past its edges and fade, so no line marks where it begins */
+.connect { position: relative; overflow-x: clip; overflow-y: visible; }
 .connect > .wrap { position: relative; z-index: 2; }
 .connect .aur { opacity: 0.8; }
 
-.connect { padding-block: clamp(96px, 18vh, 220px) clamp(72px, 12vh, 160px); }
+.connect { padding-block: clamp(64px, 10vh, 140px) clamp(72px, 12vh, 160px); }
 .connect h2.big, .news h2.big { font-size: clamp(40px, 4.4vw, 76px); max-width: 22ch; }
 .lw { display: flex; flex-wrap: wrap; gap: 4px 0.55em; margin-top: 12vh; font-weight: 200; font-size: clamp(44px, 6.6vw, 118px); letter-spacing: -0.035em; line-height: 1.08; }
 .lw a { position: relative; text-decoration: none; color: rgba(241, 221, 210, 0.3); transition: color 0.5s; }
