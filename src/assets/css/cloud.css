@@ -1,5 +1,5 @@
 /* The Cloud button and its card (src/_includes/cloud.njk), and the
-   newsletter's sign-up forms (newsletter-form.njk, newsletter-footer.njk).
+   newsletter's sign-up forms (newsletter-form.njk; the footer's own look is in footer.css).
    Loaded by every page, the home page's included, after its own styles. */
 
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -48,8 +48,8 @@
 @media (hover: hover) { .cloud:hover .cloud-card { opacity: 1; visibility: visible; translate: 0 0; transition-delay: 0s; } }
 .cloud:focus-within .cloud-card, .cloud.open .cloud-card { opacity: 1; visibility: visible; translate: 0 0; transition-delay: 0s; }
 .cloud-card p { margin: 0 0 10px; font-size: 13.5px; line-height: 1.5; color: #5A4D49; }
-.cloud-card .cc-title { margin-bottom: 6px; font-family: "EB Garamond", Georgia, serif; font-size: 20px; font-weight: 600; line-height: 1.2; color: #2E1214; }
-.cloud-card .cc-lead { font-family: "EB Garamond", Georgia, serif; font-size: 17px; line-height: 1.3; color: #2E1214; }
+.cloud-card .cc-title { margin-bottom: 6px; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.25; color: #2E1214; }
+.cloud-card .cc-lead { font-size: 15px; font-weight: 500; line-height: 1.4; color: #2E1214; }
 .cloud-card .cc-cta { margin-bottom: 12px; font-weight: 600; color: #2E1214; }
 .cloud-card .nl-form { display: flex; flex-wrap: wrap; gap: 6px; }
 .cloud-card input { flex: 1; min-width: 0; padding: 8px 10px; font: inherit; font-size: 13.5px; color: #24201F; background: #fff; border: 1px solid #DCCFC6; border-radius: 6px; }
@@ -57,46 +57,6 @@
 .cloud-card button[type="submit"] { padding: 8px 12px; font: inherit; font-size: 13.5px; font-weight: 600; color: #fff; background: #5C282B; border: 0; border-radius: 6px; cursor: pointer; }
 .cloud-card button[type="submit"]:hover { background: #45191C; }
 .cloud-card .nl-done { margin: 0; font-weight: 600; color: #3F6B1E; }
-
-/* ---- the footer's ground: a darker maroon under the whole footer, the
-   full width of the window, with a fine light line along its top edge. ---- */
-.footer, .site-footer { position: relative; isolation: isolate; margin-top: 48px; }
-.footer::before, .site-footer::before {
-  content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; translate: -50% 0;
-  background: #45191C; box-shadow: inset 0 1px 0 rgba(241, 221, 210, 0.1); pointer-events: none;
-}
-.footer::before { bottom: -10px; } /* the home page's column pads 10px below its footer */
-:where(:root[data-theme="dark"]) .footer::before, :where(:root[data-theme="dark"]) .site-footer::before { background: #0A0708; box-shadow: inset 0 1px 0 rgba(241, 221, 210, 0.07); }
-@media print { .footer::before, .site-footer::before { display: none; } }
-
-/* ---- the footer's one line: the field underlined with the homepage's
-   zigzag, which turns peach and runs while you type; the shapes below
-   it stay still until the form is hovered or in use ---- */
-.nl-foot { margin: 0 0 4px; }
-.nl-foot .nl-form { display: inline-flex; align-items: baseline; flex-wrap: wrap; justify-content: center; gap: 6px 14px; font-size: 14px; }
-.nl-foot label { color: #F1DDD2; letter-spacing: 0.01em; }
-.nl-foot input {
-  width: 220px; max-width: 100%; min-width: 0; padding: 4px 2px 9px; font: inherit; font-size: 14px; color: #fff; border: 0; border-radius: 0;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6'%3E%3Cpath d='M0 5 3 1l3 4 3-4 3 4' fill='none' stroke='%23F1DDD2' stroke-opacity='.45' stroke-width='1.3' stroke-linejoin='round'/%3E%3C/svg%3E") repeat-x 0 100% / 12px 6px;
-}
-.nl-foot input::placeholder { color: rgba(241, 221, 210, 0.5); }
-.nl-foot input:focus {
-  outline: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6'%3E%3Cpath d='M0 5 3 1l3 4 3-4 3 4' fill='none' stroke='%23F4B08A' stroke-width='1.3' stroke-linejoin='round'/%3E%3C/svg%3E");
-  animation: nl-run 0.9s linear infinite;
-}
-@keyframes nl-run { to { background-position-x: 12px; } }
-.nl-foot button { padding: 0; font: inherit; font-size: 14px; font-weight: 600; color: #fff; background: none; border: 0; cursor: pointer; }
-.nl-foot button span { display: inline-block; color: #F4B08A; transition: translate 0.25s; }
-.nl-foot button:hover span { translate: 4px 0; }
-.nl-foot button:focus-visible { outline: 1px dashed rgba(255, 255, 255, 0.7); outline-offset: 4px; }
-.nl-foot .nl-done { margin: 0; font-size: 14px; color: #fff; }
-.nl-sep { display: block; margin: 30px auto 26px; overflow: visible; }
-/* still at rest; they float only while the form is hovered or in use */
-.nl-foot:hover + .nl-sep > *, .nl-foot:focus-within + .nl-sep > * { animation: nl-float 1.6s ease-in-out infinite; }
-.nl-sep > :nth-child(2) { animation-delay: -0.5s; }
-.nl-sep > :nth-child(3) { animation-delay: -1s; }
-@keyframes nl-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -2px; } }
 
 /* sent: the fields go, the thanks stays */
 .nl-form.sent > :not(.nl-done) { display: none; }
@@ -112,6 +72,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cloud-btn::before, .cloud-btn::after, .nl-foot input:focus, .nl-foot + .nl-sep > * { animation: none !important; }
+  .cloud-btn::before, .cloud-btn::after { animation: none !important; }
 }
-@media print { .cloud, .nl-foot, .nl-sep { display: none; } }
+@media print { .cloud { display: none; } }

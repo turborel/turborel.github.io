@@ -52,7 +52,7 @@
   },
 }
 ---
-<div class="wrap layout">
+<div class="wrap layout{% if doc.toc.length %} has-otp{% endif %}">
   <aside class="sidebar">
     <div class="sb-block sb-top">
       <h2 class="sb-title">Version</h2>
@@ -72,13 +72,25 @@
       </details>
     </div>
 
-    <form class="sb-block sb-top search" role="search" action="/search/" method="get">
-      <label class="sb-title" for="q">Quick search</label>
-      <div class="search-row">
-        <input id="q" name="q" type="search" placeholder="e.g. FETCH, SQLSTATE" autocomplete="off">
-        <button type="submit">Go</button>
-      </div>
-    </form>
+    {% if doc.volumes.length %}
+    <nav class="sb-block vols" aria-label="Manuals">
+      <a class="vol-home{% if doc.isRoot %} on{% endif %}" href="{{ doc.root }}"{% if doc.isRoot %} aria-current="page"{% endif %}>Contents</a>
+      <ul>
+      {%- for vol in doc.volumes %}
+        <li class="{{ 'open' if vol.open }}">
+          <a class="vol{% if vol.current %} on{% endif %}" href="{{ vol.url }}"{% if vol.current %} aria-current="page"{% endif %}>{{ vol.title }}</a>
+          {%- if vol.pages.length %}
+          <ul>
+          {%- for pg in vol.pages %}
+            <li><a href="{{ pg.url }}"{% if pg.current %} class="on" aria-current="page"{% endif %}>{{ pg.title }}</a></li>
+          {%- endfor %}
+          </ul>
+          {%- endif %}
+        </li>
+      {%- endfor %}
+      </ul>
+    </nav>
+    {% endif %}
 
     {% if doc.setNav %}
     <nav class="sb-block" aria-labelledby="set-title">
@@ -94,8 +106,8 @@
     {% endif %}
 
     {% if doc.toc.length %}
-    <nav class="sb-block" aria-labelledby="toc-title">
-      <h2 class="sb-title" id="toc-title">Table of Contents</h2>
+    <nav class="sb-block sb-toc" aria-labelledby="toc-title">
+      <h2 class="sb-title" id="toc-title">On this page</h2>
       <ul class="toc">
       {%- for h in doc.toc %}
         <li class="toc-{{ h.level }}"><a href="#{{ h.id }}">{{ h.title }}</a></li>
@@ -103,13 +115,6 @@
       </ul>
     </nav>
     {% endif %}
-
-    <div class="sb-block sb-extra">
-      {% if doc.prev %}<h2 class="sb-title">Previous topic</h2>
-      <p><a href="{{ doc.prev.url }}">{{ doc.prev.title }}</a></p>{% endif %}
-      {% if doc.next %}<h2 class="sb-title">Next topic</h2>
-      <p><a href="{{ doc.next.url }}">{{ doc.next.title }}</a></p>{% endif %}
-    </div>
 
     <div class="sb-block sb-extra">
       <h2 class="sb-title">This Page</h2>
@@ -142,11 +147,21 @@
     </article>
     {% if doc.prev or doc.next %}
     <nav class="pager" aria-label="Pagination" data-pagefind-ignore>
-      {% if doc.prev %}<a class="pager-prev" href="{{ doc.prev.url }}" rel="prev"><span>Previous</span>« {{ doc.prev.title }}</a>{% else %}<span></span>{% endif %}
-      {% if doc.next %}<a class="pager-next" href="{{ doc.next.url }}" rel="next"><span>Next</span>{{ doc.next.title }} »</a>{% endif %}
+      {% if doc.prev %}<a class="pager-prev" href="{{ doc.prev.url }}" rel="prev"><span>Previous</span>{{ doc.prev.title }}</a>{% else %}<span></span>{% endif %}
+      {% if doc.next %}<a class="pager-next" href="{{ doc.next.url }}" rel="next"><span>Next</span>{{ doc.next.title }}</a>{% endif %}
     </nav>
     {% endif %}
   </main>
+  {% if doc.toc.length %}
+  <nav class="otp" aria-label="On this page">
+    <h2 class="sb-title">On this page</h2>
+    <ul>
+    {%- for h in doc.toc %}
+      <li class="toc-{{ h.level }}"><a href="#{{ h.id }}">{{ h.title }}</a></li>
+    {%- endfor %}
+    </ul>
+  </nav>
+  {% endif %}
 </div>
 <script>
 // Close the version menu on a click elsewhere or Escape. Works without this too.

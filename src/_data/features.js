@@ -1,73 +1,76 @@
-// The features listed on the home page: the names run together as one line
-// of type, and picking one shows its text in the card beside them.
-// text may hold simple HTML (<code>).
+// The features on the home page, in order: picking a name shows its text and
+// example in the panel beside the list (on phones, under the name).
+// text may hold simple HTML (<a>, <code>); example is plain text, shown as
+// code with its SQL keywords picked out.
 export default [
   {
-    name: "Strict SQL conformance",
-    text: "Standard SQL is treated as one language, from SQL-86 through SQL:2023, and built clause by clause from the standards’ own text. <a target='_blank' href='https://github.com/turborel/turborel/blob/main/CONFORMANCE.md'>CONFORMANCE.md</a> lists every feature it claims.",
+    name: "Standard SQL",
+    text: "Every SQL standard from SQL-86 to SQL:2023, implemented clause by clause from the standards’ own text.",
+    example: "SELECT NAME, RANK() OVER (ORDER BY SALARY DESC NULLS LAST) AS R\n  FROM STAFF ORDER BY R;",
   },
   {
-    name: "Highly extensible",
-    text: "Storage engines, index methods, data types, functions, optimizer rules, encodings, collations, full-text languages, embedding models, authentication and more are all plug-in points. Each has a built-in version you can replace or add to, and a plug-in can also run as a program of its own, installed from a signed package.",
+    name: "Row or columnar",
+    text: "Row storage for transactions, columnar for analytics, chosen per table under the same SQL. MVCC, a write-ahead log and crash recovery, up to <code>SERIALIZABLE</code>.",
+    example: "CREATE TABLE VISITS (ID INTEGER PRIMARY KEY, ROOM CHAR(4), MINUTES INTEGER)\n  USING COLUMNSTORE WITH (COLUMNSTORE.ORDER = 'ROOM');",
   },
   {
-    name: "Row and columnar engines",
-    text: "Each table picks row storage for transactional work or columnar storage for analytics, under the same SQL, and a table can be partitioned. Transactions use multi-version concurrency control, savepoints, a write-ahead log and crash recovery, at any level up to <code>SERIALIZABLE</code>.",
+    name: "Parallel queries",
+    text: "Vectorized execution on every core, tables read in morsels by whichever thread is free. On a replica group, one query spreads across the members.",
+    example: "SET EXECUTOR.SPREAD_MEMBERS = 2;",
   },
   {
-    name: "Massively parallel queries",
-    text: "Queries run vectorized on every core, their tables read in morsels by whichever thread is free. On a replica group a query spreads its parallel parts over the other members, each reading its own copy, and a member lost midway costs only time, never rows.",
-  },
-  {
-    name: "Disaggregated compute and storage",
-    text: "A cluster splits a database across log, page and compute nodes. A compute node keeps no files, so it starts on any machine with no data copied, and each range of the database gets a writer of its own. Files can live in an object store, where copies of a database as of any point share its files.",
-  },
-  {
-    name: "An index for each kind of data",
-    text: "B-link trees and hash tables, over expressions too, R-trees, inverted indexes for full text, JSON and XML, reachability indexes for graphs, and DiskANN, HNSW and IVF for vectors come built in, and each is built in parallel. A cost-based planner picks among them.",
+    name: "Indexes",
+    text: "B-link trees, hash, R-trees, inverted and reachability indexes, each built in parallel. A cost-based planner picks the right one.",
+    example: "CREATE INDEX ZONES_BOUNDARY ON ZONES (BOUNDARY) USING RTREE;\nCREATE INDEX EMPLOYEES_NAME ON EMPLOYEES (NAME) USING HASH;",
   },
   {
     name: "Vectors",
-    text: "Dense and sparse embeddings, with DiskANN, HNSW and IVF indexes, and embedding models defined in the database. Hybrid search combines vector similarity, full-text ranking and SQL filters in one query.",
+    text: "Dense and sparse embeddings with DiskANN, HNSW and IVF. Hybrid search mixes similarity, text ranking and SQL filters in one query.",
+    example: "CREATE VECTOR INDEX RECIPES_V ON RECIPES (EMBEDDING) USING HNSW WITH (METRIC = 'COSINE');\nSELECT TITLE FROM RECIPES\n  ORDER BY EMBEDDING <-> (SELECT EMBEDDING FROM RECIPES WHERE ID = 1) FETCH FIRST 3 ROWS ONLY;",
   },
   {
     name: "Graphs",
-    text: "GQL, SQL/PGQ and openCypher over property graphs or native node and edge tables, in the same transactions as the rest of your data. Algorithms such as PageRank, Louvain and betweenness run on many threads.",
+    text: "GQL, SQL/PGQ and openCypher in the same transactions as your tables. PageRank, Louvain and betweenness run on many threads.",
+    example: "SELECT * FROM GRAPH_TABLE (BANK\n  MATCH ANY SHORTEST (a WHERE a.owner = 'Scott')-[t]->+(b WHERE b.owner = 'Dave')\n  COLUMNS (SUM(t.amount) AS MOVED));",
   },
   {
-    name: "JSON",
-    text: "A JSON type, the SQL/JSON path language, <code>JSON_TABLE</code>, <code>JSON_VALUE</code>, <code>JSON_QUERY</code> and <code>JSON_EXISTS</code>, and the JSON constructors and aggregates.",
+    name: "JSON and XML",
+    text: "JSON with SQL/JSON paths and <code>JSON_TABLE</code>. XML with XQuery 1.0 and XML Schema. Both stored as types of their own and queried in SQL.",
+    example: "SELECT ID, JSON_VALUE(DOC, 'lax $.customer' RETURNING VARCHAR(10)) AS CUSTOMER\n  FROM ORDERS;",
   },
   {
-    name: "XML",
-    text: "An XML type queried in XQuery 1.0 by <code>XMLQUERY</code> and <code>XMLTABLE</code>, validated against registered XML Schemas, and published from SQL with <code>XMLELEMENT</code> and <code>XMLAGG</code>.",
+    name: "Spatial",
+    text: "SQL/MM geometries in WKT and WKB, with topologies, spatial networks and linear referencing.",
+    example: "SELECT NAME FROM DEPOTS\n  WHERE ST_DISTANCE(LOCATION, ST_POINT(400, 300)) <= 600;",
   },
   {
-    name: "Spatial and full-text search",
-    text: "SQL/MM Spatial with geometries in WKT and WKB, topologies, spatial networks and linear referencing. Full-text search in 43 languages, with stemming, thesauri and BM25 ranking.",
+    name: "Full-text search",
+    text: "43 languages, with stemming, thesauri and BM25 ranking.",
+    example: "SELECT ID, SUBJECT FROM TICKETS WHERE TEXT_MATCHES(BODY, 'password reset');",
   },
   {
-    name: "Time-aware data",
-    text: "Application-time periods, system-versioned tables and bitemporal queries with <code>FOR SYSTEM_TIME AS OF</code>.",
+    name: "Temporal tables",
+    text: "Application time, system versioning or both. Ask what a row held at any moment with <code>FOR SYSTEM_TIME AS OF</code>.",
+    example: "SELECT ITEM, PRICE FROM FARES FOR SYSTEM_TIME AS OF DATE '2000-01-01';",
   },
   {
     name: "Analytics",
-    text: "Window functions, grouping sets, recursive queries and <code>MATCH_RECOGNIZE</code>. Sorts and joins spill to disk under one memory budget, and <code>EXPLAIN ANALYZE</code> shows what each operator did.",
+    text: "Window functions, grouping sets, recursive queries and <code>MATCH_RECOGNIZE</code>. Big sorts and joins spill to disk, and <code>EXPLAIN ANALYZE</code> shows each step.",
+    example: "SELECT * FROM PRICES MATCH_RECOGNIZE (PARTITION BY TICKER ORDER BY D\n  MEASURES MATCH_NUMBER() AS N PATTERN (STRT DOWN+ UP+)\n  DEFINE DOWN AS PRICE < PREV(PRICE), UP AS PRICE > PREV(PRICE)) AS M;",
   },
   {
-    name: "Logic in the database",
-    text: "Stored procedures in SQL/PSM, triggers, user-defined and structured types, and polymorphic table functions, with a debugger for routines.",
+    name: "Stored logic",
+    text: "Procedures in SQL/PSM, triggers, user-defined types and polymorphic table functions, with a debugger for routines.",
+    example: "CREATE PROCEDURE RAISE_DEPT (IN CODE CHAR(3), IN PERCENT INTEGER) MODIFIES SQL DATA\n  UPDATE EMPLOYEES SET SALARY = SALARY * (100 + PERCENT) / 100 WHERE DEPT = CODE;\nCALL RAISE_DEPT('OPS', 10);",
   },
   {
-    name: "Secure",
-    text: "Encryption at rest with AES-256-GCM or ChaCha20-Poly1305, LZ4 compression, roles and privileges, and TLS 1.3 with post-quantum key exchange. Each user can be held to limits on connections, statements and workers.",
+    name: "Security",
+    text: "Encryption at rest, TLS 1.3 with post-quantum key exchange, roles and privileges, and per-user limits on connections and workers.",
+    example: "turboreld --dir db --keys keys --set STORAGE.ENCODINGS=LZ4,AES-256-GCM:MASTER\nturboreld --dir db tls init",
   },
   {
-    name: "Replicated",
-    text: "Viewstamped Replication over mutual TLS chooses a new primary within seconds, and a new member is seeded from a backup. Online backups restore to a point in time.",
-  },
-  {
-    name: "Embedded or as a server",
-    text: "Run it inside your Rust app as a library, or as the <code>turboreld</code> server over TCP, Unix sockets or Windows named pipes, with several databases in one server.",
+    name: "Extensible",
+    text: "Storage engines, indexes, types, functions, languages and more are plug-ins. Replace the built-in ones or add your own from signed packages.",
+    example: "CREATE EXTENSION EXAMPLE;",
   },
 ];

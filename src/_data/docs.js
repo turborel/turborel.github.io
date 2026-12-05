@@ -160,6 +160,23 @@ function load() {
       titleOf.set(p.rel, m ? m[1].replace(/[`*_]/g, "").trim() : p.pagePath || "Contents");
     }
 
+    // The sidebar's map of the set: each volume (a folder with a README),
+    // in reading order, with the pages directly in it.
+    const volumes = [];
+    for (const p of parsed) {
+      const parts = p.rel.split("/");
+      if (parts.length < 2) continue;
+      let vol = volumes.find((x) => x.dir === parts[0]);
+      if (!vol) {
+        const readme = set.files.find((f) => f.toLowerCase() === `${parts[0]}/readme.md`);
+        vol = { dir: parts[0], readme, title: readme ? titleOf.get(readme) : parts[0], pages: [] };
+        volumes.push(vol);
+      }
+      const depth2 = parts.length === 2 && p.rel !== vol.readme;
+      const subReadme = parts.length === 3 && parts[2].toLowerCase() === "readme.md";
+      if (depth2 || subReadme) vol.pages.push(p);
+    }
+
     for (const target of v.targets) {
       const isCanonicalTree = target === "/docs/";
       parsed.forEach((p, idx) => {
@@ -322,6 +339,18 @@ function load() {
           html,
           toc,
           crumbs,
+          // The sidebar: every volume, the one this page is in opened up.
+          volumes: volumes.map((vol) => {
+            const at = (x) => target + (fileToPath.get(x) ? fileToPath.get(x) + "/" : "");
+            const open = p.rel.split("/")[0] === vol.dir;
+            return {
+              title: vol.title,
+              url: vol.readme ? at(vol.readme) : null,
+              current: p.rel === vol.readme,
+              open,
+              pages: open ? vol.pages.map((x) => ({ title: titleOf.get(x.rel), url: at(x.rel), current: x.rel === p.rel || p.rel.startsWith(path.posix.dirname(x.rel) + "/") && x.rel.toLowerCase().endsWith("/readme.md") && path.posix.dirname(x.rel) !== vol.dir })) : [],
+            };
+          }),
           prev: link(idx - 1),
           next: link(idx + 1),
           root: target,

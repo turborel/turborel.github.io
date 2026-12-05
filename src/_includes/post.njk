@@ -3,13 +3,28 @@ layout: base.njk
 section: blog
 ogType: article
 ---
-<div class="wrap layout">
-  {% include "blog-sidebar.njk" %}
-  <main id="content" class="sheet" data-pagefind-body>
-    <article class="post doc">
-      <p class="kicker"><time datetime="{{ page.date | isoDate }}">{{ page.date | longDate }}</time>{% for t in tags | postTags %} · <a href="/blog/tags/{{ t | tagSlug }}/">{{ t }}</a>{% endfor %}</p>
-      <h1 class="post-title">{{ title }}</h1>
-      <p class="byline">By {{ postAuthors | authorLinks | safe }} · {{ content | readingTime }} min read</p>
+<div class="wrap">
+  <header class="post-head">
+    <p class="kicker"><a href="/blog/">Blog</a>{% for t in tags | postTags %} · <a href="/blog/tags/{{ t | tagSlug }}/">{{ t }}</a>{% endfor %}</p>
+    <h1>{{ title }}</h1>
+    {% if description %}<p class="dek">{{ description }}</p>{% endif %}
+  </header>
+  <div class="post-grid">
+    <aside class="post-meta" data-pagefind-ignore>
+      <dl>
+        <div><dt>Published</dt><dd><time datetime="{{ page.date | isoDate }}">{{ page.date | longDate }}</time></dd></div>
+        <div><dt>By</dt><dd>{{ postAuthors | authorLinks | safe }}</dd></div>
+        <div><dt>Reading time</dt><dd>{{ content | readingTime }} min</dd></div>
+      </dl>
+      {% if postToc and postToc.length %}
+      <nav class="ptoc" aria-labelledby="ptoc-title">
+        <p class="sb-title" id="ptoc-title">In this post</p>
+        <ul>{%- for h in postToc %}<li class="toc-{{ h.level }}"><a href="#{{ h.id }}">{{ h.title }}</a></li>{% endfor %}</ul>
+      </nav>
+      {% endif %}
+    </aside>
+    <main id="content" data-pagefind-body>
+      <article class="post doc">
       {% if coverSrc %}<figure class="cover">
         <img src="{{ coverSrc }}" alt="{{ coverAlt }}" width="1200" height="630">
         {% set cr = coverCreditInfo %}
@@ -41,12 +56,13 @@ ogType: article
       </section>
       {% endif %}
       {% include "share.njk" %}
-    </article>
+      </article>
     {% set older = collections.posts | getPreviousCollectionItem(page) %}
     {% set newer = collections.posts | getNextCollectionItem(page) %}
     <nav class="pager" aria-label="More posts" data-pagefind-ignore>
-      {% if older %}<a class="pager-prev" href="{{ older.url }}" rel="prev"><span>Older post</span>« {{ older.data.title }}</a>{% else %}<span></span>{% endif %}
-      {% if newer %}<a class="pager-next" href="{{ newer.url }}" rel="next"><span>Newer post</span>{{ newer.data.title }} »</a>{% else %}<a class="pager-next" href="/blog/"><span>Back to</span>All posts »</a>{% endif %}
+      {% if older %}<a class="pager-prev" href="{{ older.url }}" rel="prev"><span>Older post</span>{{ older.data.title }}</a>{% else %}<span></span>{% endif %}
+      {% if newer %}<a class="pager-next" href="{{ newer.url }}" rel="next"><span>Newer post</span>{{ newer.data.title }}</a>{% else %}<a class="pager-next" href="/blog/"><span>Back to</span>All posts</a>{% endif %}
     </nav>
-  </main>
+    </main>
+  </div>
 </div>

@@ -35,7 +35,14 @@ crumbs: [{ label: "Turborel", url: "/" }, { label: "Brand" }]
       {%- endfor %}
 
       <h2 id="colours">Colours</h2>
-      <p>The site&rsquo;s palette in its light and dark themes, read from its stylesheet each time the site is built.</p>
+      <p>Eight colours, warm and dark, with one bright accent. Use Ember sparingly, as the one mark that catches the eye.</p>
+      <ul class="palette">
+        {%- for c in brand.palette %}
+        <li><span class="sw" style="background: {{ c.hex }}"></span><p class="name">{{ c.name }}</p><p class="hex"><code>{{ c.hex }}</code></p><p class="role">{{ c.role }}</p></li>
+        {%- endfor %}
+      </ul>
+      <h3 id="site-colours">On the site</h3>
+      <p>The docs and blog in their light and dark themes, read from the stylesheet each time the site is built.</p>
       <div class="table-wrap"><table class="swatches">
         <thead><tr><th scope="col">Colour</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead>
         <tbody>
@@ -52,7 +59,7 @@ crumbs: [{ label: "Turborel", url: "/" }, { label: "Brand" }]
       <ul class="fonts">
         {%- for f in brand.fonts %}
         <li>
-          <p class="specimen" style="font-family: {{ f.css }}"><span>{{ f.sample | safe }}</span></p>
+          <p class="specimen" style="font-family: {{ f.css }}; font-weight: {{ f.weight }}"><span>{{ f.sample | safe }}</span></p>
           <p class="name"><a href="{{ f.url }}">{{ f.name }}</a></p>
           <p class="role">{{ f.role }} {{ f.weights }}.</p>
         </li>

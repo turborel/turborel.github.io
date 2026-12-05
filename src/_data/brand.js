@@ -17,14 +17,13 @@ import { readFileSync } from "node:fs";
 // build rather than showing a stale colour.
 const ROLES = [
   { name: "Page", light: { rule: ["body", "background"] }, dark: { rule: ["body", "background"] } },
-  { name: "Bar", light: { v: "--maroon-deep" }, dark: { rule: [".relbar", "background"] } },
-  { name: "Sheet", light: { rule: [".sheet", "background"] }, dark: { rule: [".sheet", "background"] } },
   { name: "Headings", v: "--maroon-ink" },
   { name: "Text", v: "--ink" },
   { name: "Muted text", v: "--muted" },
   { name: "Links", v: "--rust" },
   { name: "Accent", v: "--accent" },
-  { name: "Band", v: "--band" },
+  { name: "Panels", v: "--band" },
+  { name: "Code", v: "--code-bg" },
   { name: "Rules", v: "--rule" },
 ];
 
@@ -143,13 +142,26 @@ export default {
       ],
     },
   ],
+  // The brand's palette, by name: what everything is drawn from.
+  palette: [
+    { name: "Ink", hex: "#0B0607", role: "The home page's ground and dark pages." },
+    { name: "Char", hex: "#150A0B", role: "Panels and bars on Ink." },
+    { name: "Oxblood", hex: "#2A1012", role: "Deep light and shadow behind the art." },
+    { name: "Maroon", hex: "#5C282B", role: "The brand colour: the logo tile, light-theme footer, glows." },
+    { name: "Ember", hex: "#E4532F", role: "The accent: the one bright mark in an icon, the selected item, focus." },
+    { name: "Flame", hex: "#F07A4E", role: "Ember's lighter partner, for gradients and strings in code." },
+    { name: "Cream", hex: "#F1DDD2", role: "Text and lines on dark." },
+    { name: "White", hex: "#FFFFFF", role: "Headlines on dark, and the light pages." },
+  ],
+  // The site's colours by role, read from site.css in each theme.
   colors: palette(),
 
-  // The typefaces, as site.css sets them (--serif, --sans, --mono). All
-  // three are free under the SIL Open Font License, from Google Fonts.
+  // The typefaces (src/_includes/fonts.njk loads them; site.css names them
+  // --serif, --sans, --mono). All three are free under the SIL Open Font
+  // License, from Google Fonts.
   fonts: [
-    { name: "EB Garamond", css: "var(--serif)", role: "Headings, the Turborel wordmark in the site header, and the homepage's large type.", weights: "Regular to ExtraBold, with italics", sample: "Relational Is <em>Back</em>", url: "https://fonts.google.com/specimen/EB+Garamond" },
-    { name: "Work Sans", css: "var(--sans)", role: "Body text, navigation, buttons and labels.", weights: "Regular to Bold, with italics", sample: "One database, embedded or distributed.", url: "https://fonts.google.com/specimen/Work+Sans" },
-    { name: "IBM Plex Mono", css: "var(--mono)", role: "Code, commands and query output.", weights: "Regular and SemiBold", sample: "SELECT * FROM turborel;", url: "https://fonts.google.com/specimen/IBM+Plex+Mono" },
+    { name: "EB Garamond", css: "var(--serif)", weight: 700, role: "The TURBOREL wordmark, and nothing else, in the header, the footer and the logo.", weights: "Bold", sample: "TURBOREL", url: "https://fonts.google.com/specimen/EB+Garamond" },
+    { name: "Work Sans", css: "var(--sans)", weight: 200, role: "Everything else. ExtraLight for the home page's large type, SemiBold for headings, Regular for text, navigation and buttons.", weights: "ExtraLight to Bold, with italics", sample: "Relational Is Back", url: "https://fonts.google.com/specimen/Work+Sans" },
+    { name: "IBM Plex Mono", css: "var(--mono)", weight: 400, role: "Code, commands and query output, and the home page's small labels.", weights: "Regular, Medium and SemiBold", sample: "SELECT * FROM turborel;", url: "https://fonts.google.com/specimen/IBM+Plex+Mono" },
   ],
 };

@@ -1,0 +1,31 @@
+{#- The footer on every page, the home page's too (styles in
+    assets/css/footer.css). Dark in both themes: the newsletter on one line,
+    the name pressed into the ground, the site's pages and accounts in
+    columns, then the copyright (on docs, with the licence) and any
+    footerNote. -#}
+<footer class="tf">
+  <div class="tf-aur" aria-hidden="true"><i></i><i></i></div>
+  <div class="tf-wrap">
+    <div class="tf-join">
+      <p class="tf-big">Stay in the loop.</p>
+      <div>
+        {%- set nl = { id: "footer-email", label: "Email address", show: false, button: "Subscribe <span aria-hidden=\"true\">&rarr;</span>" } %}
+        {% include "newsletter-form.njk" %}
+      </div>
+    </div>
+    <div class="tf-cols">
+      <div><a class="tf-brand" href="/" aria-label="Turborel home"><span class="m" aria-hidden="true"><i></i></span><b aria-hidden="true">TURBOREL</b></a></div>
+      <div><span class="tf-h">Docs and downloads</span><ul><li><a href="/docs/">Docs</a></li><li><a href="/docs/studio/">Studio</a></li><li><a href="/ecosystem/">Ecosystem</a></li><li><a href="{{ site.github }}/releases">Releases</a></li><li><a href="{{ site.cloud.url }}">Cloud</a></li></ul></div>
+      <div><span class="tf-h">Follow along</span><ul>{%- for l in site | socialLinks %}<li><a href="{{ l.url }}" rel="me">{{ l.label }}</a></li>{%- endfor %}<li><a href="/blog/">Blog</a></li></ul></div>
+      <div><span class="tf-h">About</span><ul><li><a href="/brand/">Brand</a></li><li><a href="/legal/privacy/">Privacy</a></li><li><a href="/legal/terms/">Terms</a></li>{% if site.analytics %}<li><a href="/legal/privacy/#cookies" data-consent-open>Cookie settings</a></li>{% endif %}</ul></div>
+    </div>
+    <div class="tf-legal">
+      {%- if page.url and page.url.startsWith("/docs/") %}
+      <p>&copy; {{ site.year }} {{ site.company }}. Licensed under the <a href="{{ site.github }}/blob/main/LICENSE">BSD-2-Clause Plus Patent License</a>.</p>
+      {%- else %}
+      <p>&copy; {{ site.year }} {{ site.company }}</p>
+      {%- endif %}
+      {% if footerNote %}<p>{{ footerNote | safe }}</p>{% endif %}
+    </div>
+  </div>
+</footer>

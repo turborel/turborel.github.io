@@ -25,11 +25,10 @@
 <link rel="alternate" type="application/atom+xml" title="The Turborel blog" href="/blog/feed.xml">
 {% if prevUrl %}<link rel="prev" href="{{ prevUrl }}">
 {% endif %}{% if nextUrl %}<link rel="next" href="{{ nextUrl }}">
-{% endif %}<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Work+Sans:ital,wght@0,400..700;1,400..700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+{% endif %}{% include "fonts.njk" %}
 <link rel="stylesheet" href="{{ '/assets/css/site.css' | versioned }}">
 <link rel="stylesheet" href="{{ '/assets/css/cloud.css' | versioned }}">
+<link rel="stylesheet" href="{{ '/assets/css/footer.css' | versioned }}">
 {% include "theme-head.njk" %}
 {% for block in extraHead or [] %}{{ block | safe }}
 {% endfor %}{% if jsonld %}<script type="application/ld+json">{{ jsonld | jsonld | safe }}</script>
@@ -40,9 +39,15 @@
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="/">
-      <img src="/assets/turborel-mascot-white.svg" alt="" width="17" height="28">
+      <img class="on-light" src="/assets/turborel-mascot.svg" alt="" width="20" height="26">
+      <img class="on-dark" src="/assets/turborel-mascot-white.svg" alt="" width="20" height="26">
       <span>TURBOREL</span>
     </a>
+    <form class="hsearch" role="search" action="/search/" method="get">
+      <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l3.6 3.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <input id="hq" name="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off">
+      <kbd aria-hidden="true">/</kbd>
+    </form>
     {% include "theme-toggle.njk" %}
     {% include "menu.njk" %}
     <nav class="site-nav" id="site-nav" aria-label="Site">
@@ -70,18 +75,31 @@
 {% endif %}
 {{ content | safe }}
 
-<footer class="site-footer">
-  {% include "newsletter-footer.njk" %}
-  {% include "social-links.njk" %}
-  {#- docs keep the full licence line; elsewhere just the copyright #}
-  {%- if page.url and page.url.startsWith("/docs/") %}
-  <p>© Copyright {{ site.year }}, {{ site.company }} Licensed under the <a href="{{ site.github }}/blob/main/LICENSE">BSD-2-Clause Plus Patent License</a>.</p>
-  {%- else %}
-  <p>© {{ site.year }} {{ site.company }}</p>
-  {%- endif %}
-  {% if footerNote %}<p>{{ footerNote | safe }}</p>{% endif %}
-  {% include "legal-links.njk" %}
-</footer>
+{% include "footer.njk" %}
+<script>
+(function () {
+  // "/" jumps to the header's search box, unless you're already typing.
+  var q = document.getElementById("hq");
+  document.addEventListener("keydown", function (e) {
+    if (!q || e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey) return;
+    var t = e.target; if (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+    e.preventDefault(); q.focus();
+  });
+  // On this page: mark the heading in view (docs' right column, a post's left).
+  var links = [].slice.call(document.querySelectorAll(".otp a, .ptoc a"));
+  if (!links.length || !("IntersectionObserver" in window)) return;
+  var byId = {}; links.forEach(function (a) { var id = decodeURIComponent(a.hash.slice(1)); (byId[id] = byId[id] || []).push(a); });
+  var heads = Object.keys(byId).map(function (id) { return document.getElementById(id); }).filter(Boolean), seen = {};
+  function mark() {
+    var cur = null;
+    heads.forEach(function (h) { if (h.getBoundingClientRect().top < window.innerHeight * 0.3) cur = h.id; });
+    if (!cur && heads[0]) cur = heads[0].id;
+    links.forEach(function (a) { a.classList.toggle("on", decodeURIComponent(a.hash.slice(1)) === cur); });
+  }
+  window.addEventListener("scroll", function () { requestAnimationFrame(mark); }, { passive: true });
+  mark();
+})();
+</script>
 {% include "consent.njk" %}
 <script src="{{ '/assets/js/cloud.js' | versioned }}" defer></script>
 </body>
