@@ -955,3 +955,20 @@ body ::-webkit-scrollbar { width: 9px; height: 9px; }
 /* quieter, maroon, so it doesn't pull the eye from the content; ember on hover */
 body ::-webkit-scrollbar-thumb { border-width: 2px; min-height: 32px; background-color: var(--sb-inner); }
 body ::-webkit-scrollbar-thumb:hover { background-color: var(--sb-thumb); }
+
+/* ---- the 404 page, after Stripe's: a heading, one line, six cards back into the site ---- */
+.nf .wrap { padding-top: clamp(56px, 10vh, 112px); padding-bottom: clamp(72px, 12vh, 128px); }
+.nf h1 { margin: 0; font-weight: 600; font-size: clamp(40px, 5vw, 68px); line-height: 1.04; letter-spacing: -0.035em; color: var(--maroon-ink); }
+.nf-lede { margin: 16px 0 0; max-width: 54ch; font-size: 19px; line-height: 1.55; color: #5A4D49; }
+.nf-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; list-style: none; margin: 56px 0 0; padding: 0; }
+.nf-cards a { display: block; height: 100%; padding: 22px; border: 1px solid var(--rule); border-radius: 14px; background: #fff; text-decoration: none; transition: border-color 0.2s, transform 0.3s cubic-bezier(.2, .7, .2, 1), box-shadow 0.3s; }
+.nf-cards a:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 14px 30px -18px rgba(92, 40, 43, 0.5); text-decoration: none; }
+.nf-cards svg { display: block; width: 28px; height: 28px; color: var(--accent); }
+.nf-cards b { display: block; margin-top: 14px; font-weight: 600; color: var(--maroon-ink); }
+.nf-cards span { display: block; margin-top: 4px; font-size: 14.5px; line-height: 1.5; color: var(--muted); }
+@media (max-width: 860px) { .nf-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .nf-cards { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .nf-cards a { transition: none; } }
+:where(:root[data-theme="dark"]) .nf-lede { color: #BFB1AA; }
+:where(:root[data-theme="dark"]) .nf-cards a { background: #140C0D; }
+:where(:root[data-theme="dark"]) .nf-cards b { color: #F6ECE6; }
