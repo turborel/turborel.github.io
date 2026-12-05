@@ -39,8 +39,7 @@
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="/">
-      <img class="on-light" src="/assets/turborel-mascot.svg" alt="" width="20" height="26">
-      <img class="on-dark" src="/assets/turborel-mascot-white.svg" alt="" width="20" height="26">
+      <span class="mark" aria-hidden="true"></span>
       <span>TURBOREL</span>
     </a>
     <form class="hsearch" role="search" action="/search/" method="get">
@@ -78,6 +77,24 @@
 {% include "footer.njk" %}
 <script>
 (function () {
+  // Copy buttons, on each code block and for the whole page (its Markdown
+  // source, or the page's text when that can't be fetched).
+  var COPY = '{{ "copy" | icon(15) | safe }}', CHECK = '{{ "check" | icon(15) | safe }}';
+  function flash(b, html) { var was = b.innerHTML; b.classList.add("done"); if (html) b.innerHTML = html; setTimeout(function () { b.classList.remove("done"); if (html) b.innerHTML = was; }, 1400); }
+  function put(text, b, html) { if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { flash(b, html); }); }
+  [].forEach.call(document.querySelectorAll(".doc pre.code"), function (pre) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "copy-code"; b.setAttribute("aria-label", "Copy code"); b.innerHTML = COPY;
+    b.addEventListener("click", function () { var c = pre.querySelector("code") || pre; put(c.innerText.replace(/\n$/, ""), b, CHECK); });
+    pre.appendChild(b);
+  });
+  var cp = document.querySelector("[data-copy-page]");
+  if (cp) cp.addEventListener("click", function () {
+    var label = cp.querySelector("span"), was = label.textContent;
+    var done = function (text) { put(text, cp); label.textContent = "Copied"; setTimeout(function () { label.textContent = was; }, 1400); };
+    fetch(cp.getAttribute("data-copy-page")).then(function (r) { if (!r.ok) throw 0; return r.text(); })
+      .then(done, function () { done(document.querySelector("article.doc").innerText); });
+  });
   // "/" jumps to the header's search box, unless you're already typing.
   var q = document.getElementById("hq");
   document.addEventListener("keydown", function (e) {
@@ -86,7 +103,7 @@
     e.preventDefault(); q.focus();
   });
   // On this page: mark the heading in view (docs' right column, a post's left).
-  var links = [].slice.call(document.querySelectorAll(".otp a, .ptoc a"));
+  var links = [].slice.call(document.querySelectorAll(".otp a, .ptoc a, .eco-nav a"));
   if (!links.length || !("IntersectionObserver" in window)) return;
   var byId = {}; links.forEach(function (a) { var id = decodeURIComponent(a.hash.slice(1)); (byId[id] = byId[id] || []).push(a); });
   var heads = Object.keys(byId).map(function (id) { return document.getElementById(id); }).filter(Boolean), seen = {};

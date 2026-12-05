@@ -115,6 +115,7 @@ export default function () {
     layouts: [wide(list), tall(list)],
     cliUrl: tool("CLI").url,
     colors: TOOLS,
+    brand: BRAND, // each language's colour, for /ecosystem/ too
     studioUrl: docsUrl(tool("Studio")),
     live: [0, 2, 5], // the nodes shown at first, and without JavaScript
     cylinder,

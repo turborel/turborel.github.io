@@ -177,6 +177,12 @@ function load() {
       if (depth2 || subReadme) vol.pages.push(p);
     }
 
+    // In the order the set's contents page links them (I to VI, then the
+    // appendices), any it doesn't link last.
+    const rootSrc = (parsed.find((x) => !x.rel.includes("/")) || { src: "" }).src;
+    const linkAt = (vol) => { const i = rootSrc.indexOf(`(${vol.dir}/`); return i < 0 ? Infinity : i; };
+    volumes.sort((a, b) => linkAt(a) - linkAt(b));
+
     for (const target of v.targets) {
       const isCanonicalTree = target === "/docs/";
       parsed.forEach((p, idx) => {
@@ -363,6 +369,7 @@ function load() {
               ? `This page in Turborel ${v.title}; the link stays on this release after newer ones`
               : `This page as built from ${set.refName}; it changes as ${set.refName} does`,
           sourceUrl: `https://github.com/${set.repo}/blob/${set.refName}/doc/${p.rel}`,
+          rawUrl: `https://raw.githubusercontent.com/${set.repo}/${set.refName}/doc/${p.rel}`,
           source: { repo: set.repo, refName: set.refName, sha: set.sha, date: set.date },
           // A driver's or Studio's own links, for the sidebar.
           setNav: set.main ? null : { label: set.label, repo: set.repo, home: target + setRoot, installing: installing ? target + installing + "/" : null },

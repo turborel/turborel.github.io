@@ -7,34 +7,26 @@
 /* ---- the Cloud button: frosted glass with two layers of colour drifting
    against each other behind it ---- */
 .cloud { position: relative; order: 1; margin-left: 8px; font-family: "Work Sans", system-ui, sans-serif; }
+/* An ember pill, the brand's one bright colour, so it reads on the ink home
+   page and the white docs alike: a flame-to-ember gradient, a fine light top
+   edge, a soft ember glow, and a slow sheen that runs across on hover. */
 .cloud-btn {
   position: relative; overflow: hidden; isolation: isolate; display: inline-flex; align-items: center;
-  padding: 6px 17px; border-radius: 999px; font: inherit; font-size: 14.5px; font-weight: 500; line-height: 1.2;
-  letter-spacing: 0.02em; color: #fff; text-decoration: none; text-shadow: 0 0 8px rgba(60, 20, 25, 0.35); cursor: pointer;
-  background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.3);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 0 16px rgba(244, 176, 138, 0.18);
-  transition: border-color 0.3s, box-shadow 0.3s;
-}
-.cloud-btn::before, .cloud-btn::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; filter: blur(9px); pointer-events: none; }
-.cloud-btn::before {
-  width: 120%; height: 260%; left: -10%; top: -80%;
-  background:
-    radial-gradient(closest-side, rgba(244, 176, 138, 0.95), rgba(244, 176, 138, 0) 70%) -30% 50% / 70% 70% no-repeat,
-    radial-gradient(closest-side, rgba(199, 160, 214, 0.9), rgba(199, 160, 214, 0) 70%) 130% 50% / 70% 70% no-repeat;
-  animation: cloud-a 5s ease-in-out infinite alternate;
+  padding: 7px 18px; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 600; line-height: 1.2;
+  letter-spacing: 0.01em; color: #fff; text-decoration: none; cursor: pointer;
+  background: linear-gradient(135deg, #F07A4E, #E4532F 55%, #C8401F);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 1px 2px rgba(46, 18, 20, 0.25), 0 6px 18px rgba(228, 83, 47, 0.32);
+  transition: box-shadow 0.3s, translate 0.2s, filter 0.3s;
 }
 .cloud-btn::after {
-  width: 90%; height: 220%; left: 5%; top: -60%;
-  background:
-    radial-gradient(closest-side, rgba(134, 212, 232, 0.7), rgba(134, 212, 232, 0) 70%) 50% 50% / 60% 70% no-repeat,
-    radial-gradient(closest-side, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 70%) 0% 50% / 45% 60% no-repeat;
-  animation: cloud-b 6.5s ease-in-out infinite alternate;
+  content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%) -150% 0 / 60% 100% no-repeat;
 }
-.cloud-btn:hover, .cloud-btn[aria-expanded="true"] { color: #fff; text-decoration: none; border-color: rgba(255, 255, 255, 0.6); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 0 22px rgba(244, 176, 138, 0.35); }
-.cloud-btn:hover::before, .cloud-btn:hover::after { animation-duration: 2.2s; }
-.cloud-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-@keyframes cloud-a { 0% { translate: -28% 6%; rotate: -10deg; } 50% { translate: 8% -8%; rotate: 12deg; } 100% { translate: 30% 4%; rotate: 28deg; } }
-@keyframes cloud-b { 0% { translate: 34% -6%; scale: 0.9; } 50% { translate: -6% 8%; scale: 1.15; } 100% { translate: -32% -4%; scale: 0.95; } }
+.cloud-btn:hover, .cloud-btn[aria-expanded="true"] { color: #fff; text-decoration: none; filter: saturate(1.1) brightness(1.05); translate: 0 -1px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 2px 4px rgba(46, 18, 20, 0.25), 0 10px 26px rgba(228, 83, 47, 0.45); }
+.cloud-btn:hover::after { animation: cloud-sheen 1.1s ease forwards; }
+.cloud-btn:focus-visible { outline: 2px solid #F07A4E; outline-offset: 3px; }
+@keyframes cloud-sheen { to { background-position: 250% 0; } }
 
 /* ---- the card, until Cloud opens: on hover and focus, or .open (tap) ---- */
 .cloud-card {
@@ -72,6 +64,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cloud-btn::before, .cloud-btn::after { animation: none !important; }
+  .cloud-btn::after { animation: none !important; }
 }
 @media print { .cloud { display: none; } }

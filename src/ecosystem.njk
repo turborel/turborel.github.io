@@ -7,74 +7,133 @@ description: Use Turborel from Rust, where it's built in, or from JavaScript, Py
 crumbs: [{ label: "Turborel", url: "/" }, { label: "Ecosystem" }]
 ---
 {#- Everything here comes from src/_data/ecosystem.js; community entries are
-    added there by pull request. #}
+    added there by pull request. Laid out as Stripe lays out its SDK and
+    developer pages: an intro beside a code window, then sections of small
+    link cards, with the sections listed on the left. Each language takes
+    its brand colour from src/_data/patchbay.js, as on the home page. #}
 {%- set latest = releases[0] %}
-<div class="wrap layout single">
-  <main id="content" class="sheet">
-    <article class="doc ecosystem">
-      <h1 class="page-title">Ecosystem</h1>
-      <p class="lede">Drivers for your language, the tools that come with Turborel, ways to run it on Kubernetes, benchmarks to measure it, tests to check it under faults, and projects from the community.</p>
+{%- set ver = latest.version if latest else "alpha" %}
+{%- set ab = { "Rust": "Rs", "JavaScript": "JS", "Python": "Py", "Go": "Go", "Java": "Jv", "C#": "C#", "C++": "C++", "C": "C", "PHP": "PHP", "Ruby": "Rb" } %}
+{%- set tint = patchbay.brand %}
+{%- set gh = "github" | icon(14) | safe %}
+<div class="wrap layout eco-layout">
+  <aside class="eco-nav" aria-label="On this page">
+    <p class="sb-title">Ecosystem</p>
+    <ul>
+      <li><a href="#languages">Languages</a></li>
+      <li><a href="#tools">Tools</a></li>
+      <li><a href="#kubernetes">Kubernetes</a></li>
+      <li><a href="#testing">Benchmarks and testing</a></li>
+      <li><a href="#community">Community</a></li>
+    </ul>
+  </aside>
+  <main id="content" class="sheet ecosystem">
+    <header class="eco-hero">
+      <h1>Ecosystem</h1>
+      <p class="eco-sub">Drivers, tools and ways to run Turborel, all in one place.</p>
+      <div class="eco-intro">
+        <div>
+          <p>Rust is built in. Every other language has an official driver, released with the server. Start a server, connect with the client, then pick your language below.</p>
+          <p class="eco-links"><a href="/docs/alpha/user/getting-started/">Getting started <span aria-hidden="true">&rarr;</span></a><a href="#languages">See the drivers <span aria-hidden="true">&rarr;</span></a></p>
+        </div>
+        <figure class="term" aria-label="Starting a server and connecting">
+          <div class="term-bar"><i></i><i></i><i></i></div>
+<pre><code><span class="c"># a database in a directory, with TLS of its own</span>
+<span class="p">$</span> turboreld --dir db tls init
+<span class="p">$</span> turboreld --dir db
+<span class="p">$</span> turborel -U ann -W --tls db/tls/ca.pem
+<span class="o">Connected to turborel 0.1.0 as ANN.</span>
+<span class="o">turborel&gt;</span> <span class="k">SELECT</span> <span class="s">'hello'</span>;</code></pre>
+        </figure>
+      </div>
+    </header>
 
-      <h2>Built in</h2>
-      <p><strong>{{ ecosystem.builtin.language }}.</strong> Turborel is written in Rust, and its Rust library ships with the server and the CLI in <a href="{{ ecosystem.builtin.url }}"><code>{{ ecosystem.builtin.repo }}</code></a>. Embed the database in your application, or connect to a <code>turboreld</code> server.</p>
+    <section class="eco" aria-labelledby="languages">
+      <h2 id="languages">Languages</h2>
+      <p class="eco-lede">Maintained by the Turborel project. A driver&rsquo;s version is the server version it was built for.{% if not latest %} There are no releases yet, so each follows its repo&rsquo;s main branch.{% endif %}</p>
+      <ul class="tiles langs">
+        <li class="tile" style="--c: {{ tint['Rust'] }}">
+          <span class="mk">{{ ab["Rust"] }}</span>
+          <div class="tx">
+            <h3><a href="{{ ecosystem.builtin.url }}">Rust library</a><span class="tag">Built in</span></h3>
+            <p class="meta"><span class="gh">{{ gh }}{{ ecosystem.builtin.repo }}</span></p>
+          </div>
+        </li>
+        {%- for d in ecosystem.official %}
+        {%- set docs = patchbay.docsUrl(d) %}
+        <li class="tile" style="--c: {{ tint[d.language] or '#F1DDD2' }}">
+          <span class="mk">{{ ab[d.language] or d.language }}</span>
+          <div class="tx">
+            <h3><a href="{{ docs }}">{{ d.language }} driver</a><span class="tag">{{ ver }}</span></h3>
+            <p class="meta"><a class="gh" href="{{ d.url }}">{{ gh }}{{ d.repo }}</a></p>
+          </div>
+        </li>
+        {%- endfor %}
+      </ul>
+    </section>
 
-      <h2>Official drivers</h2>
-      <p>Maintained by the Turborel project, and released together with the server, so a driver&rsquo;s version is the server version it was built for.{% if not latest %} There are no releases yet, so every driver follows its repo&rsquo;s main branch, alongside the server&rsquo;s.{% endif %}</p>
-      <div class="table-wrap"><table>
-        <thead><tr><th>Language</th><th>Documentation</th><th>Repository</th><th>Version</th></tr></thead>
-        <tbody>
-          {%- for d in ecosystem.official %}
-          {%- set docs = patchbay.docsUrl(d) %}
-          <tr><td>{{ d.language }}</td><td>{% if docs != d.url %}<a href="{{ docs }}">Docs</a>{% else %}<span class="none">Coming</span>{% endif %}</td><td><a href="{{ d.url }}"><code>{{ d.repo }}</code></a></td><td>{% if latest %}{{ latest.version }}{% else %}alpha{% endif %}</td></tr>
-          {%- endfor %}
-        </tbody>
-      </table></div>
+    <section class="eco" aria-labelledby="tools">
+      <h2 id="tools">Tools</h2>
+      <p class="eco-lede">Programs that come with Turborel.</p>
+      <ul class="tiles cards">
+        {%- for t in ecosystem.tools %}
+        {%- set docs = patchbay.docsUrl(t) %}
+        <li class="tile">
+          <img class="ic" src="/assets/suite/turborel-{{ 'cli' if t.name == 'CLI' else 'studio' }}.svg" alt="" width="36" height="36">
+          <h3><a href="{{ docs }}">{{ t.name }}</a></h3>
+          <p>{{ t.description }}</p>
+          <p class="meta"><a class="gh" href="{{ t.url }}">{{ gh }}{{ t.repo }}</a></p>
+        </li>
+        {%- endfor %}
+      </ul>
+    </section>
 
-      <h2>Tools</h2>
-      <div class="table-wrap"><table>
-        <tbody>
-          {%- for t in ecosystem.tools %}
-          {%- set docs = patchbay.docsUrl(t) %}
-          <tr><td><strong>{% if docs != t.url %}<a href="{{ docs }}">{{ t.name }}</a>{% else %}{{ t.name }}{% endif %}</strong></td><td>{{ t.description }}</td><td><a href="{{ t.url }}"><code>{{ t.repo }}</code></a></td></tr>
-          {%- endfor %}
-        </tbody>
-      </table></div>
+    <section class="eco" aria-labelledby="kubernetes">
+      <h2 id="kubernetes">Kubernetes</h2>
+      <p class="eco-lede">Official ways to run Turborel on a cluster.</p>
+      <ul class="tiles cards">
+        {%- for k in ecosystem.kubernetes %}
+        {%- set docs = patchbay.docsUrl(k) %}
+        <li class="tile">
+          <h3><a href="{{ docs if docs != k.url else k.url }}">{{ k.name }}</a></h3>
+          <p>{{ k.description }}</p>
+          {% if k.install %}<pre class="code"><code>{{ k.install }}</code></pre>{% endif %}
+          <p class="meta"><a class="gh" href="https://github.com/{{ k.repo }}">{{ gh }}{{ k.repo }}</a></p>
+        </li>
+        {%- endfor %}
+      </ul>
+    </section>
 
-      <h2>Kubernetes</h2>
-      <div class="table-wrap"><table>
-        <tbody>
-          {%- for k in ecosystem.kubernetes %}
-          {%- set docs = patchbay.docsUrl(k) %}
-          <tr><td><strong><a href="{{ k.url }}">{{ k.name }}</a></strong></td><td>{{ k.description }}{% if k.install %}<br><code>{{ k.install }}</code>{% endif %}</td><td>{% if docs != k.url %}<a href="{{ docs }}">Docs</a>{% endif %}</td><td><a href="https://github.com/{{ k.repo }}"><code>{{ k.repo }}</code></a></td></tr>
-          {%- endfor %}
-        </tbody>
-      </table></div>
+    <section class="eco" aria-labelledby="testing">
+      <h2 id="testing">Benchmarks and testing</h2>
+      <p class="eco-lede">Turborel&rsquo;s own forks of standard tools, to run industry-standard workloads against it and test it under faults.</p>
+      <ul class="tiles cards">
+        {%- for b in ecosystem.testing %}
+        <li class="tile">
+          <h3><a href="{{ b.url }}">{{ b.name }}</a></h3>
+          <p>{{ b.description }}</p>
+          <p class="meta"><span class="gh">{{ gh }}{{ b.repo }}</span></p>
+        </li>
+        {%- endfor %}
+      </ul>
+    </section>
 
-      <h2>Benchmarks and testing</h2>
-      <p>Turborel&rsquo;s own forks of standard tools, for running industry-standard workloads against it and testing it under faults.</p>
-      <div class="table-wrap"><table>
-        <tbody>
-          {%- for b in ecosystem.testing %}
-          <tr><td><strong><a href="{{ b.url }}">{{ b.name }}</a></strong></td><td>{{ b.description }}</td><td><a href="https://github.com/{{ b.repo }}"><code>{{ b.repo }}</code></a></td></tr>
-          {%- endfor %}
-        </tbody>
-      </table></div>
-
-      <h2>From the community</h2>
-      {%- if ecosystem.community.length %}
-      <div class="table-wrap"><table>
-        <thead><tr><th>Language</th><th>Project</th><th>About</th></tr></thead>
-        <tbody>
-          {%- for c in ecosystem.community %}
-          <tr><td>{{ c.language }}</td><td><a href="{{ c.url }}">{{ c.name }}</a>{% if c.by %} by {{ c.by }}{% endif %}</td><td>{{ c.description }}</td></tr>
-          {%- endfor %}
-        </tbody>
-      </table></div>
-      <p>Community projects are listed as their authors describe them; the Turborel project doesn&rsquo;t maintain or review them.</p>
-      {%- else %}
-      <p class="none">None yet.</p>
-      {%- endif %}
-      <p>Wrote a driver or a tool? Add it to <a href="https://github.com/turborel/turborel.github.io/blob/main/src/_data/ecosystem.js"><code>src/_data/ecosystem.js</code></a> in the website&rsquo;s repository and open a pull request.</p>
-    </article>
+    <section class="eco" aria-labelledby="community">
+      <h2 id="community">From the community</h2>
+      <p class="eco-lede">Drivers and tools written by others, listed as their authors describe them. The Turborel project doesn&rsquo;t maintain or review them.</p>
+      <ul class="tiles cards">
+        {%- for c in ecosystem.community %}
+        <li class="tile">
+          <h3><a href="{{ c.url }}">{{ c.name }}</a></h3>
+          <p>{{ c.description }}</p>
+          <p class="meta"><span class="tag">{{ c.language }}</span>{% if c.by %}<span>by {{ c.by }}</span>{% endif %}</p>
+        </li>
+        {%- endfor %}
+        <li class="tile add">
+          <h3><a href="https://github.com/turborel/turborel.github.io/blob/main/src/_data/ecosystem.js">Add yours <span aria-hidden="true">&rarr;</span></a></h3>
+          <p>Wrote a driver or a tool? Add it to <code>src/_data/ecosystem.js</code> in the website&rsquo;s repository and open a pull request.</p>
+        </li>
+      </ul>
+    </section>
   </main>
 </div>
