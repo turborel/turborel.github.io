@@ -213,12 +213,12 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .lw a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0.06em; height: 2px; background: linear-gradient(90deg, var(--c), #E4532F 70%, rgba(240, 122, 78, 0)); transform: scaleX(0); transform-origin: left; transition: transform 0.6s cubic-bezier(.2, .7, .2, 1); }
 .lw a:hover::after, .lw a:focus-visible::after { transform: scaleX(1); }
 .tools { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: 12vh; border-top: 1px solid var(--hair); }
-.tool { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 22px; align-items: center; padding: 34px 30px 34px 0; text-decoration: none; }
+.tool { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 18px; align-items: center; padding: 34px 30px 34px 0; text-decoration: none; }
 .tool + .tool { padding-left: 30px; border-left: 1px solid var(--hair); }
-.tool img { width: 56px; height: 56px; }
-.tool b { display: inline-block; font-weight: 300; font-size: 30px; letter-spacing: -0.02em; color: var(--white); background: linear-gradient(90deg, #E4532F, #F07A4E 60%, rgba(240, 122, 78, 0)) left bottom / 0 2px no-repeat; padding-bottom: 4px; transition: background-size 0.6s cubic-bezier(.2, .7, .2, 1); }
+.tool img { width: 64px; height: 64px; border-radius: 14px; }
+.tool b { display: inline-block; font-weight: 500; font-size: 17px; letter-spacing: 0; color: var(--white); background: linear-gradient(90deg, #E4532F, #F07A4E 60%, rgba(240, 122, 78, 0)) left bottom / 0 2px no-repeat; padding-bottom: 3px; transition: background-size 0.6s cubic-bezier(.2, .7, .2, 1); }
 .tool:hover b, .tool:focus-visible b { background-size: 100% 2px; }
-.tool span { display: block; margin-top: 4px; font-size: 14px; font-weight: 300; color: var(--muted); }
+.tool span { display: block; margin-top: 2px; font-size: 14px; font-weight: 300; color: var(--muted); }
 .tool em { font-style: normal; font-size: 22px; color: var(--faint); transition: color 0.3s, translate 0.3s; }
 .tool:hover em { color: var(--ember); translate: 6px 0; }
 .more { margin-top: 30px; font-size: 14px; }
@@ -236,6 +236,12 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .ihead { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: auto; padding-bottom: 32px; font-size: 14px; }
 .kind { display: inline-flex; align-items: center; gap: 10px; font-weight: 500; color: var(--white); }
 .ihead time { color: var(--muted); font-weight: 300; }
+/* the server and the client, which every build carries, side by side */
+.marks { list-style: none; display: flex; flex-wrap: wrap; gap: 12px 28px; margin: 0 0 14px; padding: 0; }
+.marks li { display: flex; align-items: center; gap: 14px; }
+.marks img { width: 64px; height: 64px; border-radius: 14px; }
+.marks span { display: flex; flex-direction: column; gap: 2px; font-size: 14px; font-weight: 300; color: var(--muted); }
+.marks b { font-size: 17px; font-weight: 500; color: var(--white); }
 .ifoot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--hair); font-size: 14px; }
 .ifoot .go { color: var(--white); font-weight: 500; text-decoration: none; }
 .ifoot .go span { display: inline-block; color: var(--ember); transition: translate 0.25s; }
@@ -284,8 +290,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .lw { margin-top: 36px; font-size: clamp(34px, 10vw, 48px); gap: 0 0.45em; }
   .tools { margin-top: 48px; }
   .tool { grid-template-columns: 44px minmax(0, 1fr) auto; gap: 16px; padding: 22px 0; }
-  .tool img { width: 44px; height: 44px; }
-  .tool b { font-size: 24px; }
+  .tool img { width: 56px; height: 56px; }
   .news { padding-block: 64px 56px; }
 }
 
@@ -395,12 +400,20 @@ html:not(.js) .xp { display: none; }
     {%- if rel %}
     <article class="item">
       <div class="ihead"><span class="kind">Release</span><time>{{ rel.date | longDate }}</time></div>
+      <ul class="marks" aria-label="In every build">
+        <li><img src="/assets/suite/turborel-cli.svg" width="64" height="64" alt=""><span><b>turborel</b></span></li>
+        <li><img src="/assets/suite/turboreld.svg" width="64" height="64" alt=""><span><b>turboreld</b></span></li>
+      </ul>
       <h3><a href="{{ rel.url }}">Turborel {{ rel.version }}{% if rel.codename %} &ldquo;{{ rel.codename }}&rdquo;{% endif %}</a></h3>
       <div class="ifoot"><a class="go" href="{{ rel.url }}">Release notes <span aria-hidden="true">&rarr;</span></a><span class="alt"><a href="{{ site.github }}/releases">All releases</a></span></div>
     </article>
     {%- elif nightly %}
     <article class="item">
       <div class="ihead"><span class="kind">Latest build</span><time datetime="{{ nightly.date }}">{{ nightly.date | longDate }}</time></div>
+      <ul class="marks" aria-label="In every build">
+        <li><img src="/assets/suite/turborel-cli.svg" width="64" height="64" alt=""><span><b>turborel</b></span></li>
+        <li><img src="/assets/suite/turboreld.svg" width="64" height="64" alt=""><span><b>turboreld</b></span></li>
+      </ul>
       <h3><a href="{{ nightly.url }}">Nightly build</a></h3>
       <p>In alpha, with no numbered releases yet. Built from <code>main</code>{% if nightly.sha %} at <a href="{{ site.github }}/commit/{{ nightly.sha }}">{{ nightly.sha }}</a>{% endif %} after passing every check.</p>
       <div class="dl">{% for d in nightly.downloads %}{% set os = "linux" if "Linux" in d.platform else ("apple" if "macOS" in d.platform else ("windows" if "Windows" in d.platform else "")) %}<a href="{{ d.url }}" title="{{ d.name }}">{% if os %}{{ os | icon(14) | safe }}{% endif %}{{ d.platform }}</a>{% endfor %}<a href="{{ site.github }}/pkgs/container/turborel" title="Built from the latest main, for amd64 and arm64">{{ "docker" | icon(14) | safe }}Container</a></div>
