@@ -926,11 +926,12 @@ li.ind-tile:hover .ind-card-go, li.ind-tile:focus-within .ind-card-go, li.ind-ca
 @media (max-width: 600px) { .ind-cards, .ind-facts { grid-template-columns: minmax(0, 1fr); } .ind-facts { gap: 20px; } }
 
 /* ---- the scrollbar: a thin ember pill, as on ClickHouse, on a track a shade off the page ---- */
-:root { --sb-track: #F4ECE8; --sb-thumb: #E4532F; --sb-hover: #C8431F; }
-:root[data-theme="dark"] { --sb-track: #140C0D; --sb-thumb: #E4532F; --sb-hover: #F07A4E; }
+:root { --sb-track: #F4ECE8; --sb-thumb: #E4532F; --sb-hover: #C8431F; --sb-inner: rgba(92, 40, 43, 0.28); }
+:root[data-theme="dark"] { --sb-track: #140C0D; --sb-thumb: #E4532F; --sb-hover: #F07A4E; --sb-inner: #4A2124; }
 @supports not selector(::-webkit-scrollbar) {
   html { scrollbar-color: var(--sb-thumb) var(--sb-track); }
   * { scrollbar-width: thin; }
+  body * { scrollbar-color: var(--sb-inner) transparent; }
 }
 ::-webkit-scrollbar { width: 12px; height: 12px; background: transparent; }
 ::-webkit-scrollbar-track { background: transparent; }
@@ -940,4 +941,6 @@ html::-webkit-scrollbar-track { background: var(--sb-track); }
 ::-webkit-scrollbar-corner { background: transparent; }
 /* inside the page, in the sidebar, code and tables, a finer pill */
 body ::-webkit-scrollbar { width: 9px; height: 9px; }
-body ::-webkit-scrollbar-thumb { border-width: 2px; min-height: 32px; }
+/* quieter, maroon, so it doesn't pull the eye from the content; ember on hover */
+body ::-webkit-scrollbar-thumb { border-width: 2px; min-height: 32px; background-color: var(--sb-inner); }
+body ::-webkit-scrollbar-thumb:hover { background-color: var(--sb-thumb); }
