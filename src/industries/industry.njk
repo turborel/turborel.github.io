@@ -1,0 +1,91 @@
+---js
+{
+  pagination: { data: "industries.list", size: 1, alias: "ind", addAllPagesToCollections: false },
+  permalink: (data) => `/industries/${data.ind.slug}/`,
+  layout: "base.njk",
+  section: "industries",
+  eleventyComputed: {
+    title: (data) => `Turborel for ${data.ind.h1.replace("A relational database for ", "")} — Relational database`,
+    ogTitle: (data) => data.ind.h1,
+    description: (data) => data.ind.description,
+    crumbs: (data) => [{ label: "Turborel", url: "/" }, { label: "Industries", url: "/industries/" }, { label: data.ind.name }],
+    jsonld: (data) => {
+      const i = data.ind, abs = (u) => new URL(u, data.site.url).href, url = abs(`/industries/${i.slug}/`);
+      return [
+        { "@context": "https://schema.org", "@type": "WebPage", name: i.h1, description: i.description, url, inLanguage: "en",
+          about: { "@type": "SoftwareApplication", name: "Turborel", applicationCategory: "DatabaseApplication", operatingSystem: "Linux, macOS, Windows", url: data.site.url },
+          primaryImageOfPage: abs(`/assets/industries/${i.photos[0].file}`) },
+        { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Turborel", item: abs("/") },
+          { "@type": "ListItem", position: 2, name: "Industries", item: abs("/industries/") },
+          { "@type": "ListItem", position: 3, name: i.name, item: url } ] },
+        { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: i.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
+      ];
+    },
+  },
+}
+---
+{#- One industry, from src/_data/industries.js, laid out as Stripe lays out
+    its industry pages: the case beside a collage of photos, the features as
+    cards that lead into the docs, how transactions
+    and analytics share the tables, questions, then other industries. No
+    small labels over headings. #}
+{%- set p = ind.photos %}
+<main id="content" class="ind">
+  <canvas class="ind-vista" data-seed="{{ ind.slug }}" aria-hidden="true"></canvas>
+  <header class="wrap ind-hero">
+    <div class="ind-copy">
+      <h1>{{ ind.h1 }}</h1>
+      <p class="ind-lede">{{ ind.lede }}</p>
+      <p class="ind-cta">
+        <a class="ind-btn" href="/docs/user/getting-started/">Get started <span aria-hidden="true">&rarr;</span></a>
+        <a class="ind-link" href="/docs/">Read the docs <span aria-hidden="true">&rarr;</span></a>
+      </p>
+    </div>
+    <div class="ind-collage">
+      <img class="c1" src="/assets/industries/{{ p[0].file }}" alt="{{ p[0].alt }}" width="2000" height="1334" fetchpriority="high">
+      <img class="c2" src="/assets/industries/{{ p[1].file }}" alt="{{ p[1].alt }}" width="1200" height="800">
+      <img class="c3" src="/assets/industries/{{ p[2].file }}" alt="{{ p[2].alt }}" width="1200" height="800">
+    </div>
+  </header>
+
+  <section class="wrap ind-sec" aria-labelledby="features">
+    <h2 id="features">What matters for {{ ind.h1 | replace("A relational database for ", "") }}</h2>
+    <ul class="ind-cards">
+      {%- for f in ind.features %}
+      <li><h3><a href="{{ f.url }}">{{ f.title }} <span aria-hidden="true">&rarr;</span></a></h3><p>{{ f.text }}</p></li>
+      {%- endfor %}
+    </ul>
+  </section>
+
+  <section class="ind-band" aria-labelledby="one">
+    <div class="wrap ind-sec">
+      <h2 id="one">Transactions and analytics on the same tables</h2>
+      <p class="ind-sub">Turborel is HTAP. A column store table takes every insert, update and delete in the same transactions, so your main table is your analytics table. Nothing to sync or copy.</p>
+      <div class="ind-mix">
+        <div><h3>Transactions</h3><p>{{ ind.mix.oltp }}</p></div>
+        <div><h3>Analytics</h3><p>{{ ind.mix.olap }}</p></div>
+      </div>
+      <ul class="ind-uses" aria-label="What teams build">{% for u in ind.uses %}<li>{{ u }}</li>{% endfor %}</ul>
+    </div>
+  </section>
+
+  <section class="wrap ind-sec" aria-labelledby="faq">
+    <h2 id="faq">Questions</h2>
+    <dl class="ind-faq">
+      {%- for f in ind.faq %}
+      <div><dt>{{ f.q }}</dt><dd>{{ f.a }}</dd></div>
+      {%- endfor %}
+    </dl>
+  </section>
+
+  <section class="wrap ind-sec" aria-labelledby="more">
+    <h2 id="more">Other industries</h2>
+    <ul class="ind-grid small">
+      {%- for i in ind.relatedItems %}{% include "industry-card.njk" %}{% endfor %}
+    </ul>
+    <p class="ind-all"><a href="/industries/">All industries <span aria-hidden="true">&rarr;</span></a></p>
+    <p class="ind-credit">Photos from Unsplash by {% for x in p %}<a href="{{ x.url }}">{{ x.by }}</a>{% if loop.revindex == 2 %} and {% elif not loop.last %}, {% endif %}{% endfor %}.</p>
+  </section>
+</main>
+<script src="{{ '/assets/js/vista.js' | versioned }}" defer></script>

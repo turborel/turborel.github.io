@@ -1,13 +1,18 @@
 <!doctype html>
 <!-- The share picture (og:image) for turborel.com: 1200×630, the mascot and
-     the name on the site's background, as in the header.
+     the name on ink, with the maroon and ember glows of the home page's cover.
      Regenerate src/assets/og-image.png after editing:  npm run og-image -->
 <html><head><meta charset="utf-8">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@700&display=swap">
 <style>
   html, body { margin: 0; }
   body {
-    width: 1200px; height: 630px; overflow: hidden; background: #5C282B;
+    width: 1200px; height: 630px; overflow: hidden;
+    background:
+      radial-gradient(ellipse 60% 80% at 78% 30%, rgba(92, 40, 43, 0.95), transparent 70%),
+      radial-gradient(ellipse 45% 55% at 92% 85%, rgba(228, 83, 47, 0.38), transparent 70%),
+      radial-gradient(ellipse 55% 70% at 8% 95%, rgba(58, 22, 40, 0.9), transparent 70%),
+      #0B0607;
     display: flex; align-items: center; justify-content: center; gap: 40px;
   }
   img { display: block; height: 150px; }

@@ -1,0 +1,9 @@
+{#- A tall card for one industry, the photo filling it and the name over
+    its foot. The whole card links to its page. Expects `i`. #}
+<li class="ind-card">
+  <a href="/industries/{{ i.slug }}/">
+    <img src="/assets/industries/{{ i.slug }}-card.webp" alt="" width="760" height="1064" loading="lazy">
+    <span class="ind-card-tx"><b>{{ i.name }}</b><span>{{ i.short }}</span></span>
+    <span class="ind-card-go" aria-hidden="true">&rarr;</span>
+  </a>
+</li>

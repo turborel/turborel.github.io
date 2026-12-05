@@ -5,7 +5,7 @@
 export default [
   {
     name: "Standard SQL",
-    text: "Every SQL standard from SQL-86 to SQL:2023, implemented clause by clause from the standards’ own text.",
+    text: "SQL from SQL-86 through SQL:2023, implemented clause by clause from the standards’ own text.",
     example: "SELECT NAME, RANK() OVER (ORDER BY SALARY DESC NULLS LAST) AS R\n  FROM STAFF ORDER BY R;",
   },
   {
@@ -26,12 +26,12 @@ export default [
   {
     name: "Vectors",
     text: "Dense and sparse embeddings with DiskANN, HNSW and IVF. Hybrid search mixes similarity, text ranking and SQL filters in one query.",
-    example: "CREATE VECTOR INDEX RECIPES_V ON RECIPES (EMBEDDING) USING HNSW WITH (METRIC = 'COSINE');\nSELECT TITLE FROM RECIPES\n  ORDER BY EMBEDDING <-> (SELECT EMBEDDING FROM RECIPES WHERE ID = 1) FETCH FIRST 3 ROWS ONLY;",
+    example: "CREATE VECTOR INDEX RECIPES_V ON RECIPES (EMBEDDING) USING HNSW WITH (METRIC = 'COSINE');\nSELECT TITLE FROM RECIPES\n  ORDER BY EMBEDDING <=> (SELECT EMBEDDING FROM RECIPES WHERE ID = 1) FETCH APPROX FIRST 3 ROWS ONLY;",
   },
   {
     name: "Graphs",
-    text: "GQL, SQL/PGQ and openCypher in the same transactions as your tables. PageRank, Louvain and betweenness run on many threads.",
-    example: "SELECT * FROM GRAPH_TABLE (BANK\n  MATCH ANY SHORTEST (a WHERE a.owner = 'Scott')-[t]->+(b WHERE b.owner = 'Dave')\n  COLUMNS (SUM(t.amount) AS MOVED));",
+    text: "GQL, SQL/PGQ and openCypher in the same transactions as your tables. PageRank, Louvain, betweenness and more, on as many threads as you allow.",
+    example: "SELECT * FROM GRAPH_TABLE (BANK\n  MATCH ANY SHORTEST (a WHERE a.owner = 'Scott')-[t]->+(b WHERE b.owner = 'Jay')\n  COLUMNS (SUM(t.amount) AS MOVED));",
   },
   {
     name: "JSON and XML",
@@ -65,12 +65,12 @@ export default [
   },
   {
     name: "Security",
-    text: "Encryption at rest, TLS 1.3 with post-quantum key exchange, roles and privileges, and per-user limits on connections and workers.",
+    text: "Encryption at rest, TLS 1.3 with post-quantum key exchange, roles and privileges, a log of each user’s statements, and per-user limits on connections, statements and workers.",
     example: "turboreld --dir db --keys keys --set STORAGE.ENCODINGS=LZ4,AES-256-GCM:MASTER\nturboreld --dir db tls init",
   },
   {
     name: "Extensible",
-    text: "Storage engines, indexes, types, functions, languages and more are plug-ins. Replace the built-in ones or add your own from signed packages.",
+    text: "Add storage engines, index methods, types, functions, full-text languages and more as plug-ins, each its own process, from packages you can sign.",
     example: "CREATE EXTENSION EXAMPLE;",
   },
 ];

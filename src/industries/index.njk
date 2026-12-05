@@ -1,0 +1,73 @@
+---js
+{
+  layout: "base.njk",
+  permalink: "/industries/",
+  section: "industries",
+  title: "Industries — Turborel relational database",
+  ogTitle: "Turborel for every industry",
+  description: "How banking, retail, healthcare, SaaS, government, logistics, energy, telecom, AI, education, manufacturing and media use Turborel for transactions and analytics in one database.",
+  crumbs: [{ label: "Turborel", url: "/" }, { label: "Industries" }],
+  faq: [
+    { q: "What is a relational database used for?", a: "A relational database keeps data in tables of rows and columns, linked by keys, and answers questions in SQL. It suits anything that must stay correct, like orders, accounts, records and inventories." },
+    { q: "What are OLTP and OLAP?", a: "OLTP is online transaction processing, the many small reads and writes of an application. OLAP is online analytical processing, the large scans and aggregates of reports. Turborel does both on the same tables." },
+    { q: "Do I need a separate data warehouse?", a: "No. Turborel is HTAP. A column store table takes every insert, update and delete in the same transactions, so your main table is your analytics table. There is nothing to sync or copy." },
+    { q: "Is Turborel open source?", a: "Yes. Turborel is open source under the BSD-2-Clause Plus Patent License, and runs on Linux, macOS and Windows, embedded in a program or as a server." },
+  ],
+  eleventyComputed: {
+    jsonld: (data) => {
+      const abs = (u) => new URL(u, data.site.url).href;
+      return [
+        { "@context": "https://schema.org", "@type": "CollectionPage", name: "Turborel for every industry", description: data.description, url: abs("/industries/"), inLanguage: "en",
+          hasPart: data.industries.list.map((i) => ({ "@type": "WebPage", name: i.h1, url: abs(`/industries/${i.slug}/`) })) },
+        { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Turborel", item: abs("/") },
+          { "@type": "ListItem", position: 2, name: "Industries", item: abs("/industries/") } ] },
+        { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: data.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
+      ];
+    },
+  },
+}
+---
+{#- The industries, from src/_data/industries.js, each linking to its page. #}
+<main id="content" class="ind">
+  <header class="wrap ind-top">
+    <h1>One database for every industry</h1>
+    <p class="ind-lede">Turborel is an HTAP relational database. Pick an industry to see what it runs and which features matter.</p>
+  </header>
+
+  {#- A mosaic on a fixed grid: two big tiles in opposite corners, two tall
+      ones on the outer edges, the rest single. Each tile names its own
+      grid area, so the layout lives in the stylesheet. #}
+  <ul class="wrap ind-mosaic">
+    {%- for i in industries.list %}
+    <li class="ind-tile{% if i.slug in ['finance', 'media'] %} big{% endif %}" style="grid-area: {{ i.slug }}">
+      <a href="/industries/{{ i.slug }}/">
+        <img src="/assets/industries/{{ i.slug }}-tile.webp" alt="" loading="{{ 'eager' if loop.index < 4 else 'lazy' }}">
+        <span class="ind-tile-tx"><b>{{ i.name }}</b><span>{{ i.short }}</span></span>
+        <span class="ind-card-go" aria-hidden="true">&rarr;</span>
+      </a>
+    </li>
+    {%- endfor %}
+  </ul>
+
+  <section class="ind-band" aria-labelledby="why">
+    <div class="wrap ind-sec">
+      <h2 id="why">Why one database</h2>
+      <div class="ind-mix three">
+        <div><h3>Transactions</h3><p>Serializable isolation, crash recovery and every constraint checked, on many threads.</p></div>
+        <div><h3>Analytics on the same tables</h3><p>A column store table takes every write in the same transactions. Reports read it live, in parallel, with nothing to sync.</p></div>
+        <div><h3>Every kind of data</h3><p>Vectors, graphs, JSON, XML, spatial and full-text search, all in standard SQL.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap ind-sec" aria-labelledby="faq">
+    <h2 id="faq">Questions</h2>
+    <dl class="ind-faq">
+      {%- for f in faq %}
+      <div><dt>{{ f.q }}</dt><dd>{{ f.a }}</dd></div>
+      {%- endfor %}
+    </dl>
+    <p class="ind-credit">Photos from Unsplash, credited on each industry's page.</p>
+  </section>
+</main>
