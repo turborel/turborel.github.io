@@ -218,6 +218,41 @@ which isn't in that set.
 
 `src/blog/posts/posts.11tydata.js` lists every front-matter field.
 
+## Translations
+
+The built site is translated into the 25 languages in
+`scripts/i18n/languages.mjs`, under `/de/`, `/ja/`, `/zh-hans/` and so on.
+`scripts/translate.mjs` runs after Eleventy and before Pagefind:
+
+- It splits every indexed page into segments (paragraphs, headings, links'
+  words, titles, alt text) with their markup as numbered tags, so code,
+  links and classes can't change. Code blocks and anything marked
+  `translate="no"` are left alone.
+- Segments it hasn't translated before go to Claude (or OpenAI), and each
+  answer is checked to keep every tag. Unchanged text is never sent twice,
+  so a docs change costs only the sentences that changed.
+- Translations are kept on the `i18n` branch, one folder per language,
+  the English beside them in `_source/`. A fix made there by hand stays
+  until its English changes.
+- A page is published in a language once all of it is translated, and a
+  language goes live once its home page is. Live languages get `hreflang`
+  links, sitemap entries, their own search index, and a place in the
+  globe menu in the header, which stays hidden until there's one.
+- GitHub Pages serves up to 1 GB, so languages that would pass about
+  950 MB are left out, the last in the list first (`I18N_MAX_MB`).
+
+To turn it on, add the repository secret `ANTHROPIC_API_KEY` (or
+`OPENAI_API_KEY` and the variable `TRANSLATE_MODEL`). Optional variables:
+`TRANSLATE_PROVIDER` (`anthropic` or `openai`), `TRANSLATE_MODEL`
+(default `claude-opus-5-5`), `TRANSLATE_LANGS` (codes, comma separated).
+A build stops sending new work after four hours and the next one carries
+on, so the first full translation takes a few builds.
+
+Locally, `TRANSLATE_PROVIDER=mock TRANSLATE_LANGS=de,ar npm run translate`
+after `npm run build:site` fills the pages with accented stand-in text,
+to try the switcher and layouts without a key. It keeps its own store
+(`.cache/i18n-mock`), never deployed.
+
 ## Light and dark
 
 Pages follow the visitor's system setting until they press the sun / moon

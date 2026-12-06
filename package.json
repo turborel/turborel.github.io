@@ -7,13 +7,14 @@
     "fetch-docs": "node scripts/fetch-docs.js",
     "build:site": "eleventy",
     "build:search": "pagefind --site _site",
-    "build": "npm run fetch-docs && npm run build:site && npm run build:search",
+    "build": "npm run fetch-docs && npm run build:site && npm run translate && npm run build:search",
     "start": "eleventy --serve",
-    "dev": "npm run fetch-docs && npm run build:site && npm run build:search && eleventy --serve --incremental",
+    "dev": "npm run fetch-docs && npm run build:site && npm run translate && npm run build:search && eleventy --serve --incremental",
     "og-image": "node scripts/og-image.mjs",
     "favicons": "node scripts/favicons.mjs",
     "cli-shot": "node scripts/cli-shot.mjs",
-    "brand": "node scripts/brand.mjs"
+    "brand": "node scripts/brand.mjs",
+    "translate": "node scripts/translate.mjs"
   },
   "engines": {
     "node": ">=20"
@@ -21,6 +22,8 @@
   "devDependencies": {
     "@11ty/eleventy": "^3.1.8",
     "@11ty/eleventy-plugin-rss": "^2.0.4",
+    "@anthropic-ai/sdk": "^1.17.0",
+    "cheerio": "^1.2.0",
     "github-slugger": "^2.0.0",
     "markdown-it": "^14.3.3",
     "markdown-it-anchor": "^9.2.1",

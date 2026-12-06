@@ -1,5 +1,5 @@
-# Builds turborel.com (home, versioned docs, blog) and publishes it to
-# GitHub Pages. Runs on a push here, when turborel/turborel, a driver or
+# Builds turborel.com (home, versioned docs, blog), translates it (see
+# scripts/translate.mjs) and publishes it to GitHub Pages. Runs on a push here, when turborel/turborel, a driver or
 # Studio signals a docs change or a release (see extras/turborel-repo), nightly, and by hand.
 name: Deploy site
 
@@ -13,7 +13,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write # pushes new translations to the i18n branch
   pages: write
   id-token: write
 
@@ -43,11 +43,45 @@ jobs:
 
       - run: npm ci
 
+      # The translations made so far live on the i18n branch, checked out
+      # into .cache/i18n; the build adds to them and the step after it saves.
+      - name: Check out the translations
+        run: |
+          if git ls-remote --exit-code --heads origin i18n >/dev/null; then
+            git fetch --depth=1 origin i18n
+            git worktree add --detach .cache/i18n FETCH_HEAD
+          else
+            git worktree add --detach .cache/i18n
+            git -C .cache/i18n checkout --orphan i18n
+            git -C .cache/i18n rm -rfq .
+          fi
+
       - name: Build
         run: npm run build
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # reads turborel/turborel's releases
           DOCS_STRICT_LINKS: "0" # "1" fails the deploy on a link to a missing page
+          # Translation: set one key as a repository secret to turn it on.
+          # Without one the build publishes the translations already made.
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          # Optional repository variables: anthropic or openai; the model
+          # (required for OpenAI); codes to build, comma separated.
+          TRANSLATE_PROVIDER: ${{ vars.TRANSLATE_PROVIDER }}
+          TRANSLATE_MODEL: ${{ vars.TRANSLATE_MODEL }}
+          TRANSLATE_LANGS: ${{ vars.TRANSLATE_LANGS }}
+
+      # Runs even when the build was cancelled or failed, so translations
+      # paid for are kept.
+      - name: Save new translations
+        if: always()
+        run: |
+          [ -d .cache/i18n ] || exit 0
+          cd .cache/i18n
+          git add -A
+          git diff --cached --quiet && exit 0
+          git -c user.name="github-actions[bot]" -c user.email="41898099+github-actions[bot]@users.noreply.github.com" commit -q -m "Translations for ${GITHUB_SHA::7}"
+          git push origin HEAD:refs/heads/i18n
 
       - uses: actions/configure-pages@v5
 

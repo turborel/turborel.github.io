@@ -1,0 +1,21 @@
+{#- The language switcher in the header: a globe that opens the list of
+    languages, each in its own name. Hidden, and its list empty, until a
+    language is live: scripts/translate.mjs fills the list after the build,
+    linking to this page in each language. Works without JavaScript; the
+    script only closes it on a click outside or Escape, and remembers the
+    choice. -#}
+<details class="lang" data-i18n-switch hidden>
+  <summary aria-label="Language" title="Language"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></svg></summary>
+  <ul class="lang-list" translate="no"></ul>
+</details>
+<script>
+(function () {
+  var d = document.currentScript.previousElementSibling;
+  document.addEventListener("click", function (e) { if (d.open && !d.contains(e.target)) d.open = false; });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && d.open) { d.open = false; d.querySelector("summary").focus(); } });
+  d.addEventListener("click", function (e) {
+    var a = e.target.closest("a[hreflang]");
+    if (a) try { localStorage.setItem("turborel-lang", a.getAttribute("hreflang")); } catch (x) {}
+  });
+})();
+</script>

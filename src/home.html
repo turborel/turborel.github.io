@@ -365,9 +365,10 @@ html:not(.js) .xp { display: none; }
   </script>
   {%- endif %}
   <div class="pad"><div class="wrap bar">
-    <a class="brand" href="/"><img src="/assets/turborel-mascot-white.svg" width="28" height="28" alt=""><b>TURBOREL</b></a>
+    <a class="brand" href="/" translate="no"><img src="/assets/turborel-mascot-white.svg" width="28" height="28" alt=""><b>TURBOREL</b></a>
     <nav class="site-nav" id="site-nav" aria-label="Site"><a href="/ecosystem/">Ecosystem</a><a href="/docs/">Docs</a><a href="/blog/">Blog</a><a class="nav-gh" href="{{ site.github }}" aria-label="GitHub" title="GitHub">{{ "github" | icon(19) | safe }}<span>GitHub</span></a></nav>
     {% include "cloud.njk" %}
+    {% include "lang.njk" %}
     {% include "menu.njk" %}
   </div></div>
 </header>
