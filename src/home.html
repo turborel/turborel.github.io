@@ -632,11 +632,13 @@ html:not(.js) .xp { display: none; }
   var EMBER = [228, 83, 47], FLAME = [240, 122, 78], CREAM = [241, 221, 210], WHITE = [255, 255, 255], MAROON = [92, 40, 43];
   var mixc = function (a, b, t) { return [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)]; };
   var rgba = function (c, a) { return "rgba(" + (c[0] | 0) + "," + (c[1] | 0) + "," + (c[2] | 0) + "," + a.toFixed(3) + ")"; };
-  function fit(c) {
-    var r = c.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2);
+  function fit(c, most) {
+    var r = c.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, most || 2);
     var w = Math.max(1, Math.round(r.width * d)), h = Math.max(1, Math.round(r.height * d));
     if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
-    var ctx = c.getContext("2d"); ctx.setTransform(d, 0, 0, d, 0, 0);
+    // the band is drawn in software: on the graphics card, Chrome tiles the
+    // ninety hairlines and the tiles' edges showed as straight seams
+    var ctx = c.getContext("2d", c.id === "wind" ? { willReadFrequently: true } : undefined); ctx.setTransform(d, 0, 0, d, 0, 0);
     return { ctx: ctx, w: r.width, h: r.height };
   }
   // the whirlwind's axis on a cover: wide at the right, a point towards the middle, lower on phones
@@ -655,28 +657,36 @@ html:not(.js) .xp { display: none; }
 
   // a twisting band of hairlines
   function silkBand(c, t) {
-    var m = fit(c), ctx = m.ctx, w = m.w, h = m.h, A = axis(w, h);
+    // one pixel per point even on sharp screens: at two the hairlines met in
+    // straight creases there too
+    var m = fit(c, 1), ctx = m.ctx, w = m.w, h = m.h, A = axis(w, h);
     ctx.clearRect(0, 0, w, h);
     var dx = A.bx - A.ax, dy = A.by - A.ay, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, nx = -uy, ny = ux;
     var LINES = 90, STEPS = 180, grow = reduce ? 1 : ease(t / 3.5);
-    ctx.lineWidth = 0.7;
+    ctx.lineWidth = 0.7; ctx.lineJoin = "round";
     for (var i = 0; i < LINES; i++) {
       var u = i / (LINES - 1) - 0.5;
       var col = mixc(EMBER, CREAM, clamp(0.5 + u * 1.6));
       if (i % 11 === 0) col = WHITE;
-      ctx.beginPath();
-      var started = false;
-      for (var k = 0; k <= STEPS; k++) {
-        var s = k / STEPS;
-        if (s > grow * 1.05) break;
-        var r = lerp(A.R, A.R * 0.05, Math.pow(s, 0.9));
+      // each line starts off the canvas: its cut end, a straight line across
+      // the band, showed through the loops when it began on screen
+      var off = u * A.R * 0.55;
+      var pt = function (s) {
+        var r = lerp(A.R, A.R * 0.05, Math.pow(Math.max(s, 0), 0.9));
         var th = s * Math.PI * 2 * 3.4 + t * 0.28 + Math.sin(t * 0.13 + s * 3) * 0.25;
         // the band lies on the funnel's surface, its width along the axis, like a ribbon wound round it
-        var along = L * s + u * A.R * 0.55 * (1 - s * 0.75);
+        var along = L * s + off * (1 - Math.max(s, 0) * 0.75);
         var X = Math.cos(th) * r, Z = Math.sin(th) * r;
-        var px = A.ax + ux * (along + Z * 0.62) + nx * X;
-        var py = A.ay + uy * (along + Z * 0.62) + ny * X;
-        if (!started) { ctx.moveTo(px, py); started = true; } else ctx.lineTo(px, py);
+        return [A.ax + ux * (along + Z * 0.62) + nx * X, A.ay + uy * (along + Z * 0.62) + ny * X];
+      };
+      var k0 = 0, p0;
+      while (k0 > -STEPS) { p0 = pt(k0 / STEPS); if (p0[0] > w + 4 || p0[0] < -4 || p0[1] < -4 || p0[1] > h + 4) break; k0--; }
+      ctx.beginPath();
+      for (var k = k0; k <= STEPS; k++) {
+        var s = k / STEPS;
+        if (s > grow * 1.05) break;
+        var p = pt(s);
+        k === k0 ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1]);
       }
       var a = (0.1 + 0.5 * Math.pow(1 - Math.abs(u) * 2, 1.4));
       var g = ctx.createLinearGradient(A.bx - 80, 0, w, 0);
