@@ -61,12 +61,12 @@ const list = [
     short: "Ledgers, payments and risk on one database you can audit.",
     h1: "A relational database for banking and finance",
     description: "Turborel runs ledgers, payments and risk reports in one database. Serializable transactions, exact decimals, tables that keep their history, encryption and post-quantum TLS.",
-    lede: "Every transaction has to be right, and every number has to be explainable years later. Turborel keeps the ledger exact and the history complete, and runs the reports on the same data.",
+    lede: "Every transaction has to be right, and every number has to be explainable years later. Turborel keeps the ledger exact, the history complete and every report current.",
     photos: [{"file": "finance-1.webp", "alt": "Market prices glowing on boards behind a glass wall", "by": "Chananchida Nokjan", "url": "https://unsplash.com/photos/a-large-building-with-a-lot-of-lights-on-it-9uSBjPaH5sk"}, {"file": "finance-2.webp", "alt": "People in silhouette in a glass lobby above a city", "by": "Mona Sorcelli", "url": "https://unsplash.com/photos/2-person-walking-on-white-tiled-floor-2q6Q6tvoXTA"}, {"file": "finance-3.webp", "alt": "Office towers seen from below", "by": "Sean Pollock", "url": "https://unsplash.com/photos/PhYq704ffdA"}],
     features: pick("serializable", "exact", "history", "encryption", "tls", "pitr", "auditlog", "patterns"),
     mix: {
       oltp: "Payments, transfers and account updates commit with serializable isolation.",
-      olap: "Risk, reconciliation and regulatory reports read the same ledger tables, live, in parallel.",
+      olap: "Risk, reconciliation and regulatory reports run live, in parallel.",
     },
     uses: ["Core banking ledgers", "Payment processing", "Fraud detection", "Regulatory reporting", "Trading and positions"],
     faq: [
@@ -87,7 +87,7 @@ const list = [
     features: pick("serializable", "fulltext", "hybrid", "vectors", "parallel", "windows", "json", "replication"),
     mix: {
       oltp: "Carts, orders, payments and stock levels update in transactions that never oversell.",
-      olap: "Sales by hour, basket analysis and stock forecasts read the same order tables as they change.",
+      olap: "Sales by hour, basket analysis and stock forecasts stay current as orders come in.",
     },
     uses: ["Product catalogs", "Shopping carts and checkout", "Inventory", "Product search and recommendations", "Sales analytics"],
     faq: [
@@ -108,7 +108,7 @@ const list = [
     features: pick("history", "apptime", "encryption", "auditlog", "json", "xml", "fulltext", "pitr"),
     mix: {
       oltp: "Appointments, prescriptions and billing commit as transactions with every constraint checked.",
-      olap: "Outcome studies and capacity planning read the same records in parallel without exporting them.",
+      olap: "Outcome studies and capacity planning run in parallel without exporting a record.",
     },
     uses: ["Electronic health records", "Scheduling and billing", "Clinical documents", "Research and trials", "Lab results"],
     faq: [
@@ -129,7 +129,7 @@ const list = [
     features: pick("multidb", "limits", "copies", "stores", "monitoring", "json", "plugins", "drivers"),
     mix: {
       oltp: "Each tenant's app traffic runs in its own database with its own limits.",
-      olap: "In-product dashboards and usage billing read the same tables the app writes.",
+      olap: "In-product dashboards and usage billing are current to the last write.",
     },
     uses: ["Multi-tenant applications", "In-product analytics", "Usage metering and billing", "Preview and test environments", "Developer platforms"],
     faq: [
@@ -150,7 +150,7 @@ const list = [
     features: pick("history", "auditlog", "encryption", "tls", "roles", "spatial", "topology", "xml"),
     mix: {
       oltp: "Permits, registries and case files update as transactions.",
-      olap: "Open data releases and statistics read the same tables, in parallel.",
+      olap: "Open data releases and statistics run in parallel.",
     },
     uses: ["Registries and records", "Permits and licensing", "Land and parcels", "Open data", "Case management"],
     faq: [
@@ -171,7 +171,7 @@ const list = [
     features: pick("spatial", "networks", "linear", "graphs", "partitioning", "parallel", "patterns", "replication"),
     mix: {
       oltp: "Shipment scans, dispatches and status changes commit as they happen.",
-      olap: "On-time rates, lane costs and depot loads read the same partitioned shipment tables.",
+      olap: "On-time rates, lane costs and depot loads come from partitioned shipment tables.",
     },
     uses: ["Shipment tracking", "Fleet management", "Route planning", "Warehouse operations", "Delivery analytics"],
     faq: [
@@ -187,12 +187,12 @@ const list = [
     short: "Networks, meters and assets mapped, measured and analysed.",
     h1: "A relational database for energy and utilities",
     description: "Turborel maps grids and pipelines with spatial networks, topology and linear referencing, stores meter readings in partitioned column tables and runs analytics in place.",
-    lede: "A utility is a network of assets spread over the land, measured all day. Turborel models the network and stores the readings, and the analytics run on the same data.",
+    lede: "A utility is a network of assets spread over the land, measured all day. Turborel models the network, stores the readings and analyses both.",
     photos: [{"file": "energy-1.webp", "alt": "Transmission towers at sunset", "by": "Matthew Henry", "url": "https://unsplash.com/photos/yETqkLnhsUI"}, {"file": "energy-2.webp", "alt": "Offshore wind turbines on a calm sea", "by": "Nicholas Doherty", "url": "https://unsplash.com/photos/pONBhDyOFoM"}, {"file": "energy-3.webp", "alt": "A line worker fixing a cable on a pylon", "by": "Anton Dmitriev", "url": "https://unsplash.com/photos/kBKOaghy8mU"}],
     features: pick("networks", "linear", "topology", "spatial", "partitioning", "graphs", "parallel", "history"),
     mix: {
       oltp: "Work orders, outages and asset changes commit as transactions.",
-      olap: "Load forecasts and loss analysis read the same partitioned meter tables.",
+      olap: "Load forecasts and loss analysis run over partitioned meter tables.",
     },
     uses: ["Grid and pipeline networks", "Smart meter data", "Asset management", "Outage management", "Load forecasting"],
     faq: [
@@ -213,7 +213,7 @@ const list = [
     features: pick("graphs", "graphalgo", "networks", "spatial", "partitioning", "parallel", "serializable", "replication"),
     mix: {
       oltp: "Subscriptions, rating and provisioning commit with full transactions.",
-      olap: "Traffic and churn analysis read the same partitioned usage tables.",
+      olap: "Traffic and churn analysis run over partitioned usage tables.",
     },
     uses: ["Network inventory", "Usage rating and billing", "Fault impact analysis", "Coverage planning", "Churn analysis"],
     faq: [
@@ -234,7 +234,7 @@ const list = [
     features: pick("vectors", "hybrid", "fulltext", "graphs", "json", "roles", "serializable", "embedded"),
     mix: {
       oltp: "Documents, chats and feedback are written in transactions, their embeddings with them.",
-      olap: "Evaluation, usage and cost reports run on the same tables.",
+      olap: "Evaluation, usage and cost reports are current to the last call.",
     },
     uses: ["Retrieval-augmented generation", "Semantic search", "Recommendations", "Agent memory", "Knowledge graphs"],
     faq: [
@@ -255,7 +255,7 @@ const list = [
     features: pick("serializable", "roles", "windows", "graphs", "spatial", "fulltext", "copies", "embedded"),
     mix: {
       oltp: "Enrolments, grades and timetables commit as transactions.",
-      olap: "Progress, retention and research queries run on the same data, in parallel.",
+      olap: "Progress, retention and research queries run in parallel.",
     },
     uses: ["Student information systems", "Course enrolment", "Grades and transcripts", "Research datasets", "Teaching SQL"],
     faq: [
@@ -276,7 +276,7 @@ const list = [
     features: pick("embedded", "partitioning", "parallel", "patterns", "windows", "replication", "graphs", "plugins"),
     mix: {
       oltp: "Work orders, batches and quality checks commit as transactions.",
-      olap: "Yield, downtime and maintenance analysis read the same partitioned sensor tables.",
+      olap: "Yield, downtime and maintenance analysis run over partitioned sensor tables.",
     },
     uses: ["Sensor and machine data", "Production tracking", "Quality control", "Predictive maintenance", "Bills of materials"],
     faq: [
@@ -292,12 +292,12 @@ const list = [
     short: "Players, content and events at scale, searchable and live.",
     h1: "A relational database for media and gaming",
     description: "Turborel runs player accounts, content catalogs and in-game economies with transactions, full-text and vector search, social graphs and live event analytics.",
-    lede: "Audiences and players expect everything to be instant and fair. Turborel keeps economies consistent, makes catalogs searchable and turns events into insight on the same data.",
+    lede: "Audiences and players expect everything to be instant and fair. Turborel keeps economies consistent, makes catalogs searchable and turns events into insight as they happen.",
     photos: [{"file": "media-1.webp", "alt": "A player at a gaming setup in an arena", "by": "Florian Olivo", "url": "https://unsplash.com/photos/person-sitting-on-gaming-chair-while-playing-video-game-Mf23RF8xArY"}, {"file": "media-2.webp", "alt": "A camera operator lit from behind", "by": "Jakob Owens", "url": "https://unsplash.com/photos/person-filming-with-camera-in-light-kbd1oAf-9Ms"}, {"file": "media-3.webp", "alt": "A wall of small televisions showing scenes", "by": "Zeg Young", "url": "https://unsplash.com/photos/a-wall-of-multiple-small-televisions-displaying-different-scenes-mbe_F4rTxOc"}],
     features: pick("serializable", "fulltext", "vectors", "graphs", "partitioning", "windows", "json", "replication"),
     mix: {
       oltp: "Purchases, inventories and matches commit as transactions, so no item is lost or duplicated.",
-      olap: "Engagement, retention and revenue reports read the same event tables, live.",
+      olap: "Engagement, retention and revenue reports run live.",
     },
     uses: ["Player accounts and inventories", "In-game economies", "Content catalogs", "Recommendations", "Event analytics"],
     faq: [
