@@ -134,6 +134,8 @@ html::-webkit-scrollbar-track { background: #140C0D; }
 ::-webkit-scrollbar-thumb { background: #E4532F; background-clip: padding-box; border: 3px solid transparent; border-radius: 999px; min-height: 40px; }
 ::-webkit-scrollbar-thumb:hover { background-color: #F07A4E; }
 ::-webkit-scrollbar-corner { background: transparent; }
+/* selected text: an ember wash, as on the other pages in dark */
+::selection { background: rgba(228, 83, 47, 0.4); }
 .pager { position: fixed; right: max(20px, env(safe-area-inset-right, 0px)); top: 50%; z-index: 45; translate: 0 -50%; display: grid; gap: 14px; justify-items: end; }
 .pager a { display: flex; align-items: center; gap: 14px; text-decoration: none; font-size: 12px; font-weight: 400; letter-spacing: 0.06em; color: var(--muted); }
 .pager span { opacity: 0; translate: 6px 0; transition: opacity 0.4s, translate 0.4s; }
