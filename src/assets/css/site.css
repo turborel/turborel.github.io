@@ -839,10 +839,10 @@ pre.code.output { background: var(--out-bg); border-style: dashed; }
 .ind-mix > div { padding: 26px 28px; border: 1px solid var(--rule); border-radius: 14px; background: #fff; }
 .ind-mix h3 { margin: 0 0 8px; font-weight: 600; font-size: 18px; color: var(--maroon-ink); }
 .ind-mix p { margin: 0; font-size: 15.5px; line-height: 1.6; color: #4A3F3C; }
-.ind-uses-wrap { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: 12px 40px; padding-top: 28px; border-top: 1px solid var(--rule); }
-.ind-uses-wrap h3 { margin: 0; font-weight: 600; font-size: 15px; color: var(--maroon-ink); }
+.ind-uses-wrap { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 12px 40px; padding-top: 28px; border-top: 1px solid var(--rule); }
+.ind-uses-wrap h3 { margin: 0; font-weight: 600; font-size: 15px; line-height: 24px; color: var(--maroon-ink); }
 .ind-uses { display: flex; flex-wrap: wrap; gap: 10px 28px; list-style: none; margin: 0; padding: 0; }
-.ind-uses li { display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--ink); }
+.ind-uses li { display: flex; align-items: center; gap: 10px; font-size: 15px; line-height: 24px; color: var(--ink); }
 .ind-uses li::before { content: ""; width: 14px; height: 3px; border-radius: 2px; background: var(--u, #E4532F); }
 .ind-uses li:nth-child(5n+2) { --u: #4CC3F5; } .ind-uses li:nth-child(5n+3) { --u: #F5A524; } .ind-uses li:nth-child(5n+4) { --u: #A78BFA; } .ind-uses li:nth-child(5n) { --u: #2DD4BF; }
 @media (max-width: 860px) { .ind-uses-wrap { grid-template-columns: minmax(0, 1fr); } }
