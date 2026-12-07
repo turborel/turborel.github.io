@@ -593,8 +593,9 @@ html:not(.js) .xp { display: none; }
     st.cx += (tx - st.cx) * (reduce ? 1 : 0.05); st.cy += (ty - st.cy) * (reduce ? 1 : 0.05);
     // the twist sways between none and about half a turn and back, every two and a half minutes or so;
     // it used to grow with time, winding the whirl tighter the longer the page stayed open
-    var sig = Math.min(W * 0.32, 520), amp = 1.9 + st.amp * 9 + Math.sin(t * 0.09) * 0.3, rot = 1.5 - 1.5 * Math.cos(t * 0.04);
-    var N = W < 860 ? 52 : 76, hue = st.hue;
+    var sig = Math.min(W * 0.44, 720), amp = 1.9 + st.amp * 9 + Math.sin(t * 0.09) * 0.3, rot = 1.5 - 1.5 * Math.cos(t * 0.04);
+    // drawn close up: a wider whirl and fewer, more widely spaced lines
+    var N = W < 860 ? 40 : 56, hue = st.hue;
     for (var i = 0; i < N; i++) {
       var y0 = (i + 0.5) / N * H * 1.2 - H * 0.1, hot = i % 9 === 4;
       ctx.beginPath();

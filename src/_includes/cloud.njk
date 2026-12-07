@@ -10,8 +10,8 @@
   {%- else %}
   <button class="cloud-btn" type="button" aria-expanded="false" aria-controls="cloud-card">Cloud</button>
   <div class="cloud-card" id="cloud-card" role="region" aria-label="Turborel Cloud">
+    <canvas class="cc-art" aria-hidden="true"></canvas>
     <div class="cc-head">
-      <svg class="cc-lines" viewBox="0 0 440 120" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M0 10 C 120 -8, 260 32, 440 4" stroke="rgba(240,122,78,.6)" stroke-width="1"/><path d="M0 19 C 120 1, 260 41, 440 13" stroke="rgba(241,221,210,.18)" stroke-width=".6"/><path d="M0 28 C 120 10, 260 50, 440 22" stroke="rgba(241,221,210,.18)" stroke-width=".6"/><path d="M0 37 C 120 19, 260 59, 440 31" stroke="rgba(241,221,210,.18)" stroke-width=".6"/><path d="M0 46 C 120 28, 260 68, 440 40" stroke="rgba(240,122,78,.6)" stroke-width="1"/><path d="M0 55 C 120 37, 260 77, 440 49" stroke="rgba(241,221,210,.18)" stroke-width=".6"/><path d="M0 64 C 120 46, 260 86, 440 58" stroke="rgba(241,221,210,.18)" stroke-width=".6"/><path d="M0 73 C 120 55, 260 95, 440 67" stroke="rgba(241,221,210,.18)" stroke-width=".6"/><path d="M0 82 C 120 64, 260 104, 440 76" stroke="rgba(240,122,78,.6)" stroke-width="1"/><path d="M0 91 C 120 73, 260 113, 440 85" stroke="rgba(241,221,210,.18)" stroke-width=".6"/><path d="M0 100 C 120 82, 260 122, 440 94" stroke="rgba(241,221,210,.18)" stroke-width=".6"/><path d="M0 109 C 120 91, 260 131, 440 103" stroke="rgba(241,221,210,.18)" stroke-width=".6"/><path d="M0 118 C 120 100, 260 140, 440 112" stroke="rgba(240,122,78,.6)" stroke-width="1"/><path d="M0 127 C 120 109, 260 149, 440 121" stroke="rgba(241,221,210,.18)" stroke-width=".6"/></svg>
       <p class="cc-title">Turborel Cloud is coming.</p>
       <p class="cc-lead">Compute that holds nothing and storage that never sleeps.</p>
     </div>
@@ -19,7 +19,7 @@
     <p>Queries run on stateless nodes that start in an instant, multiply under load and vanish when you&rsquo;re done, while your data stays safe and replicated underneath. Every big query fans out across the whole cluster, each node scanning its share in parallel and the results meeting in one answer.</p>
     <p>One database for everything. Transactions and analytics, documents and graphs, vectors and places, the present and the past, all in a single statement with no pipelines in between.</p>
     <p class="cc-cta">Pay only while it runs. Join the newsletter and hear the day it opens.</p>
-    {%- set nl = { id: "cloud-email", label: "Email address", show: false, button: "Notify me" } %}
+    {%- set nl = { id: "cloud-email", label: "Email address", show: false, button: 'Notify me <span aria-hidden="true">&rarr;</span>' } %}
     {% include "newsletter-form.njk" %}
     </div>
   </div>

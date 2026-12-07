@@ -39,20 +39,44 @@
 .cloud-card::after { content: ""; position: absolute; top: -6px; right: 34px; width: 12px; height: 12px; background: #1A0D0E; rotate: 45deg; border-radius: 2px; }
 @media (hover: hover) { .cloud:hover .cloud-card { opacity: 1; visibility: visible; translate: 0 0; transition-delay: 0s; } }
 .cloud:focus-within .cloud-card, .cloud.open .cloud-card { opacity: 1; visibility: visible; translate: 0 0; transition-delay: 0s; }
-/* the head: ink with an ember glow and contour lines, as on the home page's cover */
-.cc-head { position: relative; overflow: hidden; padding: 22px 22px 20px; border-radius: 14px 14px 0 0; background: radial-gradient(ellipse 70% 120% at 100% 0%, rgba(228, 83, 47, 0.45), transparent 65%), #1A0D0E; }
-.cc-lines { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.5; pointer-events: none; }
-.cloud-card .cc-title { position: relative; margin: 0; font-size: 26px; font-weight: 300; letter-spacing: -0.03em; line-height: 1.1; color: #fff; }
-.cloud-card .cc-lead { position: relative; margin: 8px 0 0; font-size: 14px; line-height: 1.45; color: rgba(241, 221, 210, 0.78); }
-.cc-body { padding: 16px 22px 18px; }
+/* clean, as the industry pages' feature panels: the card's own ground, with
+   a still whirl of fine lines, as on the home page, rising from its top
+   right corner and fading out before the words */
+.cloud-card { isolation: isolate; background: #FFFDFC; }
+.cloud-card::after { background: #FFFDFC; box-shadow: -1px -1px 0 rgba(46, 18, 20, 0.08); }
+.cc-art { position: absolute; z-index: -1; top: 0; left: 0; right: 0; width: 100%; height: 150px; border-radius: 14px 14px 0 0; pointer-events: none; -webkit-mask-image: linear-gradient(#000 45%, transparent); mask-image: linear-gradient(#000 45%, transparent); }
+.cc-head { position: relative; padding: 128px 24px 6px; }
+.cloud-card .cc-title { position: relative; margin: 0; font-size: 25px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; color: #2E1214; }
+.cloud-card .cc-lead { position: relative; margin: 8px 0 0; font-size: 14px; line-height: 1.45; color: #5A4D49; }
+.cc-body { position: relative; padding: 14px 24px 22px; }
 .cloud-card .cc-body p { margin: 0 0 10px; font-size: 13.5px; line-height: 1.55; color: #5A4D49; }
 .cloud-card .cc-body .cc-cta { margin-bottom: 12px; color: #2E1214; }
-.cloud-card .nl-form { display: flex; flex-wrap: wrap; gap: 6px; }
-.cloud-card input { flex: 1; min-width: 0; padding: 9px 11px; font: inherit; font-size: 13.5px; color: #24201F; background: #fff; border: 1px solid #DCCFC6; border-radius: 8px; }
-.cloud-card input:focus { outline: 2px solid #E4532F; outline-offset: 0; border-color: transparent; }
-.cloud-card button[type="submit"] { padding: 9px 14px; font: inherit; font-size: 13.5px; font-weight: 600; color: #fff; background: #E4532F; border: 0; border-radius: 8px; cursor: pointer; }
-.cloud-card button[type="submit"]:hover { background: #C8431F; }
-.cloud-card .nl-done { margin: 0; font-weight: 600; color: #3F6B1E; }
+/* the sign-up as one pill, as the site's search field, with the site's
+   ember pill button inside it, arrow and all */
+.cloud-card .nl-form { position: relative; display: flex; align-items: center; gap: 6px; padding: 4px 4px 4px 16px; background: #fff; border: 1px solid #DCCFC6; border-radius: 999px; transition: border-color 0.2s, box-shadow 0.2s; }
+.cloud-card .nl-form:focus-within { border-color: #E4532F; box-shadow: 0 0 0 3px rgba(228, 83, 47, 0.16); }
+.cloud-card .nl-form.sent { padding: 10px 0 0; background: none; border: 0; box-shadow: none; }
+.cloud-card input { flex: 1; min-width: 0; padding: 8px 0; font: inherit; font-size: 14px; color: #24201F; background: none; border: 0; }
+.cloud-card input::placeholder { color: #A0928C; }
+.cloud-card input:focus { outline: none; }
+.cloud-card button[type="submit"] { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 16px; font: inherit; font-size: 14px; font-weight: 500; color: #fff; background: #E4532F; border: 0; border-radius: 999px; cursor: pointer; white-space: nowrap; transition: background-color 0.2s; }
+.cloud-card button[type="submit"]:hover { background: #C9431F; }
+.cloud-card button[type="submit"]:focus-visible { outline: 2px solid #E4532F; outline-offset: 2px; }
+.cloud-card button[type="submit"] span { display: inline-block; transition: translate 0.2s; }
+.cloud-card button[type="submit"]:hover span { translate: 3px 0; }
+.cloud-card .nl-done { margin: 0; font-weight: 600; color: #C8431F; }
+
+/* the card in the dark theme, and always on the ink home page: the panels' ink */
+:where(:root[data-theme="dark"]) .cloud-card { background: #170C0E; color: #F1DDD2; box-shadow: 0 0 0 1px rgba(241, 221, 210, 0.1), 0 24px 50px -16px rgba(0, 0, 0, 0.75); }
+:where(:root[data-theme="dark"]) .cloud-card::after { background: #170C0E; box-shadow: -1px -1px 0 rgba(241, 221, 210, 0.1); }
+:where(:root[data-theme="dark"]) .cloud-card .cc-title { color: #fff; }
+:where(:root[data-theme="dark"]) .cloud-card .cc-lead { color: #CDBFB8; }
+:where(:root[data-theme="dark"]) .cloud-card .cc-body p { color: #BBA9A2; }
+:where(:root[data-theme="dark"]) .cloud-card .cc-body .cc-cta { color: #F1DDD2; }
+:where(:root[data-theme="dark"]) .cloud-card .nl-form { background: rgba(241, 221, 210, 0.05); border-color: rgba(241, 221, 210, 0.16); }
+:where(:root[data-theme="dark"]) .cloud-card input { color: #fff; }
+:where(:root[data-theme="dark"]) .cloud-card input::placeholder { color: #8A7873; }
+:where(:root[data-theme="dark"]) .cloud-card .nl-done { color: #F07A4E; }
 
 /* sent: the fields go, the thanks stays */
 .nl-form.sent > :not(.nl-done) { display: none; }
