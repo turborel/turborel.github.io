@@ -5,7 +5,7 @@
 export default [
   {
     name: "Standard SQL",
-    text: "SQL-86 in full, SQL-92 nearly so, and SQL:2023 feature by feature, written from the standards’ own text.",
+    text: "SQL-86 through SQL:2023 feature by feature, written from the standards’ own text.",
     example: "SELECT NAME, RANK() OVER (ORDER BY SALARY DESC NULLS LAST) AS R\n  FROM STAFF ORDER BY R;",
   },
   {
