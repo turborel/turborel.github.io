@@ -211,14 +211,10 @@ html::-webkit-scrollbar-track { background: #140C0D; }
 .cover { background: var(--black); }
 .cover::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(ellipse 70% 60% at 72% 46%, rgba(92, 40, 43, 0.6), transparent 72%); -webkit-mask-image: linear-gradient(180deg, transparent, #000 18%, #000 75%, transparent); mask-image: linear-gradient(180deg, transparent, #000 18%, #000 75%, transparent); }
 .cover canvas { z-index: 1; }
+.cover #tint { z-index: 3; }
 /* on a tall screen the cover keeps to its width's proportions, so the coil, sized
    to its height, doesn't swell and the next section shows below */
 @media (min-width: 801px) { .cover { min-height: min(100svh, max(640px, 72vw)); } }
-/* a sideways drag turns the ribbon (see the script); up and down still scrolls */
-.cover { touch-action: pan-y; cursor: grab; }
-.cover.winding { cursor: grabbing; }
-.cover h1, .cover p, .cover a, .cover button, .cover nav { cursor: auto; }
-.cover a, .cover button { cursor: pointer; }
 .lglow { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity 0.9s ease, background-position 0.9s ease; -webkit-mask-image: linear-gradient(180deg, transparent 18%, #000 55%, #000 85%, transparent); mask-image: linear-gradient(180deg, transparent 18%, #000 55%, #000 85%, transparent); }
 .lglow.on { opacity: 1; }
 /* connect */
@@ -386,6 +382,7 @@ html:not(.js) .xp { display: none; }
 <section class="cover pad" id="top" aria-label="Turborel">
   <div class="aur" aria-hidden="true"><i></i><i></i><i></i></div>
   <canvas id="wind" aria-hidden="true"></canvas>
+  <canvas id="tint" aria-hidden="true"></canvas>
   <nav class="pager" aria-label="Sections"><a class="on" href="#top"><span>Turborel</span></a><a href="#seq"><span>What&rsquo;s inside</span></a><a href="#h-connect"><span>Connect</span></a><a href="#h-inds"><span>Industries</span></a><a href="#h-news"><span>News</span></a></nav>
   <a class="cap" href="#strip" aria-label="Scroll"><i></i></a>
   <div class="wrap inner">
@@ -651,25 +648,26 @@ html:not(.js) .xp { display: none; }
     return { ctx: ctx, w: r.width, h: r.height };
   }
   // the whirlwind's axis on a cover: wide at the right, a point towards the middle, lower on phones
-  // HINT is set each frame: where the headline ends, and where the pointer is (0 to 1, eased)
+  // HINT is set each frame: where the headline ends
   var HINT = null;
-  // FX, the cover's own: spin, the turn a drag or swipe gave the coil, and
-  // unwind (0 to 1) as the cover scrolls away
+  // FX, the cover's own: unwind (0 to 1) as the cover scrolls away
   var FX = { spin: 0, unwind: 0 };
   function axis(w, h) {
-    var phone = w < 800, A = phone ? { ax: w * 1.2, ay: h * 0.2, bx: w * 0.3, by: h * 0.55, R: w * 0.38 } : { ax: w * 1.12, ay: h * 0.42, bx: w * 0.36, by: h * 0.52, R: h * 0.36 };
+    var phone = w < 800, A = phone ? { ax: w * 1.2, ay: h * 0.2, bx: w * 0.3, by: h * 0.55, R: w * 0.38 } : { ax: w * 1.08, ay: h * 0.3, bx: w * 0.36, by: h * 0.52, R: h * 0.52 };
     if (HINT) {
-      // the point lands just after the headline's last word; the wide end leans to the pointer
+      // the point lands just after the headline's last word
       A.bx = HINT.bx; A.by = HINT.by;
+      // on a wide screen the coil runs on in behind the headline, so its
+      // letters catch the band's colour where it passes (tintWords)
+      if (!phone) { A.bx = HINT.bx * 0.42; A.by = HINT.by + h * 0.04; }
       // on a phone the coil climbs from the lower right, behind the words, to that point
       // on a phone the words fill the width, so the coil sits behind them: wide at the
       // top right, by the headline's first line, down to a point past the line below it
       if (phone) { A.ax = w * 1.2; A.ay = HINT.top; A.bx = w * 0.3; A.by = HINT.end; A.R = w * 0.38; }
-      A.ay += (HINT.my - 0.5) * h * 0.18; A.ax += (HINT.mx - 0.5) * w * 0.05;
     }
     // on a very wide screen the funnel keeps its length, so the coil stays a coil and
     // not a long wave; past its wide end the band winds on off the right edge
-    if (!phone) A.ax = Math.min(A.ax, A.bx + A.R * 3.4);
+    if (!phone) A.ax = Math.min(A.ax, A.bx + A.R * 2.6);
     return A;
   }
 
@@ -717,32 +715,39 @@ html:not(.js) .xp { display: none; }
   }
 
   var wind = document.getElementById("wind"), cover = document.querySelector(".cover"), h1 = cover.querySelector("h1");
-  var wOn = true, t0 = null, pm = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5 };
-  cover.addEventListener("pointermove", function (e) { var b = cover.getBoundingClientRect(); pm.tx = (e.clientX - b.left) / b.width; pm.ty = (e.clientY - b.top) / b.height; });
-  cover.addEventListener("pointerleave", function () { pm.tx = 0.5; pm.ty = 0.5; });
-  // a drag or sideways swipe turns the coil; let go and it spins on, slowing to a stop.
-  // A mouse leaves the words, links and buttons alone, so text still selects
-  var drag = null, spinV = 0;
-  cover.addEventListener("pointerdown", function (e) {
-    if (reduce || e.button > 0) return;
-    if (e.pointerType === "mouse" && e.target.closest("a, button, h1, p, nav")) return;
-    drag = { x: e.clientX, t: performance.now() }; spinV = 0; cover.classList.add("winding");
-    if (e.pointerType === "mouse") e.preventDefault();
-  });
-  window.addEventListener("pointermove", function (e) {
-    if (!drag) return;
-    var now = performance.now(), dt = Math.max(8, now - drag.t) / 1000, d = (e.clientX - drag.x) * -0.012;
-    FX.spin += d; spinV = Math.max(-14, Math.min(14, d / dt)); drag = { x: e.clientX, t: now };
-  });
-  function letGo() { if (drag && performance.now() - drag.t > 90) spinV = 0; drag = null; cover.classList.remove("winding"); }
-  window.addEventListener("pointerup", letGo);
-  window.addEventListener("pointercancel", letGo);
+  var wOn = true, t0 = null;
   if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { wOn = es[0].isIntersecting; }).observe(cover);
   function coverHint() {
     var rg = document.createRange(); rg.selectNodeContents(h1); var rs = rg.getClientRects(), last = rs[rs.length - 1], b = wind.getBoundingClientRect();
-    pm.x += (pm.tx - pm.x) * 0.03; pm.y += (pm.ty - pm.y) * 0.03;
-    if (b.width < 800 && last) { var sb = cover.querySelector(".sub").getBoundingClientRect(); return { bx: last.right - b.left + 12, by: last.top - b.top + last.height * 0.55, top: h1.getBoundingClientRect().top - b.top, end: sb.bottom - b.top, mx: pm.x, my: pm.y }; }
-    return last ? { bx: last.right - b.left + 18, by: last.top - b.top + last.height * 0.55, mx: pm.x, my: pm.y } : null;
+    if (b.width < 800 && last) { var sb = cover.querySelector(".sub").getBoundingClientRect(); return { bx: last.right - b.left + 12, by: last.top - b.top + last.height * 0.55, top: h1.getBoundingClientRect().top - b.top, end: sb.bottom - b.top }; }
+    return last ? { bx: last.right - b.left + 18, by: last.top - b.top + last.height * 0.55 } : null;
+  }
+
+  // where the band passes behind the headline, the letters take its colour:
+  // the band again, softened and brightened, kept only inside the glyphs
+  var tint = document.getElementById("tint"), glyphs = document.createElement("canvas");
+  function tintWords() {
+    var m = fit(tint, 2), ctx = m.ctx, b = tint.getBoundingClientRect(), cs = getComputedStyle(h1), op = +cs.opacity;
+    ctx.clearRect(0, 0, m.w, m.h);
+    if (op < 0.02) return;
+    // the headline's words, drawn where the page lays them out, as one mask
+    if (glyphs.width !== tint.width || glyphs.height !== tint.height) { glyphs.width = tint.width; glyphs.height = tint.height; }
+    var g = glyphs.getContext("2d"), d = tint.width / m.w;
+    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, glyphs.width, glyphs.height); g.setTransform(d, 0, 0, d, 0, 0);
+    g.font = cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily;
+    if ("letterSpacing" in g) g.letterSpacing = cs.letterSpacing;
+    var asc = g.measureText("Hg").fontBoundingBoxAscent, tn = h1.firstChild, txt = tn.textContent, re = /\S+/g, mt, rg = document.createRange();
+    while ((mt = re.exec(txt))) {
+      rg.setStart(tn, mt.index); rg.setEnd(tn, mt.index + mt[0].length);
+      var r = rg.getBoundingClientRect();
+      g.fillText(mt[0], r.left - b.left, r.top - b.top + asc);
+    }
+    // the band itself, its own lines and colours, ember, cream and the white
+    // threads, made brighter and denser so they read inside thin letters
+    ctx.save(); ctx.globalAlpha = op; ctx.filter = "blur(7px) saturate(1.4)";
+    for (var k = 0; k < 10; k++) ctx.drawImage(wind, 0, 0, m.w, m.h);
+    ctx.restore();
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = "destination-in"; ctx.drawImage(glyphs, 0, 0); ctx.restore();
   }
 
   function frame(now) {
@@ -750,14 +755,10 @@ html:not(.js) .xp { display: none; }
     var t = (now - t0) / 1000;
     if (wOn || reduce) {
       if (!reduce) {
-        var cb = cover.getBoundingClientRect(), fdt = Math.min(0.05, (now - (frame.last || now)) / 1000); frame.last = now;
-        // scrolling turns it too, so a swipe, a wheel and a drag all move the one coil
-        var sy = window.scrollY, dsy = Math.max(-200, Math.min(200, sy - (frame.sy === undefined ? sy : frame.sy))); frame.sy = sy;
-        if (dsy && !drag) { FX.spin += dsy * 0.006; spinV = Math.max(-14, Math.min(14, spinV + dsy * 0.03)); }
-        if (!drag) { FX.spin += spinV * fdt; spinV *= Math.exp(-1.4 * fdt); }
+        var cb = cover.getBoundingClientRect();
         FX.unwind += (clamp(-cb.top / (cb.height * 0.75)) - FX.unwind) * 0.14;
       }
-      HINT = coverHint(); silkBand(wind, reduce ? 12 : t); HINT = null;
+      HINT = coverHint(); silkBand(wind, reduce ? 12 : t); HINT = null; tintWords();
     }
     if (sOn || reduce) drawSilk(reduce ? 0 : t);
     if (!reduce) requestAnimationFrame(frame);
