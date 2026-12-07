@@ -1233,3 +1233,39 @@ body ::-webkit-scrollbar-thumb:hover { background-color: var(--sb-thumb); }
 /* a fine grain over each, so the blends dither smoothly with no bands */
 .row .art[class*="mx-"] { position: relative; }
 .row .art[class*="mx-"]::after { content: ""; position: absolute; inset: 0; opacity: 0.22; mix-blend-mode: overlay; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 1.4 -0.2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); background-size: 160px 160px; }
+
+/* ---- one heading for every section's front page: Ecosystem, Blog, the
+   docs' home, Industries and each industry, and Brand. The same face,
+   weight, size and spacing on each; the home page's own light, large
+   headline stays its own ---- */
+.eco-hero h1, .blog-head h1, .blog-hero .blog-head h1, .docs-hero h1, .ind h1, .brand-kit .page-title {
+  font-family: var(--sans); font-weight: 600; font-size: clamp(36px, 4vw, 56px); line-height: 1.06; letter-spacing: -0.03em; color: var(--maroon-ink); text-wrap: balance;
+}
+
+/* ---- the same look for each level of heading across the section pages:
+   a section's heading, then a card's or a column's title. Documents (the
+   docs' pages and Brand) keep their own reading sizes ---- */
+.eco h2, .ind-sec h2, .ind-sec > .head h2 { font-family: var(--sans); font-weight: 600; font-size: clamp(26px, 2.6vw, 36px); line-height: 1.15; letter-spacing: -0.025em; color: var(--maroon-ink); }
+.tiles .tile h3, .doc .vc-tx h3, .ind-cards h3, .ind-cap h3, .ind-mix h3, .ind-uses-wrap h3, .ind-grid h3, .dh-cols h2 { font-family: var(--sans); font-weight: 600; font-size: 17px; line-height: 1.3; letter-spacing: -0.01em; }
+
+/* ---- blog tags: one pill everywhere (the blog's header, each post in the
+   list, a post's own page, the sidebar), outlined in ember, filled ember
+   when pointed at ---- */
+.chips a, .tags li, .tags a, .tag-cloud a, .post-meta .chips a {
+  display: inline-flex; align-items: center; padding: 5px 14px; font-size: 14px; font-weight: 500; line-height: 1.4;
+  color: #C8431F; background: none; border: 1px solid rgba(228, 83, 47, 0.55); border-radius: 999px; text-decoration: none;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+.tags li:has(a) { padding: 0; border: 0; }
+.chips, .tags, .tag-cloud, .post-meta .chips { gap: 8px; font-size: 14px; }
+.chips a:hover, .chips a[aria-current], .tags a:hover, .tag-cloud a:hover { color: #fff; background: #E4532F; border-color: #E4532F; text-decoration: none; }
+:where(:root[data-theme="dark"]) .chips a, :where(:root[data-theme="dark"]) .tags li, :where(:root[data-theme="dark"]) .tags a, :where(:root[data-theme="dark"]) .tag-cloud a { color: #F07A4E; background: none; border-color: rgba(240, 122, 78, 0.5); }
+:where(:root[data-theme="dark"]) .tags li:has(a) { border: 0; }
+:where(:root[data-theme="dark"]) .chips a:hover, :where(:root[data-theme="dark"]) .chips a[aria-current], :where(:root[data-theme="dark"]) .tags a:hover, :where(:root[data-theme="dark"]) .tag-cloud a:hover { color: #fff; background: #E4532F; border-color: #E4532F; }
+
+/* Cloud last in the bar, after the light / dark switch, as on the home
+   page; on phones the menu still closes the row */
+@media (min-width: 521px) {
+  .site-header .cloud { order: 5; margin-left: 4px; }
+  .site-header .theme-toggle { margin-right: 0; }
+}
