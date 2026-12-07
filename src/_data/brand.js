@@ -98,10 +98,12 @@ export default {
     {
       id: "avatar",
       title: "Avatar",
-      note: "Turborel’s profile picture on GitHub, LinkedIn, X and elsewhere. Square, with the spiral inside the circle most sites crop it to. Upload the largest PNG; the site makes the smaller ones.",
+      note: "Turborel’s profile picture on GitHub, LinkedIn, X and elsewhere. Square, with the spiral or the icon inside the circle most sites crop it to. Upload the largest PNG; the site makes the smaller ones.",
       items: [
         { file: "turborel-avatar-dark", label: "Avatar, dark", tile: "round", pngs: px("turborel-avatar-dark", { w: 400 }, { w: 1024 }, { w: 2048 }, { w: 4096 }) },
         { file: "turborel-avatar-light", label: "Avatar, light", tile: "round-dark", pngs: px("turborel-avatar-light", { w: 400 }, { w: 1024 }, { w: 2048 }, { w: 4096 }) },
+        { file: "turborel-avatar-icon", label: "Avatar, icon", tile: "round-dark", pngs: px("turborel-avatar-icon", { w: 400 }, { w: 1024 }, { w: 2048 }, { w: 4096 }) },
+        { file: "turborel-avatar-icon-dark", label: "Avatar, icon, dark", tile: "round", pngs: px("turborel-avatar-icon-dark", { w: 400 }, { w: 1024 }, { w: 2048 }, { w: 4096 }) },
       ],
     },
     {
