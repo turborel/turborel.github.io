@@ -120,7 +120,7 @@
     {#- the docs home opens as Stripe's does: a header over a field of dots in
         the site's colours, then where to go first #}
     <header class="docs-hero">
-      <div class="dh-dots" aria-hidden="true"><i></i></div>
+      <canvas class="dh-dots" data-lines="whirl" data-still data-dots data-tone="ember" data-seed="docs" data-count="64" aria-hidden="true"></canvas>
       <div class="dh-copy">
         <h1>{{ doc.title }}</h1>
         <p>Learn the SQL, run the server and connect from your programs.</p>
@@ -184,6 +184,9 @@
   </nav>
   {% endif %}
 </div>
+{%- if home %}
+<script src="{{ '/assets/js/lines.js' | versioned }}" defer></script>
+{%- endif %}
 <script>
 // Close the version menu on a click elsewhere or Escape. Works without this too.
 (function () {

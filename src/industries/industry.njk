@@ -55,8 +55,8 @@
         one on the other, its icon drawn large and faint as it comes in. The
         tabs move on by themselves, and hold still while pointed at or in
         use. Without JavaScript every panel shows, one under another #}
-    {#- each panel holds a large still piece of the site's tube, a different
-        form in each panel on the page and a different measure on every page #}
+    {#- each panel holds a still whirl of fine lines, as on the home page,
+        its centre, pull and colour set by the panel, so none repeats #}
     {%- set ribbons = ["#E4532F", "#E9962F", "#D9466B"] %}
     <div class="ind-tabs" data-tabs>
       <div class="ind-tablist" role="tablist" aria-label="Features" hidden>
@@ -67,7 +67,7 @@
       <div class="ind-panels">
         {%- for f in ind.features %}
         <section class="ind-panel" style="--h: {{ ribbons[loop.index0 % 3] }}" role="tabpanel" id="fp-{{ loop.index }}" aria-labelledby="ft-{{ loop.index }}">
-          <canvas class="ind-art" data-lines="still" data-fam="{{ (pagination.pageNumber * 3 + loop.index0) % 8 }}" data-seed="{{ ind.slug }}/{{ f.key }}" aria-hidden="true"></canvas>
+          <canvas class="ind-art" data-lines="whirl" data-still data-seed="{{ ind.slug }}/{{ f.key }}" aria-hidden="true"></canvas>
           <h3>{{ f.title }}</h3>
           <p>{{ f.text }}</p>
           <a href="{{ f.url }}">Read about it in the docs <span aria-hidden="true">&rarr;</span></a>

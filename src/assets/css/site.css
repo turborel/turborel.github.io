@@ -689,7 +689,7 @@ pre.code.output { background: var(--out-bg); border-style: dashed; }
 .ecosystem { max-width: 1040px; padding-top: 40px; }
 .eco-hero h1 { margin: 0; font-weight: 600; font-size: clamp(34px, 4vw, 46px); letter-spacing: -0.025em; color: var(--maroon-ink); }
 .eco-sub { margin: 8px 0 0; font-size: 21px; font-weight: 400; color: #5A4D49; }
-.eco-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 96px; align-items: center; margin: 40px 0 8px; }
+.eco-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 96px; align-items: center; margin: 72px 0 40px; }
 .eco-intro p { margin: 0 0 16px; font-size: 16px; line-height: 1.65; color: #4A3F3C; }
 .eco-links { display: flex; flex-wrap: wrap; gap: 8px 24px; font-weight: 500; }
 .eco-links a { color: var(--accent); }
@@ -746,7 +746,7 @@ pre.code.output { background: var(--out-bg); border-style: dashed; }
    tube that loops round the terminal is cut cleanly at them */
 .eco-hero { position: relative; isolation: isolate; overflow: clip; margin: 0 -32px; padding: 8px 32px 104px; border-inline: 1px solid transparent; border-image: linear-gradient(transparent, var(--rule) 12%, var(--rule) 88%, transparent) 1; }
 .eco-hero > :not(canvas) { position: relative; z-index: 1; }
-.eco-orbit { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.eco-orbit { position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; pointer-events: none; -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 72%, transparent); mask-image: linear-gradient(transparent, #000 12%, #000 72%, transparent); }
 @media (max-width: 760px) { .eco-hero { margin: 0 -20px; padding-inline: 20px; border-inline: 0; } }
 .tile pre.code { margin: 4px 0 0; padding: 9px 12px; font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .tile.add { border-style: dashed; background: transparent; }
@@ -1159,13 +1159,12 @@ body ::-webkit-scrollbar-thumb:hover { background-color: var(--sb-thumb); }
 :root:not([data-theme="dark"]) .ind-panels .ind-big svg { stroke-width: 0.6; filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 3px rgba(255, 255, 255, 0.9)); }
 /* the ribbons give way to a still piece of the tube in each panel */
 .ind-panels .ind-panel::before, .ind-panels .ind-panel::after { display: none; }
-.ind-art { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.ind-art { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; pointer-events: none; -webkit-mask-image: radial-gradient(130% 120% at 100% 100%, #000 45%, transparent 85%); mask-image: radial-gradient(130% 120% at 100% 100%, #000 45%, transparent 85%); }
 /* the docs home's header, as Stripe's docs open: a field of dots in the
    site's colours fading down the page, the title and a way in, then three
    short lists of where to go first */
 .docs-hero { position: relative; isolation: isolate; overflow: hidden; min-height: 300px; margin: -44px 0 8px -56px; padding: 96px 0 56px 56px; }
-.dh-dots { position: absolute; z-index: -2; inset: 0; -webkit-mask-image: linear-gradient(#000, rgba(0, 0, 0, 0.4) 45%, transparent 92%); mask-image: linear-gradient(#000, rgba(0, 0, 0, 0.4) 45%, transparent 92%); }
-.dh-dots i { position: absolute; inset: 0; background: linear-gradient(100deg, #E4532F 0%, #F5A524 32%, #D9466B 66%, #8E2C48 100%); -webkit-mask: radial-gradient(circle, #000 1.3px, transparent 1.9px) 0 0 / 12px 12px; mask: radial-gradient(circle, #000 1.3px, transparent 1.9px) 0 0 / 12px 12px; opacity: 0.55; }
+.dh-dots { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; pointer-events: none; -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
 .dh-copy { max-width: 30rem; }
 .docs-hero h1 { margin: 0 0 14px; font-size: clamp(34px, 4.2vw, 48px); letter-spacing: -0.025em; line-height: 1.08; }
 .docs-hero h1 + p { margin: 0 0 26px; font-size: 19px; line-height: 1.55; color: #4A3F3C; }
@@ -1181,7 +1180,6 @@ body ::-webkit-scrollbar-thumb:hover { background-color: var(--sb-thumb); }
 }
 @media screen {
   :where(:root[data-theme="dark"]) .docs-hero h1 + p { color: #BFB1AA; }
-  :where(:root[data-theme="dark"]) .dh-dots i { opacity: 0.7; }
 }
 /* on the docs home the words keep a reading width under the wide header */
 .docs-home .doc { max-width: 760px; }
