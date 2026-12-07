@@ -678,6 +678,9 @@ html:not(.js) .xp { display: none; }
     // straight creases there too
     var m = fit(c, 1), ctx = m.ctx, w = m.w, h = m.h, A = axis(w, h);
     ctx.clearRect(0, 0, w, h);
+    // the white threads again, on their own, for the headline's tint
+    if (threads.width !== c.width || threads.height !== c.height) { threads.width = c.width; threads.height = c.height; }
+    var tc = threads.getContext("2d"); tc.setTransform(1, 0, 0, 1, 0, 0); tc.clearRect(0, 0, threads.width, threads.height);
     // scrolling away pulls the coil out into one line running down into the next section
     var uw = FX.unwind, turns = 3.4 * (1 - 0.82 * uw), fadeX = w < 800 ? 40 : A.bx;
     if (uw) { A.bx = lerp(A.bx, w * 0.5, uw); A.by = lerp(A.by, h * 1.25, uw); A.ay = lerp(A.ay, h * 0.1, uw); A.R *= 1 - 0.35 * uw; }
@@ -701,17 +704,22 @@ html:not(.js) .xp { display: none; }
       };
       var k0 = 0, p0;
       while (k0 > -STEPS) { p0 = pt(k0 / STEPS); if (p0[0] > w + 4 || p0[0] < -4 || p0[1] < -4 || p0[1] > h + 4) break; k0--; }
-      ctx.beginPath();
+      var path = new Path2D();
       for (var k = k0; k <= STEPS; k++) {
         var s = k / STEPS;
         if (s > grow * 1.05) break;
         var p = pt(s);
-        k === k0 ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1]);
+        k === k0 ? path.moveTo(p[0], p[1]) : path.lineTo(p[0], p[1]);
       }
       var a = (0.1 + 0.5 * Math.pow(1 - Math.abs(u) * 2, 1.4));
       var g = ctx.createLinearGradient(fadeX - 80, 0, w, 0);
       g.addColorStop(0, rgba(col, 0)); g.addColorStop(0.25, rgba(col, a)); g.addColorStop(0.92, rgba(col, a * 0.9)); g.addColorStop(1, rgba(col, 0));
-      ctx.strokeStyle = g; ctx.stroke();
+      ctx.strokeStyle = g; ctx.stroke(path);
+      if (i % 11 === 0) {
+        var gm = tc.createLinearGradient(fadeX - 80, 0, w, 0), MINT = [168, 228, 206];
+        gm.addColorStop(0, rgba(MINT, 0)); gm.addColorStop(0.25, rgba(MINT, 0.9)); gm.addColorStop(0.92, rgba(MINT, 0.8)); gm.addColorStop(1, rgba(MINT, 0));
+        tc.strokeStyle = gm; tc.lineWidth = 3.4; tc.stroke(path);
+      }
     }
   }
 
@@ -726,7 +734,7 @@ html:not(.js) .xp { display: none; }
 
   // where the band passes behind the headline, the letters take its colour:
   // the band again, softened and brightened, kept only inside the glyphs
-  var tint = document.getElementById("tint"), glyphs = document.createElement("canvas");
+  var tint = document.getElementById("tint"), glyphs = document.createElement("canvas"), threads = document.createElement("canvas"), cover2 = document.createElement("canvas");
   function tintWords() {
     var m = fit(tint, 2), ctx = m.ctx, b = tint.getBoundingClientRect(), cs = getComputedStyle(h1), op = +cs.opacity;
     ctx.clearRect(0, 0, m.w, m.h);
@@ -743,11 +751,24 @@ html:not(.js) .xp { display: none; }
       var r = rg.getBoundingClientRect();
       g.fillText(mt[0], r.left - b.left, r.top - b.top + asc);
     }
-    // the band itself, its own lines and colours, ember, cream and the white
-    // threads, made brighter and denser so they read inside thin letters
-    ctx.save(); ctx.globalAlpha = op; ctx.filter = "blur(7px) saturate(1.4)";
-    for (var k = 0; k < 10; k++) ctx.drawImage(wind, 0, 0, m.w, m.h);
+    // inside the band the letters take the band as it looks there: its
+    // maroon ground, its ember and cream lines and its white threads, which
+    // read a cool mint, all a little softened; outside it they stay white
+    ctx.save(); ctx.globalAlpha = op;
+    ctx.fillStyle = "#5C282B"; ctx.fillRect(0, 0, m.w, m.h);
+    // blurred well, so the colours melt into one another across a letter
+    ctx.filter = "blur(6px) saturate(2.2)";
+    for (var k = 0; k < 3; k++) ctx.drawImage(wind, 0, 0, m.w, m.h);
+    ctx.globalAlpha = op * 0.8; ctx.filter = "blur(7px)";
+    for (k = 0; k < 2; k++) ctx.drawImage(threads, 0, 0, m.w, m.h);
     ctx.restore();
+    // kept only where the band is, fading at its edges
+    if (cover2.width !== tint.width || cover2.height !== tint.height) { cover2.width = tint.width; cover2.height = tint.height; }
+    var cv = cover2.getContext("2d"); cv.setTransform(1, 0, 0, 1, 0, 0); cv.clearRect(0, 0, cover2.width, cover2.height);
+    cv.filter = "blur(10px)";
+    for (k = 0; k < 8; k++) cv.drawImage(wind, 0, 0, cover2.width, cover2.height);
+    cv.filter = "none";
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = "destination-in"; ctx.drawImage(cover2, 0, 0); ctx.restore();
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = "destination-in"; ctx.drawImage(glyphs, 0, 0); ctx.restore();
   }
 
