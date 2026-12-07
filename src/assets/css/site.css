@@ -1006,10 +1006,14 @@ body ::-webkit-scrollbar-thumb:hover { background-color: var(--sb-thumb); }
 .doc .vc { margin: 0; }
 .vc { position: relative; display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--rule); border-radius: 12px; background: #fff; transition: border-color 0.2s, box-shadow 0.2s, translate 0.2s; }
 .vc::before { content: ""; height: 6px; background: var(--g); }
-.vc-0 { --g: linear-gradient(90deg, #E4532F, #F07A4E); }
-.vc-1 { --g: linear-gradient(90deg, #5C282B, #E4532F); }
-.vc-2 { --g: linear-gradient(90deg, #F07A4E, #5C282B); }
+.vc-0 { --g: linear-gradient(90deg, #E4532F, #F5A524); }
+.vc-1 { --g: linear-gradient(90deg, #8E2C48, #E2557A); }
+.vc-2 { --g: linear-gradient(90deg, #F5A524, #F7C66B); }
 .vc-3 { --g: linear-gradient(90deg, #2E1214, #8A2F22, #E4532F); }
+.vc-4 { --g: linear-gradient(90deg, #D9466B, #F4A27C); }
+.vc-5 { --g: linear-gradient(90deg, #5C282B, #B8324A); }
+.vc-6 { --g: linear-gradient(90deg, #F07A4E, #D9466B, #8E2C48); }
+.vc-7 { --g: linear-gradient(90deg, #E9862F, #E4532F); }
 .vc:hover { border-color: rgba(228, 83, 47, 0.45); box-shadow: 0 14px 30px -18px rgba(92, 40, 43, 0.5); translate: 0 -2px; }
 .vc-tx { padding: 16px 18px 18px; display: grid; gap: 4px; }
 .doc .vc-tx h3 { margin: 0; font-size: 16px; font-weight: 500; }
@@ -1097,11 +1101,6 @@ body ::-webkit-scrollbar-thumb:hover { background-color: var(--sb-thumb); }
   .ind-panel { padding-bottom: 150px; }
 }
 .ind-panel[hidden], .ind-tablist[hidden] { display: none; }
-/* each panel a different gradient, in its own hue and the next one's */
-.ind-panel:nth-child(4n+2) { background: linear-gradient(150deg, color-mix(in srgb, var(--h) 48%, #2E1214) 0%, #1A0C0E 55%, color-mix(in srgb, var(--h2) 22%, #140A0B) 100%); }
-.ind-panel:nth-child(4n+3) { background: radial-gradient(70% 60% at 12% 100%, color-mix(in srgb, var(--h2) 38%, transparent), transparent 70%), radial-gradient(80% 70% at 92% 8%, color-mix(in srgb, var(--h) 45%, transparent), transparent 70%), #160A0C; }
-.ind-panel:nth-child(4n) { background: radial-gradient(90% 70% at 50% 0%, color-mix(in srgb, var(--h) 40%, transparent), transparent 70%), linear-gradient(0deg, color-mix(in srgb, var(--h2) 20%, #140A0B), #140A0B 60%); }
-.ind-panel:nth-child(4n+1):not(:first-child), .ind-panel:first-child { background: radial-gradient(110% 90% at 88% 10%, color-mix(in srgb, var(--h) 42%, #2E1214) 0%, color-mix(in srgb, var(--h2) 14%, #1F0C0E) 48%, #140A0B 100%); }
 /* the band on transactions and analytics: a very large tube running
    through it behind the code windows, the section edged left and right in
    fading rules, as the Ecosystem page's opening is */
@@ -1112,17 +1111,78 @@ body ::-webkit-scrollbar-thumb:hover { background-color: var(--sb-thumb); }
 .ind-thru .ind-win { background-color: #1A0D0F; }
 @media (max-width: 860px) { .ind-thru { border-inline: 0; } .ind-thru .ind-win.w1 { margin-bottom: 96px; } }
 @media screen { :where(:root[data-theme="dark"]) .ind-panel { box-shadow: 0 50px 100px -20px rgba(0, 0, 0, 0.6), 0 30px 60px -30px rgba(0, 0, 0, 0.7); } }
-/* in light mode the feature panels are light too: soft gradients in the
-   feature's hue and the next one's, the words dark */
-:root:not([data-theme="dark"]) .ind-panel, :root:not([data-theme="dark"]) .ind-panel:nth-child(n) { color: var(--maroon-ink); box-shadow: 0 50px 100px -20px rgba(50, 50, 93, 0.25), 0 30px 60px -30px rgba(0, 0, 0, 0.3); }
-:root:not([data-theme="dark"]) .ind-panel:nth-child(4n+1) { background: radial-gradient(110% 90% at 88% 10%, color-mix(in srgb, var(--h) 34%, #fff) 0%, color-mix(in srgb, var(--h2) 12%, #fff) 52%, #FDF9F7 100%); }
-:root:not([data-theme="dark"]) .ind-panel:nth-child(4n+2) { background: linear-gradient(150deg, color-mix(in srgb, var(--h) 32%, #fff) 0%, #FDF9F7 55%, color-mix(in srgb, var(--h2) 20%, #fff) 100%); }
-:root:not([data-theme="dark"]) .ind-panel:nth-child(4n+3) { background: radial-gradient(70% 60% at 12% 100%, color-mix(in srgb, var(--h2) 26%, transparent), transparent 70%), radial-gradient(80% 70% at 92% 8%, color-mix(in srgb, var(--h) 36%, transparent), transparent 70%), #FDF9F7; }
-:root:not([data-theme="dark"]) .ind-panel:nth-child(4n) { background: radial-gradient(90% 70% at 50% 0%, color-mix(in srgb, var(--h) 32%, transparent), transparent 70%), linear-gradient(0deg, color-mix(in srgb, var(--h2) 16%, #fff), #FDF9F7 60%); }
-:root:not([data-theme="dark"]) .ind-panel h3 { color: var(--maroon-ink); }
-:root:not([data-theme="dark"]) .ind-panel p { color: #4A3F3C; }
-:root:not([data-theme="dark"]) .ind-panel a { color: var(--accent); }
-:root:not([data-theme="dark"]) .ind-big { color: color-mix(in srgb, var(--h) 85%, #2B1A18); }
-:root:not([data-theme="dark"]) .ind-big svg { filter: none; }
-/* in dark mode a little lifted */
-:root[data-theme="dark"] .ind-panel:nth-child(n) { background-color: #1E1113; }
+/* the feature panels as Stripe paints them: a ribbon of colour sweeping
+   through on a wide curve, placed and turned differently in each panel, its
+   edges feathered into the page, fine streaks along it like silk, and a
+   field of dots where it breaks up, as if digitized. The colours are the
+   site's own, the ribbon's middle taken from the tab (--h), maroon on one
+   side of it and amber or rose on the other */
+.ind-panels .ind-panel { --c1: #5C282B; --c3: #F5A524; --rx: 18%; --ry: 30%; --ang: 0deg; --dx: 62%; --dy: 30%; isolation: isolate; color: var(--maroon-ink); background: #FFFDFC; box-shadow: 0 50px 100px -20px rgba(50, 50, 93, 0.25), 0 30px 60px -30px rgba(0, 0, 0, 0.3); }
+.ind-panels .ind-panel:nth-child(4n+2) { --c1: #8E2C48; --c3: #F4A27C; --rx: -78%; --ry: 34%; --ang: 120deg; --dx: 34%; --dy: 70%; }
+.ind-panels .ind-panel:nth-child(4n+3) { --c1: #5C282B; --c3: #F7C66B; --rx: 60%; --ry: 2%; --ang: 230deg; --dx: 80%; --dy: 22%; }
+.ind-panels .ind-panel:nth-child(4n) { --c1: #7A2E3A; --c3: #F49AB0; --rx: 34%; --ry: 34%; --ang: 300deg; --dx: 40%; --dy: 80%; }
+.ind-panels .ind-panel::before, .ind-panels .ind-panel::after { content: ""; position: absolute; z-index: -1; pointer-events: none; }
+.ind-panels .ind-panel::before {
+  left: var(--rx); top: var(--ry); width: 130%; aspect-ratio: 1; border-radius: 50%;
+  background:
+    repeating-conic-gradient(from var(--ang), rgba(255, 255, 255, 0.22) 0 0.25deg, transparent 0.25deg 1.1deg),
+    conic-gradient(from var(--ang), rgba(255, 255, 255, 0.35), transparent 20%, rgba(92, 40, 43, 0.25) 45%, transparent 70%, rgba(255, 255, 255, 0.3)),
+    radial-gradient(closest-side, transparent 50%, var(--c1) 57%, var(--h) 66%, var(--c3) 77%, #FFE6D2 86%, transparent 97%);
+  -webkit-mask-image: radial-gradient(closest-side, transparent 49%, #000 58%, #000 84%, transparent 98%);
+  mask-image: radial-gradient(closest-side, transparent 49%, #000 58%, #000 84%, transparent 98%);
+}
+.ind-panels .ind-panel::after {
+  inset: 0;
+  background-image: radial-gradient(circle, var(--h) 1.2px, transparent 1.7px);
+  background-size: 8px 8px;
+  -webkit-mask-image: radial-gradient(26% 36% at var(--dx) var(--dy), #000, transparent 100%);
+  mask-image: radial-gradient(26% 36% at var(--dx) var(--dy), #000, transparent 100%);
+  opacity: 0.7;
+}
+.ind-panels .ind-panel h3 { color: var(--maroon-ink); }
+.ind-panels .ind-panel p { color: #4A3F3C; }
+.ind-panels .ind-panel a { color: var(--accent); }
+.ind-panels .ind-big { color: #fff; }
+.ind-panels .ind-big svg { stroke-width: 0.7; filter: drop-shadow(0 2px 6px rgba(46, 18, 20, 0.3)); }
+@keyframes ind-float { from { transform: scale(0.9) rotate(-6deg); opacity: 0; } to { transform: none; opacity: 0.9; } }
+@media screen {
+  :where(:root[data-theme="dark"]) .ind-panels .ind-panel { color: #F1DDD2; background: #170C0E; box-shadow: 0 50px 100px -20px rgba(0, 0, 0, 0.6), 0 30px 60px -30px rgba(0, 0, 0, 0.7); }
+  :where(:root[data-theme="dark"]) .ind-panels .ind-panel h3 { color: #fff; }
+  :where(:root[data-theme="dark"]) .ind-panels .ind-panel p { color: rgba(241, 221, 210, 0.8); }
+  :where(:root[data-theme="dark"]) .ind-panels .ind-panel a { color: #FF8A65; }
+}
+@media (max-width: 860px) { .ind-panels .ind-panel:nth-child(n) { --dy: 82%; } }
+/* in light mode, quieter: the ribbon alone, without streaks or dots, and
+   the icon drawn in the ribbon's colour so it shows on white */
+:root:not([data-theme="dark"]) .ind-panels .ind-panel::after { display: none; }
+:root:not([data-theme="dark"]) .ind-panels .ind-big { color: color-mix(in srgb, var(--h) 70%, #3A1214); }
+:root:not([data-theme="dark"]) .ind-panels .ind-big svg { stroke-width: 0.6; filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 3px rgba(255, 255, 255, 0.9)); }
+/* the ribbons give way to a still piece of the tube in each panel */
+.ind-panels .ind-panel::before, .ind-panels .ind-panel::after { display: none; }
+.ind-art { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+/* the docs home's header, as Stripe's docs open: a field of dots in the
+   site's colours fading down the page, the title and a way in, then three
+   short lists of where to go first */
+.docs-hero { position: relative; isolation: isolate; overflow: hidden; min-height: 300px; margin: -44px 0 8px -56px; padding: 96px 0 56px 56px; }
+.dh-dots { position: absolute; z-index: -2; inset: 0; -webkit-mask-image: linear-gradient(#000, rgba(0, 0, 0, 0.4) 45%, transparent 92%); mask-image: linear-gradient(#000, rgba(0, 0, 0, 0.4) 45%, transparent 92%); }
+.dh-dots i { position: absolute; inset: 0; background: linear-gradient(100deg, #E4532F 0%, #F5A524 32%, #D9466B 66%, #8E2C48 100%); -webkit-mask: radial-gradient(circle, #000 1.3px, transparent 1.9px) 0 0 / 12px 12px; mask: radial-gradient(circle, #000 1.3px, transparent 1.9px) 0 0 / 12px 12px; opacity: 0.55; }
+.dh-copy { max-width: 30rem; }
+.docs-hero h1 { margin: 0 0 14px; font-size: clamp(34px, 4.2vw, 48px); letter-spacing: -0.025em; line-height: 1.08; }
+.docs-hero h1 + p { margin: 0 0 26px; font-size: 19px; line-height: 1.55; color: #4A3F3C; }
+.dh-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin: 0; }
+.dh-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 32px; margin: 0 0 48px; padding: 28px 0 32px; border-bottom: 1px solid var(--rule); }
+.dh-cols h2 { margin: 0 0 10px; font-size: 17px; font-weight: 600; letter-spacing: 0; border: 0; padding: 0; }
+.dh-cols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.dh-cols li { margin: 0; }
+.dh-cols a { font-size: 15.5px; }
+@media (max-width: 760px) {
+  .docs-hero { margin: -28px -16px 8px; padding: 56px 16px 40px; min-height: 0; }
+  .dh-cols { grid-template-columns: minmax(0, 1fr); }
+}
+@media screen {
+  :where(:root[data-theme="dark"]) .docs-hero h1 + p { color: #BFB1AA; }
+  :where(:root[data-theme="dark"]) .dh-dots i { opacity: 0.7; }
+}
+/* on the docs home the words keep a reading width under the wide header */
+.docs-home .doc { max-width: 760px; }
+.docs-home .sheet > .admonition { max-width: 760px; }

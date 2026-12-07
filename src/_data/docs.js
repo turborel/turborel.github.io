@@ -437,7 +437,7 @@ function volumeCards(html) {
   if (!rows.length) return html;
   const cards = rows.map(([, href, title, , what], i) => {
     const name = title.replace(/^[IVX]+\.\s*/, "");
-    return `<li class="vc vc-${i % 4}">` +
+    return `<li class="vc vc-${i % 8}">` +
       `<div class="vc-tx"><h3><a href="${href}">${name}</a></h3><p>${what}</p></div></li>`;
   });
   return html.slice(0, start) + `<ul class="vol-cards">${cards.join("")}</ul>` + html.slice(end + "</table></div>".length);

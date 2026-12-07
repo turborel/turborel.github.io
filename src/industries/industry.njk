@@ -55,18 +55,19 @@
         one on the other, its icon drawn large and faint as it comes in. The
         tabs move on by themselves, and hold still while pointed at or in
         use. Without JavaScript every panel shows, one under another #}
-    {%- set svgOpen = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' %}
+    {#- each panel holds a large still piece of the site's tube, a different
+        form in each panel on the page and a different measure on every page #}
+    {%- set ribbons = ["#E4532F", "#E9962F", "#D9466B"] %}
     <div class="ind-tabs" data-tabs>
       <div class="ind-tablist" role="tablist" aria-label="Features" hidden>
         {%- for f in ind.features %}
-        <button type="button" role="tab" style="--h: {{ featureHues[f.ic] }}" id="ft-{{ loop.index }}" aria-controls="fp-{{ loop.index }}" aria-selected="{{ 'true' if loop.first else 'false' }}"{% if not loop.first %} tabindex="-1"{% endif %}>{{ f.title }}<i class="ind-prog"></i></button>
+        <button type="button" role="tab" style="--h: {{ ribbons[loop.index0 % 3] }}" id="ft-{{ loop.index }}" aria-controls="fp-{{ loop.index }}" aria-selected="{{ 'true' if loop.first else 'false' }}"{% if not loop.first %} tabindex="-1"{% endif %}>{{ f.title }}<i class="ind-prog"></i></button>
         {%- endfor %}
       </div>
       <div class="ind-panels">
         {%- for f in ind.features %}
-        {%- set nx = ind.features[loop.index % ind.features.length] %}
-        <section class="ind-panel" style="--h: {{ featureHues[f.ic] }}; --h2: {{ featureHues[nx.ic] }}" role="tabpanel" id="fp-{{ loop.index }}" aria-labelledby="ft-{{ loop.index }}">
-          <span class="ind-big">{{ svgOpen | safe }}{{ featureIcons[f.ic] | safe }}</svg></span>
+        <section class="ind-panel" style="--h: {{ ribbons[loop.index0 % 3] }}" role="tabpanel" id="fp-{{ loop.index }}" aria-labelledby="ft-{{ loop.index }}">
+          <canvas class="ind-art" data-lines="still" data-fam="{{ (pagination.pageNumber * 3 + loop.index0) % 8 }}" data-seed="{{ ind.slug }}/{{ f.key }}" aria-hidden="true"></canvas>
           <h3>{{ f.title }}</h3>
           <p>{{ f.text }}</p>
           <a href="{{ f.url }}">Read about it in the docs <span aria-hidden="true">&rarr;</span></a>
@@ -149,14 +150,13 @@
 <script>
 // The feature tabs: one panel at a time, arrow keys between tabs, and on by
 // themselves every few seconds while on screen, unless pointed at, in use
-// or asked for less motion. Each panel's icon draws itself in.
+// or asked for less motion.
 (function () {
   var box = document.querySelector("[data-tabs]");
   if (!box) return;
   var list = box.querySelector("[role=tablist]"), tabs = [].slice.call(list.querySelectorAll("[role=tab]"));
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   list.hidden = false; box.classList.add("on");
-  [].forEach.call(box.querySelectorAll(".ind-big svg > *"), function (el) { el.setAttribute("pathLength", "1"); });
   var cur = 0, held = false, seen = false, timer = null, STEP = 6000;
   function pick(i, focus) {
     cur = (i + tabs.length) % tabs.length;

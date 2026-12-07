@@ -5,6 +5,8 @@
 //           [data-around-narrow=".one"]></canvas>
 //     a tube looping around an element, over the page: behind the element,
 //     then round in front of it
+//   <canvas data-lines="still" data-fam="0-7" data-seed="any text"></canvas>
+//     a large still piece of the tube, behind a box's words
 //   <canvas data-lines="through" data-around=".a, .b"></canvas>
 //     a very large tube running side to side behind the elements
 //
@@ -24,6 +26,7 @@
   var TONES = {
     ember: { a: [236, 96, 58], b: [248, 144, 104], c: [186, 70, 54], lo: [150, 56, 46], loD: [96, 32, 28], rim: [255, 206, 182] },
     amber: { a: [240, 164, 58], b: [252, 206, 112], c: [196, 112, 40], lo: [164, 92, 34], loD: [110, 56, 18], rim: [255, 236, 190] },
+    rose: { a: [222, 80, 116], b: [244, 138, 164], c: [150, 44, 74], lo: [130, 40, 66], loD: [80, 22, 40], rim: [255, 206, 220] },
     indigo: { a: [96, 106, 238], b: [138, 150, 255], c: [62, 40, 150], lo: [26, 20, 72], loD: [12, 10, 36], rim: [196, 204, 255] },
   };
   function palette(dark, tone) {
@@ -63,6 +66,77 @@
   }
 
   var draw = {
+    // a still piece of the tube, large, in the lower right of a box behind
+    // its words. data-fam picks one of eight forms (an arc, a wave, a loop,
+    // a coil, two strands, a spiral, a figure of eight, a hook) and
+    // data-seed sets its every measure and its colour, so no two boxes on the
+    // site hold the same piece
+    still: function (ctx, w, h, t, C0, seed, it) {
+      var str = it.c.dataset.seed || "", hsh = 2166136261;
+      for (var c = 0; c < str.length; c++) { hsh ^= str.charCodeAt(c); hsh = Math.imul(hsh, 16777619); }
+      var rnd = function () { hsh += 0x6D2B79F5; var z = hsh; z = Math.imul(z ^ (z >>> 15), z | 1); z ^= z + Math.imul(z ^ (z >>> 7), z | 61); return ((z ^ (z >>> 14)) >>> 0) / 4294967296; };
+      var rr = function (a, b) { return a + (b - a) * rnd(); };
+      var tones = ["ember", "amber", "rose"], t0 = Math.floor(rnd() * 3);
+      var C = palette(C0.dark, tones[t0]), C2 = palette(C0.dark, tones[(t0 + 1 + Math.floor(rnd() * 2)) % 3]);
+      // on a narrow box the piece keeps to its lower part, under the words
+      var H = w < 560 ? h * 0.55 : h, Y = h - H, TAU = Math.PI * 2;
+      var fam = +(it.c.dataset.fam || 0) % 8, N = 420, R = Math.max(14, Math.min(36, H * rr(0.06, 0.085)));
+      var tro = function (x0, y0, x1, y1, rho, turns, ph) {
+        return function (u) { var a = u * TAU * turns + ph; return [x0 + (x1 - x0) * u - rho * (Math.sin(a) - Math.sin(ph)), y0 + (y1 - y0) * u - rho * (Math.cos(ph) - Math.cos(a)), Math.cos(a)]; };
+      };
+      var forms = [
+        function () { var cx = w * rr(1.0, 1.2), cy = Y + H * rr(1.1, 1.35), rad = H * rr(0.8, 1.05), a0 = rr(0.95, 1.1), sp = rr(0.4, 0.55);
+          return [function (u) { var a = Math.PI * (a0 + sp * u); return [cx + rad * Math.cos(a), cy + rad * Math.sin(a), u * 2 - 1]; }]; },
+        function () { var x0 = rr(0.28, 0.42), amp = rr(0.12, 0.24), per = rr(0.8, 1.6), ph = rr(0, TAU), rise = rr(0.6, 0.9);
+          return [function (u) { var a = u * TAU * per + ph; return [w * (x0 + (1.12 - x0) * u), Y + H * (1.12 - rise * u) + H * amp * Math.sin(a), Math.sin(a)]; }]; },
+        function () { return [tro(w * rr(0.45, 0.6), Y + H * rr(1.1, 1.2), w * rr(1.05, 1.15), Y + H * rr(0.7, 0.95), H * rr(0.2, 0.28), 1, rr(-0.3, 0.3))]; },
+        function () { return [tro(w * rr(0.45, 0.55), Y + H * rr(1.12, 1.2), w * rr(1.1, 1.2), Y + H * rr(0.1, 0.35), H * rr(0.12, 0.17), Math.floor(rr(2, 4)), rr(-0.4, 0.4))]; },
+        function () { var cx = w * rr(1.0, 1.15), cy = Y + H * rr(1.15, 1.35), rad = H * rr(0.75, 0.9), gap = H * rr(0.16, 0.22), a0 = rr(0.98, 1.08), sp = rr(0.42, 0.52);
+          var arc = function (rd) { return function (u) { var a = Math.PI * (a0 + sp * u); return [cx + rd * Math.cos(a), cy + rd * Math.sin(a), u * 2 - 1]; }; };
+          return [arc(rad), arc(rad + gap)]; },
+        function () { var cx = w * rr(0.74, 0.84), cy = Y + H * rr(0.68, 0.78), r0 = H * rr(0.36, 0.46), turns = rr(1.3, 1.8), ph = rr(0, TAU);
+          return [function (u) { var a = ph + u * TAU * turns, rd = r0 * (1.6 - 1.25 * u); return [cx + rd * Math.cos(a), cy + rd * Math.sin(a) * 0.8, Math.sin(a)]; }]; },
+        function () { var cx = w * rr(0.74, 0.82), cy = Y + H * rr(0.72, 0.8), ax = w * rr(0.16, 0.22), ay = H * rr(0.2, 0.26), tilt = rr(-0.5, 0.5);
+          return [function (u) { var a = u * TAU * 1.02 + 0.4, x = ax * Math.sin(a), y = ay * Math.sin(2 * a); return [cx + x * Math.cos(tilt) - y * Math.sin(tilt), cy + x * Math.sin(tilt) + y * Math.cos(tilt), Math.cos(a)]; }]; },
+        function () { var x0 = w * rr(0.5, 0.62), y1 = Y + H * rr(0.42, 0.55), rad = H * rr(0.18, 0.25);
+          return [function (u) {
+            if (u < 0.4) { var v = u / 0.4; return [x0, Y + H * 1.15 - (Y + H * 1.15 - y1) * v, -1 + v]; }
+            if (u < 0.7) { var a = Math.PI + (u - 0.4) / 0.3 * Math.PI; return [x0 + rad + rad * Math.cos(a), y1 + rad * Math.sin(a), Math.sin(a)]; }
+            var v2 = (u - 0.7) / 0.3; return [x0 + 2 * rad + (w * 1.15 - x0 - 2 * rad) * v2, y1 + H * 0.5 * v2 * v2, v2]; }]; },
+      ];
+      var fs = forms[fam](), tubes = fs.map(function (f) {
+        var P = [];
+        for (var k = 0; k <= N; k++) { var u = k / N, q = f(u); P.push([q[0], q[1], u, R * (1 + 0.3 * q[2]) * (0.8 + 0.4 * u), 0]); }
+        return P;
+      });
+      // kept clear of the box's words: moved down and to the right, a step
+      // at a time, until no part of it comes near them
+      var cr = it.c.getBoundingClientRect(), box = it.c.parentNode, tx = null;
+      [].forEach.call(box.children, function (el) {
+        if (el === it.c || el.getAttribute("aria-hidden") === "true") return;
+        var r = el.getBoundingClientRect(); if (!r.width) return;
+        var q = { l: r.left - cr.left - 20, t: r.top - cr.top - 20, r: r.right - cr.left + 20, b: r.bottom - cr.top + 20 };
+        tx = tx ? { l: Math.min(tx.l, q.l), t: Math.min(tx.t, q.t), r: Math.max(tx.r, q.r), b: Math.max(tx.b, q.b) } : q;
+      });
+      if (tx) {
+        for (var step = 0; step < 80; step++) {
+          var hit = tubes.some(function (P) { return P.some(function (p) { return p[0] + p[3] > tx.l && p[0] - p[3] < tx.r && p[1] + p[3] > tx.t && p[1] - p[3] < tx.b; }); });
+          if (!hit) break;
+          tubes.forEach(function (P) { P.forEach(function (p) { p[0] += 4; p[1] += 8; }); });
+        }
+      }
+      var d = it.d;
+      ctx.save();
+      ctx.shadowColor = C0.dark ? "rgba(0,0,0,0.6)" : "rgba(92,40,43,0.22)";
+      ctx.shadowBlur = 18 * d; ctx.shadowOffsetY = 12 * d;
+      var o = it.whole || (it.whole = document.createElement("canvas"));
+      if (o.width !== ctx.canvas.width || o.height !== ctx.canvas.height) { o.width = ctx.canvas.width; o.height = ctx.canvas.height; }
+      var x = o.getContext("2d", { willReadFrequently: true });
+      x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, w, h); x.lineJoin = "round";
+      tubes.forEach(function (P, n) { tube(x, P, n ? C2 : C, rr(0, 9)); });
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(o, 0, 0);
+      ctx.restore();
+    },
     // a very large tube running straight through, side to side: behind the
     // elements, so it shows in the gaps between them, rising and falling a
     // little and swelling as it nears. On narrow screens, where they stack,
@@ -178,7 +252,7 @@
   var last = null;
   function frame(now) {
     var dt = last === null ? 0 : Math.min(0.05, (now - last) / 1000); last = now;
-    items.forEach(function (it) { if (it.on) paint(it, dt); });
+    items.forEach(function (it) { if (it.on && !(it.c.dataset.lines === "still" && it.drawn)) paint(it, dt); });
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);

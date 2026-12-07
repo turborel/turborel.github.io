@@ -47,7 +47,8 @@
   },
 }
 ---
-<div class="wrap layout{% if doc.toc.length %} has-otp{% endif %}">
+{%- set home = doc.isRoot and doc.volumes.length %}
+<div class="wrap layout{% if doc.toc.length and not home %} has-otp{% endif %}{% if home %} docs-home{% endif %}">
   <aside class="sidebar">
     <div class="sb-block sb-top">
       <h2 class="sb-title">Version</h2>
@@ -100,7 +101,7 @@
     </nav>
     {% endif %}
 
-    {% if doc.toc.length %}
+    {% if doc.toc.length and not home %}
     <nav class="sb-block sb-toc" aria-labelledby="toc-title">
       <h2 class="sb-title" id="toc-title">On this page</h2>
       <ul class="toc">
@@ -114,6 +115,27 @@
   </aside>
 
   <main id="content" class="sheet"{% if doc.indexable %} data-pagefind-body{% endif %}>
+    {%- set home = doc.isRoot and doc.volumes.length %}
+    {%- if home %}
+    {#- the docs home opens as Stripe's does: a header over a field of dots in
+        the site's colours, then where to go first #}
+    <header class="docs-hero">
+      <div class="dh-dots" aria-hidden="true"><i></i></div>
+      <div class="dh-copy">
+        <h1>{{ doc.title }}</h1>
+        <p>Learn the SQL, run the server and connect from your programs.</p>
+        <p class="dh-cta">
+          <a class="ind-btn" href="{{ doc.root }}user/getting-started/">Get started <span aria-hidden="true">&rarr;</span></a>
+          <a class="ind-link" href="{{ doc.root }}sql/">SQL reference <span aria-hidden="true">&rarr;</span></a>
+        </p>
+      </div>
+    </header>
+    <div class="dh-cols">
+      <div><h2>Learn</h2><ul><li><a href="{{ doc.root }}user/getting-started/">Getting started</a></li><li><a href="{{ doc.root }}user/queries/">Retrieving data</a></li><li><a href="{{ doc.root }}user/transactions/">Transactions</a></li></ul></div>
+      <div><h2>Write SQL</h2><ul><li><a href="{{ doc.root }}sql/statements/">Statements</a></li><li><a href="{{ doc.root }}sql/data-types/">Data types</a></li><li><a href="{{ doc.root }}sql/vectors/">Vectors</a></li></ul></div>
+      <div><h2>Run it</h2><ul><li><a href="{{ doc.root }}operator/installing/">Installing</a></li><li><a href="{{ doc.root }}operator/turboreld/">Running the server</a></li><li><a href="{{ doc.root }}operator/backups/">Backups and recovery</a></li></ul></div>
+    </div>
+    {%- endif %}
     {% if doc.banner %}
     <div class="admonition {{ 'warning' if doc.version.kind != 'release' else 'note' }}" role="note" data-pagefind-ignore>
       <p class="admonition-title">{{ doc.banner.title }}</p>
@@ -126,7 +148,7 @@
       {#- the page's actions under its title, as on Stripe's docs #}
       {%- set cut = doc.html.indexOf("</h1>") %}
       {%- set at = cut + 5 if cut >= 0 else 0 %}
-      {{ doc.html.slice(0, at) | safe }}
+      {%- if not home %}{{ doc.html.slice(0, at) | safe }}{% endif %}
       <div class="page-actions" data-pagefind-ignore>
         <button type="button" class="pa" data-copy-page="{{ doc.rawUrl }}">{{ "copy" | icon(14) | safe }}<span>Copy page</span></button>
         <a class="pa" href="{{ doc.sourceUrl }}">{{ "github" | icon(14) | safe }}<span>View source</span></a>
@@ -151,7 +173,7 @@
     </nav>
     {% endif %}
   </main>
-  {% if doc.toc.length %}
+  {% if doc.toc.length and not home %}
   <nav class="otp" aria-label="On this page">
     <h2 class="sb-title">On this page</h2>
     <ul>
