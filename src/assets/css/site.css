@@ -1193,7 +1193,7 @@ body ::-webkit-scrollbar-thumb:hover { background-color: var(--sb-thumb); }
 .blog-hero .blog-head h1 { font-size: clamp(56px, 8vw, 104px); }
 .blog-pipe { position: absolute; left: 0; bottom: 0; width: 100%; height: 300px; pointer-events: none; }
 .blog-list { padding-bottom: 96px; }
-.rows { display: grid; gap: 112px; padding-top: 24px; }
+.rows { display: grid; gap: 112px; padding-top: 96px; }
 .row { position: relative; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: center; gap: 56px; }
 .row:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }
 .row:nth-child(even) .art { order: 2; }
@@ -1213,7 +1213,7 @@ body ::-webkit-scrollbar-thumb:hover { background-color: var(--sb-thumb); }
   .blog-hero { padding-bottom: 220px; }
   .blog-hero .blog-head { padding-top: 40px; }
   .blog-pipe { height: 190px; bottom: 0; }
-  .rows { gap: 64px; }
+  .rows { gap: 64px; padding-top: 56px; }
   .row, .row:nth-child(even) { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .row:nth-child(even) .art { order: 0; }
 }
@@ -1222,3 +1222,16 @@ body ::-webkit-scrollbar-thumb:hover { background-color: var(--sb-thumb); }
   :where(:root[data-theme="dark"]) .row p { color: #BFB1AA; }
   :where(:root[data-theme="dark"]) .row .art { box-shadow: 0 50px 100px -20px rgba(0, 0, 0, 0.6), 0 30px 60px -30px rgba(0, 0, 0, 0.7); }
 }
+/* a post without a picture of its own gets a gradient, one of eight kinds,
+   each a mix of the site's colours: maroon, wine, ember, flame, rose, amber */
+.art.mx-0 { background: radial-gradient(80% 90% at 85% 10%, #F5A524, transparent 60%), radial-gradient(90% 80% at 10% 100%, #8E2C48, transparent 70%), linear-gradient(135deg, #E4532F, #5C282B); }
+.art.mx-1 { background: linear-gradient(115deg, #2E1214 0%, #8A2F22 35%, #E4532F 62%, #F7C66B 100%); }
+.art.mx-2 { background: radial-gradient(70% 90% at 90% 0%, #F5A524, transparent 70%), radial-gradient(80% 90% at 70% 100%, #E2557A, transparent 70%), linear-gradient(90deg, #F07A4E, #E4532F); }
+.art.mx-3 { background: radial-gradient(60% 70% at 25% 30%, #F4A27C, transparent 70%), radial-gradient(70% 80% at 80% 80%, #D9466B, transparent 70%), #5C282B; }
+.art.mx-4 { background: radial-gradient(90% 70% at 20% 10%, #F7C66B, transparent 65%), linear-gradient(160deg, #F07A4E, #B8324A 55%, #2E1214); }
+.art.mx-5 { background: radial-gradient(120% 120% at 100% 0%, #F7C66B 0%, #F07A4E 30%, #A3364F 60%, #2A1012 100%); }
+.art.mx-6 { background: radial-gradient(90% 80% at 0% 100%, #2E1214, transparent 70%), radial-gradient(70% 80% at 100% 30%, #F5A524, transparent 70%), linear-gradient(60deg, #8E2C48, #E4532F 60%, #F07A4E); }
+.art.mx-7 { background: radial-gradient(50% 60% at 70% 40%, #FFD9B8, transparent 70%), radial-gradient(80% 90% at 30% 70%, #E4532F, transparent 75%), linear-gradient(200deg, #8E2C48, #2E1214); }
+/* a fine grain over each, so the blends dither smoothly with no bands */
+.row .art[class*="mx-"] { position: relative; }
+.row .art[class*="mx-"]::after { content: ""; position: absolute; inset: 0; opacity: 0.22; mix-blend-mode: overlay; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 1.4 -0.2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); background-size: 160px 160px; }

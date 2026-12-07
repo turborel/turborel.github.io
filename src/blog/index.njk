@@ -38,7 +38,7 @@
     {%- for post in posts %}
       {%- set y = post.date | year %}
       <article class="row">
-        {% if post.data.coverSrc %}<span class="art"><img src="{{ post.data.coverSrc }}" alt="" width="1200" height="630" loading="lazy"></span>{% else %}<span class="art mark"><img src="/assets/turborel-mascot-white.svg" alt="" width="40" height="52"></span>{% endif %}
+        {% if post.data.coverSrc %}<span class="art"><img src="{{ post.data.coverSrc }}" alt="" width="1200" height="630" loading="lazy"></span>{% else %}<span class="art mx-{{ (post.url | length) % 8 }}"></span>{% endif %}
         <div class="body">
           <h2><a href="{{ post.url }}">{{ post.data.title }}</a></h2>
           {% if post.data.description %}<p>{{ post.data.description }}</p>{% endif %}

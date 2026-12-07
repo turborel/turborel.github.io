@@ -18,6 +18,8 @@
 // the home page's ribbon is, where the graphics card left seams.
 (function () {
   var cs = [].slice.call(document.querySelectorAll("canvas[data-lines]"));
+  // every tube moves very slowly, a third of its first pace
+  var SPEED = 0.3;
   if (!cs.length) return;
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var root = document.documentElement;
@@ -73,8 +75,8 @@
     sweep: function (ctx, w, h, t, C, seed, it) {
       var P = [], N = 360, R = Math.max(22, Math.min(64, h * 0.22, w * 0.05)), amp = h * 0.16;
       for (var k = 0; k <= N; k++) {
-        var s = k / N, x = -160 + (w + 320) * s, ph = s * Math.PI * 2.4 + t * 0.25 + seed, sn = Math.sin(ph);
-        var y = h * 0.5 + amp * sn + amp * 0.4 * Math.sin(s * 7 - t * 0.31);
+        var s = k / N, x = -160 + (w + 320) * s, ph = s * Math.PI * 2.4 + t * 0.2 + seed, sn = Math.sin(ph);
+        var y = h * 0.5 + amp * sn + amp * 0.4 * Math.sin(s * 7 - t * 0.23);
         P.push([x, y, s, R * (1 + 0.28 * Math.cos(ph)), 0]);
       }
       var d = it.d, o = it.whole || (it.whole = document.createElement("canvas"));
@@ -254,7 +256,7 @@
     var r = it.c.getBoundingClientRect(), w = Math.round(r.width), h = Math.round(r.height), d = Math.min(window.devicePixelRatio || 1, 2);
     if (!w || !h) return;
     if (it.c.width !== Math.round(w * d) || it.c.height !== Math.round(h * d)) { it.c.width = Math.round(w * d); it.c.height = Math.round(h * d); it.drawn = false; }
-    it.t += dt;
+    it.t += dt * SPEED;
     it.d = d; it.ctx.setTransform(d, 0, 0, d, 0, 0);
     it.ctx.clearRect(0, 0, w, h); it.ctx.lineJoin = "round";
     it.fn(it.ctx, w, h, it.t, palette(root.getAttribute("data-theme") === "dark", it.c.dataset.tone), it.seed, it);
