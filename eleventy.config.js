@@ -84,6 +84,24 @@ export default function (eleventyConfig) {
     }
   });
   eleventyConfig.addFilter("icon", icon); // {{ "x" | icon | safe }}
+  // The site's own SQL samples as sessions in the turborel client, as its
+  // docs show them: turborel> before a statement, turborel- before each line
+  // that continues it, OK after each that returns no rows, and a query's rows
+  // under a header, numbers to the right, then their count. Key words and
+  // strings marked for colour.
+  const esc = (x) => String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const kw = /\b(SELECT|FROM|WHERE|AND|OR|NOT|GROUP|ORDER|BY|DESC|ASC|AS|INSERT|INTO|VALUES|UPDATE|SET|DELETE|COMMIT|FETCH|FIRST|ROWS|ONLY|SUM|COUNT|AVG|CASE|WHEN|THEN|ELSE|END|TRUE|FALSE|TIMESTAMP|CURRENT_DATE|CURRENT_TIMESTAMP|JOIN|ON)\b/g;
+  const sqlColor = (sql) => String(sql).split(/('(?:[^']|'')*')/).map((part, i) => (i % 2 ? `<span class="s">${esc(part)}</span>` : esc(part).replace(kw, '<span class="k">$1</span>'))).join("");
+  const typed = (stmt) => String(stmt).split("\n").map((l, i) => `<span class="p">turborel${i ? "-" : "&gt;"} </span>${sqlColor(l)}`).join("\n");
+  eleventyConfig.addFilter("sqlTx", (stmts) => stmts.map((x) => `${typed(x)}\n<span class="o">OK</span>`).join("\n"));
+  eleventyConfig.addFilter("sqlQuery", (q, cols, rows) => {
+    const num = cols.map((_, c) => rows.every((r) => /^-?\d+(\.\d+)?$/.test(r[c])));
+    const w = cols.map((h, c) => Math.max(h.length, ...rows.map((r) => String(r[c]).length)));
+    const cell = (v, c) => (num[c] ? String(v).padStart(w[c]) : String(v).padEnd(w[c]));
+    const line = (r) => " " + r.map(cell).join(" | ");
+    const out = [line(cols), w.map((n) => "-".repeat(n + 2)).join("+"), ...rows.map(line), `(${rows.length} row${rows.length === 1 ? "" : "s"})`];
+    return `${typed(q)}\n<span class="o">${esc(out.join("\n"))}</span>`;
+  });
   eleventyConfig.addFilter("shareTargets", shareTargets);
   eleventyConfig.addFilter("socialLinks", socialLinks);
   eleventyConfig.addFilter("postTags", (tags) => (tags || []).filter((t) => t !== "posts"));

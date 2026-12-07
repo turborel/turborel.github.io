@@ -28,7 +28,7 @@
 {#- One industry, from src/_data/industries.js, laid out as Stripe lays out
     its industry pages: the case beside a collage of photos, the features as
     cards that lead into the docs, how transactions
-    and analytics share the tables, questions, then other industries. No
+    and analytics share the tables, a transaction and a query side by side, questions, then other industries. No
     small labels over headings. #}
 {%- set p = ind.photos %}
 <main id="content" class="ind">
@@ -51,22 +51,54 @@
 
   <section class="wrap ind-sec" aria-labelledby="features">
     <h2 id="features">What matters for {{ ind.h1 | replace("A relational database for ", "") }}</h2>
-    <ul class="ind-cards">
-      {%- for f in ind.features %}
-      <li><h3><a href="{{ f.url }}">{{ f.title }} <span aria-hidden="true">&rarr;</span></a></h3><p>{{ f.text }}</p></li>
-      {%- endfor %}
-    </ul>
+    {#- the features as tabs, Stripe's way: a list on one side, the chosen
+        one on the other, its icon drawn large and faint as it comes in. The
+        tabs move on by themselves, and hold still while pointed at or in
+        use. Without JavaScript every panel shows, one under another #}
+    {%- set svgOpen = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' %}
+    <div class="ind-tabs" data-tabs>
+      <div class="ind-tablist" role="tablist" aria-label="Features" hidden>
+        {%- for f in ind.features %}
+        <button type="button" role="tab" style="--h: {{ featureHues[f.ic] }}" id="ft-{{ loop.index }}" aria-controls="fp-{{ loop.index }}" aria-selected="{{ 'true' if loop.first else 'false' }}"{% if not loop.first %} tabindex="-1"{% endif %}>{{ f.title }}<i class="ind-prog"></i></button>
+        {%- endfor %}
+      </div>
+      <div class="ind-panels">
+        {%- for f in ind.features %}
+        {%- set nx = ind.features[loop.index % ind.features.length] %}
+        <section class="ind-panel" style="--h: {{ featureHues[f.ic] }}; --h2: {{ featureHues[nx.ic] }}" role="tabpanel" id="fp-{{ loop.index }}" aria-labelledby="ft-{{ loop.index }}">
+          <span class="ind-big">{{ svgOpen | safe }}{{ featureIcons[f.ic] | safe }}</svg></span>
+          <h3>{{ f.title }}</h3>
+          <p>{{ f.text }}</p>
+          <a href="{{ f.url }}">Read about it in the docs <span aria-hidden="true">&rarr;</span></a>
+        </section>
+        {%- endfor %}
+      </div>
+    </div>
   </section>
 
   <section class="ind-band" aria-labelledby="one">
-    <div class="wrap ind-sec">
+    <div class="wrap ind-sec ind-thru">
+      <canvas class="ind-pipe" data-lines="through" data-around=".ind-win" data-tone="amber" data-seed="{{ ind.name | length }}" aria-hidden="true"></canvas>
       <h2 id="one">Transactions and analytics on the same tables</h2>
       <p class="ind-sub">Each table is kept in the row store, the default, or the column store. Either takes every insert, update and delete in the same transactions, so there is nothing to sync or copy.</p>
-      <div class="ind-mix">
-        <div><h3>Transactions</h3><p>{{ ind.mix.oltp }}</p></div>
-        <div><h3>Analytics</h3><p>{{ ind.mix.olap }}</p></div>
+      {#- what each does, over a session in the client on one table #}
+      {%- set dm = ind.demo %}
+      <div class="ind-pair">
+        <div class="ind-cap c1"><h3>Transactions</h3><p>{{ ind.mix.oltp }}</p></div>
+        <div class="ind-cap c2"><h3>Analytics</h3><p>{{ ind.mix.olap }}</p></div>
+        <figure class="term ind-win w1" aria-label="A transaction in the turborel client">
+          <div class="term-bar"><i></i><i></i><i></i><span>turborel</span></div>
+<pre><code>{{ dm.tx | sqlTx | safe }}</code></pre>
+        </figure>
+        <figure class="term ind-win w2" aria-label="A query on the same table, in another session">
+          <div class="term-bar"><i></i><i></i><i></i><span>turborel</span></div>
+<pre><code>{{ dm.q | sqlQuery(dm.cols, dm.rows) | safe }}</code></pre>
+        </figure>
       </div>
-      <ul class="ind-uses" aria-label="What teams build">{% for u in ind.uses %}<li>{{ u }}</li>{% endfor %}</ul>
+      <div class="ind-uses-wrap">
+        <h3>What teams build on it</h3>
+        <ul class="ind-uses">{% for u in ind.uses %}<li>{{ u }}</li>{% endfor %}</ul>
+      </div>
     </div>
   </section>
 
@@ -79,6 +111,30 @@
     </dl>
   </section>
 
+  {#- a closing call to start, the terminal from the Ecosystem page with the
+      tube looping round it; commands as run there #}
+  <section class="wrap ind-sec ind-end" aria-labelledby="start">
+    <canvas class="ind-orbit" data-lines="orbit" data-around=".ind-end .term" data-seed="{{ ind.name | length }}" aria-hidden="true"></canvas>
+    <div class="ind-end-copy">
+      <h2 id="start">Start building on Turborel</h2>
+      <p>Open source, embedded in your program or run as a server, on Linux, macOS and Windows.</p>
+      <p class="ind-cta">
+        <a class="ind-btn" href="/docs/user/getting-started/">Get started <span aria-hidden="true">&rarr;</span></a>
+        <a class="ind-link" href="/ecosystem/">See the drivers <span aria-hidden="true">&rarr;</span></a>
+      </p>
+    </div>
+    <figure class="term" aria-label="Starting a server and connecting">
+      <div class="term-bar"><i></i><i></i><i></i></div>
+<pre><code><span class="c"># a database, with TLS of its own</span>
+<span class="p">$</span> turboreld --dir db tls init
+<span class="p">$</span> turboreld --dir db --owner ann
+
+<span class="c"># then, in another terminal</span>
+<span class="p">$</span> turborel -U ann -W --tls db/tls/ca.pem
+<span class="o">turborel&gt;</span></code></pre>
+    </figure>
+  </section>
+
   <section class="wrap ind-sec" aria-labelledby="more">
     <h2 id="more">Other industries</h2>
     <ul class="ind-grid small">
@@ -89,3 +145,48 @@
   </section>
 </main>
 <script src="{{ '/assets/js/vista.js' | versioned }}" defer></script>
+<script src="{{ '/assets/js/lines.js' | versioned }}" defer></script>
+<script>
+// The feature tabs: one panel at a time, arrow keys between tabs, and on by
+// themselves every few seconds while on screen, unless pointed at, in use
+// or asked for less motion. Each panel's icon draws itself in.
+(function () {
+  var box = document.querySelector("[data-tabs]");
+  if (!box) return;
+  var list = box.querySelector("[role=tablist]"), tabs = [].slice.call(list.querySelectorAll("[role=tab]"));
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  list.hidden = false; box.classList.add("on");
+  [].forEach.call(box.querySelectorAll(".ind-big svg > *"), function (el) { el.setAttribute("pathLength", "1"); });
+  var cur = 0, held = false, seen = false, timer = null, STEP = 6000;
+  function pick(i, focus) {
+    cur = (i + tabs.length) % tabs.length;
+    tabs.forEach(function (t, k) {
+      var on = k === cur, pane = document.getElementById(t.getAttribute("aria-controls"));
+      t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1;
+      pane.hidden = !on; pane.classList.remove("in");
+      if (on) { void pane.offsetWidth; pane.classList.add("in"); }
+    });
+    if (focus) tabs[cur].focus();
+    run();
+  }
+  function run() {
+    clearTimeout(timer); box.classList.remove("going");
+    if (reduce || held || !seen) return;
+    void box.offsetWidth; box.classList.add("going");
+    timer = setTimeout(function () { pick(cur + 1); }, STEP);
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { pick(i); });
+    t.addEventListener("keydown", function (e) {
+      var d = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : e.key === "ArrowUp" || e.key === "ArrowLeft" ? -1 : 0;
+      if (d) { e.preventDefault(); pick(cur + d, true); }
+    });
+  });
+  function hold(v) { return function () { held = v; run(); }; }
+  box.addEventListener("pointerenter", hold(true)); box.addEventListener("pointerleave", hold(false));
+  box.addEventListener("focusin", hold(true)); box.addEventListener("focusout", hold(false));
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; run(); }, { threshold: 0.4 }).observe(box);
+  else seen = true;
+  pick(0);
+})();
+</script>

@@ -36,8 +36,9 @@ export default {
   ],
 
   tools: [
-    { name: "CLI", repo: "turborel/turborel", url: gh("turborel"), description: "The command-line client, turborel. It comes with the server." },
-    { name: "Studio", repo: "turborel/studio", url: gh("studio"), docs: "studio", description: "Query, model, tune, administer Turborel from one desktop app." },
+    { name: "Server", icon: "turboreld", repo: "turborel/turborel", url: gh("turborel"), href: "/docs/operator/", description: "turboreld, the database server. Its repository holds the whole set, the server, the CLI and the Rust library." },
+    { name: "CLI", icon: "turborel-cli", repo: "turborel/turborel", url: gh("turborel"), description: "The command-line client, turborel. It comes with the server." },
+    { name: "Studio", icon: "turborel-studio", repo: "turborel/studio", url: gh("studio"), docs: "studio", description: "Query, model, tune, administer Turborel from one desktop app." },
   ],
 
   kubernetes: [

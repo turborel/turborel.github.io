@@ -3,6 +3,11 @@
 // of the docs that covers it. Prose keeps the site's style. Short sentences,
 // no colons or em dashes.
 //
+// demo: a transaction and a query on the same table, shown side by side in
+// the band on transactions and analytics as sessions in the turborel client,
+// with a few rows the query could return. tx is a list of statements, each
+// answered OK. Standard SQL, laid out as the docs lay it out.
+//
 // photos: three files under src/assets/industries/, the first the main
 // one. Stock photos under the Unsplash License, free to use, credited all
 // the same.
@@ -11,45 +16,45 @@ const D = "/docs";
 
 // Features, each named once, so a page picks them by key.
 const F = {
-  serializable: { title: "Serializable transactions", text: "Every isolation level from READ COMMITTED to SERIALIZABLE, on many threads at once, with savepoints and multi-version concurrency control.", url: `${D}/user/transactions/` },
-  recovery: { title: "Crash recovery", text: "A write-ahead log replays every committed change after a crash. Nothing committed is lost.", url: `${D}/operator/databases/#recovery-after-a-crash` },
-  exact: { title: "Exact numbers", text: "Decimals of up to 38 digits and DECFLOAT, so money adds up to the cent with no floating point drift.", url: `${D}/sql/data-types/#numbers` },
-  history: { title: "Tables that keep their history", text: "System-versioned tables keep every past version of a row. Ask what a table held at any past moment it kept.", url: `${D}/sql/queries/#reading-a-tables-history` },
-  apptime: { title: "Valid time", text: "Application-time tables record when a fact holds in the real world, so a policy, a price or a dosage has its own dates.", url: `${D}/sql/statements/create-table/#periods` },
-  encryption: { title: "Encryption at rest", text: "Database files can be encrypted on disk with AES-256-GCM or ChaCha20-Poly1305, and compressed too.", url: `${D}/operator/encryption/` },
-  tls: { title: "TLS 1.3, post-quantum ready", text: "Turn on TLS and connections use TLS 1.3, by default with a post-quantum key exchange. Replicas talk over mutual TLS.", url: `${D}/operator/network/` },
-  roles: { title: "Roles and privileges", text: "Standard GRANT and REVOKE on roles and users, with delegated admin, operator and backup roles.", url: `${D}/user/roles/` },
-  pitr: { title: "Point-in-time recovery", text: "Online backups, and with the log archived, recovery to a chosen moment before a mistake.", url: `${D}/operator/backups/` },
-  replication: { title: "Replication", text: "A replica group over mutual TLS. Move the primary on demand and seed new members from backups.", url: `${D}/operator/replication/` },
-  columnstore: { title: "Row or column store", text: "Each table is kept in the row store, the default, or the column store for bulk reads. Both take every statement in the same transactions.", url: `${D}/user/indexes-and-engines/#storage-engines` },
-  parallel: { title: "Parallel analytics", text: "A cost-based optimizer and parallel, vectorized execution within one memory budget, spilling to disk past it.", url: `${D}/operator/settings/#parallel-queries` },
-  spreading: { title: "Queries spread over replicas", text: "The parallel parts of a query can run across the members of a replica group.", url: `${D}/operator/spreading/` },
-  windows: { title: "Analytic SQL", text: "Window functions, grouping sets, recursive queries and row pattern recognition for sessions, funnels and trends.", url: `${D}/sql/queries/#window-functions` },
-  patterns: { title: "Row pattern recognition", text: "MATCH_RECOGNIZE finds sequences in ordered rows, like a run of failed logins or a price that dips then climbs.", url: `${D}/sql/queries/#row-pattern-recognition` },
-  partitioning: { title: "Partitioned tables", text: "Split large tables by range, list or hash. Old partitions detach in one step.", url: `${D}/sql/partitioning/` },
-  fulltext: { title: "Full-text search", text: "Word indexes in 43 languages, ranked results and collations up to the Unicode Collation Algorithm.", url: `${D}/data/fulltext/` },
-  vectors: { title: "Vector search", text: "Dense and sparse vectors with DiskANN, HNSW and IVF indexes. Embedding models plug in to turn text into vectors inside SQL.", url: `${D}/data/vectors/` },
-  hybrid: { title: "Hybrid search", text: "Words and meaning in one ranked query, full-text and vector scores together.", url: `${D}/sql/hybrid-search/` },
-  graphs: { title: "Property graphs", text: "Query relationships with GRAPH_TABLE or GQL over the tables you already have, plus built-in graph algorithms.", url: `${D}/data/graphs/` },
-  graphalgo: { title: "Graph algorithms", text: "PageRank, betweenness, Louvain, connected components and more, run in SQL.", url: `${D}/sql/graph-algorithms/` },
-  json: { title: "JSON", text: "A native JSON type with SQL/JSON paths and JSON_TABLE, indexed like any column.", url: `${D}/data/json/` },
-  xml: { title: "XML and XQuery", text: "SQL/XML with XQuery and XML Schema validation for documents that must follow a standard.", url: `${D}/data/xml/` },
-  spatial: { title: "Spatial data", text: "SQL/MM Spatial with geometries, R-tree indexes and coordinate systems.", url: `${D}/data/spatial/` },
-  topology: { title: "Topology", text: "Nodes, edges and faces kept as one planar graph. Edges never cross, so neighbouring areas share their borders exactly.", url: `${D}/sql/topology/` },
-  networks: { title: "Spatial networks", text: "Roads, pipes and cables as networks, with shortest routes in SQL.", url: `${D}/sql/spatial-networks/` },
-  linear: { title: "Linear referencing", text: "Locate events by distance along a line, like a kilometre post on a highway or a weld on a pipeline.", url: `${D}/sql/linear-referencing/` },
-  multidb: { title: "Many databases, one server", text: "Each tenant gets a database of its own, opened and closed while the rest keep serving.", url: `${D}/operator/databases/#several-databases-in-one-server-extension` },
-  limits: { title: "Limits per user", text: "Cap connections, statements and workers per user, and set a storage limit per database.", url: `${D}/operator/databases/#a-storage-limit` },
-  copies: { title: "Fast copies", text: "Copy a database kept in a store, as of a past point. Copies share files with the original, so a large database copies as fast as a small one and takes little space.", url: `${D}/operator/stores/#copies` },
-  stores: { title: "Stores", text: "Keep database files in a store, a directory or an object store a plug-in serves. A database far larger than its cache runs in it, and opens on another machine from the store alone.", url: `${D}/operator/stores/` },
-  embedded: { title: "Embedded or server", text: "Run Turborel inside your Rust program with no server, or as turboreld for many clients.", url: `${D}/client/embedding/` },
-  plugins: { title: "Plug-ins", text: "Add storage engines, index methods, data types and functions, each run as its own process, packaged and optionally signed.", url: `${D}/client/plugins/` },
-  routines: { title: "Stored procedures and triggers", text: "SQL/PSM procedures, functions and triggers, with a debugger to step through them.", url: `${D}/user/routines/` },
-  monitoring: { title: "Monitoring", text: "Live views of connections, statements, tables and indexes.", url: `${D}/operator/monitoring/` },
-  auditlog: { title: "Statement log", text: "Turn on a log of a user's statements. Each is kept whole, with its times, SQLSTATE and rows.", url: `${D}/operator/users/#a-users-log-of-statements` },
-  readonly: { title: "Read-only switch", text: "Freeze a database for audits or archives with one setting.", url: `${D}/operator/databases/#a-read-only-database` },
-  types: { title: "Rich types", text: "Arrays, multisets, row and structured types, UUIDs and large objects.", url: `${D}/sql/data-types/` },
-  drivers: { title: "Drivers for every stack", text: "Official drivers for JavaScript, Python, Go, Java, C#, C++, C, PHP and Ruby, and Rust built in.", url: "/ecosystem/" },
+  serializable: { ic: "sequence", title: "Serializable transactions", text: "Every isolation level from READ COMMITTED to SERIALIZABLE, on many threads at once, with savepoints and multi-version concurrency control.", url: `${D}/user/transactions/` },
+  recovery: { ic: "buoy", title: "Crash recovery", text: "A write-ahead log replays every committed change after a crash. Nothing committed is lost.", url: `${D}/operator/databases/#recovery-after-a-crash` },
+  exact: { ic: "scale", title: "Exact numbers", text: "Decimals of up to 38 digits and DECFLOAT, so money adds up to the cent with no floating point drift.", url: `${D}/sql/data-types/#numbers` },
+  history: { ic: "clock", title: "Tables that keep their history", text: "System-versioned tables keep every past version of a row. Ask what a table held at any past moment it kept.", url: `${D}/sql/queries/#reading-a-tables-history` },
+  apptime: { ic: "calendar", title: "Valid time", text: "Application-time tables record when a fact holds in the real world, so a policy, a price or a dosage has its own dates.", url: `${D}/sql/statements/create-table/#periods` },
+  encryption: { ic: "lock", title: "Encryption at rest", text: "Database files can be encrypted on disk with AES-256-GCM or ChaCha20-Poly1305, and compressed too.", url: `${D}/operator/encryption/` },
+  tls: { ic: "signal", title: "TLS 1.3, post-quantum ready", text: "Turn on TLS and connections use TLS 1.3, by default with a post-quantum key exchange. Replicas talk over mutual TLS.", url: `${D}/operator/network/` },
+  roles: { ic: "users", title: "Roles and privileges", text: "Standard GRANT and REVOKE on roles and users, with delegated admin, operator and backup roles.", url: `${D}/user/roles/` },
+  pitr: { ic: "marker", title: "Point-in-time recovery", text: "Online backups, and with the log archived, recovery to a chosen moment before a mistake.", url: `${D}/operator/backups/` },
+  replication: { ic: "replica", title: "Replication", text: "A replica group over mutual TLS. Move the primary on demand and seed new members from backups.", url: `${D}/operator/replication/` },
+  columnstore: { ic: "columns", title: "Row or column store", text: "Each table is kept in the row store, the default, or the column store for bulk reads. Both take every statement in the same transactions.", url: `${D}/user/indexes-and-engines/#storage-engines` },
+  parallel: { ic: "lanes", title: "Parallel analytics", text: "A cost-based optimizer and parallel, vectorized execution within one memory budget, spilling to disk past it.", url: `${D}/operator/settings/#parallel-queries` },
+  spreading: { ic: "fan", title: "Queries spread over replicas", text: "The parallel parts of a query can run across the members of a replica group.", url: `${D}/operator/spreading/` },
+  windows: { ic: "sigma", title: "Analytic SQL", text: "Window functions, grouping sets, recursive queries and row pattern recognition for sessions, funnels and trends.", url: `${D}/sql/queries/#window-functions` },
+  patterns: { ic: "wave", title: "Row pattern recognition", text: "MATCH_RECOGNIZE finds sequences in ordered rows, like a run of failed logins or a price that dips then climbs.", url: `${D}/sql/queries/#row-pattern-recognition` },
+  partitioning: { ic: "split", title: "Partitioned tables", text: "Split large tables by range, list or hash. Old partitions detach in one step.", url: `${D}/sql/partitioning/` },
+  fulltext: { ic: "textsearch", title: "Full-text search", text: "Word indexes in 43 languages, ranked results and collations up to the Unicode Collation Algorithm.", url: `${D}/data/fulltext/` },
+  vectors: { ic: "axes", title: "Vector search", text: "Dense and sparse vectors with DiskANN, HNSW and IVF indexes. Embedding models plug in to turn text into vectors inside SQL.", url: `${D}/data/vectors/` },
+  hybrid: { ic: "sparksearch", title: "Hybrid search", text: "Words and meaning in one ranked query, full-text and vector scores together.", url: `${D}/sql/hybrid-search/` },
+  graphs: { ic: "graph", title: "Property graphs", text: "Query relationships with GRAPH_TABLE or GQL over the tables you already have, plus built-in graph algorithms.", url: `${D}/data/graphs/` },
+  graphalgo: { ic: "rank", title: "Graph algorithms", text: "PageRank, betweenness, Louvain, connected components and more, run in SQL.", url: `${D}/sql/graph-algorithms/` },
+  json: { ic: "braces", title: "JSON", text: "A native JSON type with SQL/JSON paths and JSON_TABLE, indexed like any column.", url: `${D}/data/json/` },
+  xml: { ic: "code", title: "XML and XQuery", text: "SQL/XML with XQuery and XML Schema validation for documents that must follow a standard.", url: `${D}/data/xml/` },
+  spatial: { ic: "pin", title: "Spatial data", text: "SQL/MM Spatial with geometries, R-tree indexes and coordinate systems.", url: `${D}/data/spatial/` },
+  topology: { ic: "faces", title: "Topology", text: "Nodes, edges and faces kept as one planar graph. Edges never cross, so neighbouring areas share their borders exactly.", url: `${D}/sql/topology/` },
+  networks: { ic: "route", title: "Spatial networks", text: "Roads, pipes and cables as networks, with shortest routes in SQL.", url: `${D}/sql/spatial-networks/` },
+  linear: { ic: "ruler", title: "Linear referencing", text: "Locate events by distance along a line, like a kilometre post on a highway or a weld on a pipeline.", url: `${D}/sql/linear-referencing/` },
+  multidb: { ic: "building", title: "Many databases, one server", text: "Each tenant gets a database of its own, opened and closed while the rest keep serving.", url: `${D}/operator/databases/#several-databases-in-one-server-extension` },
+  limits: { ic: "gauge", title: "Limits per user", text: "Cap connections, statements and workers per user, and set a storage limit per database.", url: `${D}/operator/databases/#a-storage-limit` },
+  copies: { ic: "layers", title: "Fast copies", text: "Copy a database kept in a store, as of a past point. Copies share files with the original, so a large database copies as fast as a small one and takes little space.", url: `${D}/operator/stores/#copies` },
+  stores: { ic: "bucket", title: "Stores", text: "Keep database files in a store, a directory or an object store a plug-in serves. A database far larger than its cache runs in it, and opens on another machine from the store alone.", url: `${D}/operator/stores/` },
+  embedded: { ic: "chip", title: "Embedded or server", text: "Run Turborel inside your Rust program with no server, or as turboreld for many clients.", url: `${D}/client/embedding/` },
+  plugins: { ic: "puzzle", title: "Plug-ins", text: "Add storage engines, index methods, data types and functions, each run as its own process, packaged and optionally signed.", url: `${D}/client/plugins/` },
+  routines: { ic: "flow", title: "Stored procedures and triggers", text: "SQL/PSM procedures, functions and triggers, with a debugger to step through them.", url: `${D}/user/routines/` },
+  monitoring: { ic: "pulse", title: "Monitoring", text: "Live views of connections, statements, tables and indexes.", url: `${D}/operator/monitoring/` },
+  auditlog: { ic: "log", title: "Statement log", text: "Turn on a log of a user's statements. Each is kept whole, with its times, SQLSTATE and rows.", url: `${D}/operator/users/#a-users-log-of-statements` },
+  readonly: { ic: "snow", title: "Read-only switch", text: "Freeze a database for audits or archives with one setting.", url: `${D}/operator/databases/#a-read-only-database` },
+  types: { ic: "shapes", title: "Rich types", text: "Arrays, multisets, row and structured types, UUIDs and large objects.", url: `${D}/sql/data-types/` },
+  drivers: { ic: "plug", title: "Drivers for every stack", text: "Official drivers for JavaScript, Python, Go, Java, C#, C++, C, PHP and Ruby, and Rust built in.", url: "/ecosystem/" },
 };
 
 const pick = (...keys) => keys.map((k) => ({ key: k, ...F[k] }));
@@ -68,6 +73,7 @@ const list = [
       oltp: "Payments, transfers and account updates commit with serializable isolation.",
       olap: "Risk, reconciliation and regulatory reports run live, in parallel.",
     },
+    demo: {"tx": ["UPDATE ACCOUNTS SET BALANCE = BALANCE - 250.00\n WHERE ID = 'CA-0042';", "UPDATE ACCOUNTS SET BALANCE = BALANCE + 250.00\n WHERE ID = 'CA-0193';", "COMMIT;"], "q": "SELECT BRANCH, SUM(BALANCE) AS TOTAL\n  FROM ACCOUNTS\n GROUP BY BRANCH ORDER BY TOTAL DESC;", "cols": ["BRANCH", "TOTAL"], "rows": [["Toronto", "18204117.25"], ["Montreal", "9921340.10"], ["Calgary", "6113902.88"]]},
     uses: ["Core banking ledgers", "Payment processing", "Fraud detection", "Regulatory reporting", "Trading and positions"],
     faq: [
       { q: "Can Turborel store money without rounding errors?", a: "Yes. DECIMAL holds up to 38 exact digits and DECFLOAT follows decimal floating point, so sums and interest come out to the cent." },
@@ -89,6 +95,7 @@ const list = [
       oltp: "Carts, orders, payments and stock levels update in transactions that never oversell.",
       olap: "Sales by hour, basket analysis and stock forecasts stay current as orders come in.",
     },
+    demo: {"tx": ["UPDATE STOCK SET ON_HAND = ON_HAND - 2\n WHERE SKU = 'TEE-BLK-M' AND ON_HAND >= 2;", "INSERT INTO ORDERS (SKU, QTY, PLACED)\nVALUES ('TEE-BLK-M', 2, CURRENT_TIMESTAMP);", "COMMIT;"], "q": "SELECT SKU, SUM(QTY) AS SOLD\n  FROM ORDERS\n WHERE PLACED >= CURRENT_DATE\n GROUP BY SKU ORDER BY SOLD DESC\n FETCH FIRST 3 ROWS ONLY;", "cols": ["SKU", "SOLD"], "rows": [["TEE-BLK-M", "412"], ["CAP-RED", "287"], ["SOCK-3PK", "251"]]},
     uses: ["Product catalogs", "Shopping carts and checkout", "Inventory", "Product search and recommendations", "Sales analytics"],
     faq: [
       { q: "Does Turborel have product search built in?", a: "Yes. Full-text search covers 43 languages, and hybrid search ranks by words and meaning together, so you don't need a separate search engine." },
@@ -110,6 +117,7 @@ const list = [
       oltp: "Appointments, prescriptions and billing commit as transactions with every constraint checked.",
       olap: "Outcome studies and capacity planning run in parallel without exporting a record.",
     },
+    demo: {"tx": ["INSERT INTO APPOINTMENTS (PATIENT, CLINIC, STARTS)\nVALUES ('P-20931', 'Cardiology',\n        TIMESTAMP '2026-03-14 09:30:00');", "COMMIT;"], "q": "SELECT CLINIC, COUNT(*) AS BOOKED\n  FROM APPOINTMENTS\n WHERE STARTS >= CURRENT_DATE\n GROUP BY CLINIC ORDER BY BOOKED DESC;", "cols": ["CLINIC", "BOOKED"], "rows": [["Cardiology", "184"], ["Oncology", "152"], ["Orthopedics", "97"]]},
     uses: ["Electronic health records", "Scheduling and billing", "Clinical documents", "Research and trials", "Lab results"],
     faq: [
       { q: "Can Turborel store clinical documents?", a: "Yes. It has a native JSON type for JSON documents and SQL/XML with XML Schema validation for XML documents, both queryable in SQL." },
@@ -131,6 +139,7 @@ const list = [
       oltp: "Each tenant's app traffic runs in its own database with its own limits.",
       olap: "In-product dashboards and usage billing are current to the last write.",
     },
+    demo: {"tx": ["INSERT INTO EVENTS (TENANT, KIND, HAPPENED)\nVALUES ('acme', 'export', CURRENT_TIMESTAMP);", "COMMIT;"], "q": "SELECT KIND, COUNT(*) AS CALLS\n  FROM EVENTS\n WHERE TENANT = 'acme'\n   AND HAPPENED >= CURRENT_DATE\n GROUP BY KIND ORDER BY CALLS DESC;", "cols": ["KIND", "CALLS"], "rows": [["view", "18240"], ["edit", "3311"], ["export", "96"]]},
     uses: ["Multi-tenant applications", "In-product analytics", "Usage metering and billing", "Preview and test environments", "Developer platforms"],
     faq: [
       { q: "Can each customer have a separate database?", a: "Yes. One server holds many databases, each opened and closed while the rest keep serving, so tenants stay isolated." },
@@ -152,6 +161,7 @@ const list = [
       oltp: "Permits, registries and case files update as transactions.",
       olap: "Open data releases and statistics run in parallel.",
     },
+    demo: {"tx": ["UPDATE PERMITS\n   SET STATUS = 'approved', DECIDED = CURRENT_DATE\n WHERE ID = 'BP-2026-0412';", "COMMIT;"], "q": "SELECT DISTRICT, COUNT(*) AS APPROVED\n  FROM PERMITS\n WHERE STATUS = 'approved'\n GROUP BY DISTRICT ORDER BY APPROVED DESC;", "cols": ["DISTRICT", "APPROVED"], "rows": [["North", "1208"], ["Harbour", "944"], ["Old Town", "617"]]},
     uses: ["Registries and records", "Permits and licensing", "Land and parcels", "Open data", "Case management"],
     faq: [
       { q: "Is Turborel open source?", a: "Yes. The code is under the BSD-2-Clause Plus Patent License and runs on your own Linux, macOS or Windows machines." },
@@ -173,6 +183,7 @@ const list = [
       oltp: "Shipment scans, dispatches and status changes commit as they happen.",
       olap: "On-time rates, lane costs and depot loads come from partitioned shipment tables.",
     },
+    demo: {"tx": ["UPDATE SHIPMENTS\n   SET STATUS = 'out for delivery', DEPOT = 'YYZ-2'\n WHERE ID = 'SHP-77310';", "COMMIT;"], "q": "SELECT DEPOT, COUNT(*) AS OUT_NOW\n  FROM SHIPMENTS\n WHERE STATUS = 'out for delivery'\n GROUP BY DEPOT ORDER BY OUT_NOW DESC;", "cols": ["DEPOT", "OUT_NOW"], "rows": [["YYZ-2", "2318"], ["YUL-1", "1702"], ["YVR-3", "1145"]]},
     uses: ["Shipment tracking", "Fleet management", "Route planning", "Warehouse operations", "Delivery analytics"],
     faq: [
       { q: "Can Turborel plan routes?", a: "Yes. Spatial networks model roads as a network, with shortest routes queried in SQL." },
@@ -194,6 +205,7 @@ const list = [
       oltp: "Work orders, outages and asset changes commit as transactions.",
       olap: "Load forecasts and loss analysis run over partitioned meter tables.",
     },
+    demo: {"tx": ["INSERT INTO READINGS (METER, FEEDER, READ_AT, KWH)\nVALUES ('M-40112', 'F-17', CURRENT_TIMESTAMP, 1.84);", "COMMIT;"], "q": "SELECT FEEDER, SUM(KWH) AS LOAD\n  FROM READINGS\n WHERE READ_AT >= CURRENT_DATE\n GROUP BY FEEDER ORDER BY LOAD DESC\n FETCH FIRST 3 ROWS ONLY;", "cols": ["FEEDER", "LOAD"], "rows": [["F-17", "48211.40"], ["F-03", "41907.12"], ["F-22", "39554.86"]]},
     uses: ["Grid and pipeline networks", "Smart meter data", "Asset management", "Outage management", "Load forecasting"],
     faq: [
       { q: "Can Turborel trace what is downstream?", a: "Yes. Model the network as a property graph and follow it with GRAPH_TABLE, such as every customer downstream of a valve." },
@@ -215,6 +227,7 @@ const list = [
       oltp: "Subscriptions, rating and provisioning commit with full transactions.",
       olap: "Traffic and churn analysis run over partitioned usage tables.",
     },
+    demo: {"tx": ["INSERT INTO USAGE (SUBSCRIBER, CELL, MB, USED_AT)\nVALUES (4165550142, 'TOR-0417', 512,\n        CURRENT_TIMESTAMP);", "COMMIT;"], "q": "SELECT CELL, SUM(MB) AS TRAFFIC\n  FROM USAGE\n WHERE USED_AT >= CURRENT_DATE\n GROUP BY CELL ORDER BY TRAFFIC DESC\n FETCH FIRST 3 ROWS ONLY;", "cols": ["CELL", "TRAFFIC"], "rows": [["TOR-0417", "918204"], ["TOR-0102", "877316"], ["MTL-0233", "702951"]]},
     uses: ["Network inventory", "Usage rating and billing", "Fault impact analysis", "Coverage planning", "Churn analysis"],
     faq: [
       { q: "Can Turborel query a network as a graph?", a: "Yes. Define a property graph over your tables and query it with GRAPH_TABLE or GQL, with algorithms such as shortest paths." },
@@ -236,6 +249,7 @@ const list = [
       oltp: "Documents, chats and feedback are written in transactions, their embeddings with them.",
       olap: "Evaluation, usage and cost reports are current to the last call.",
     },
+    demo: {"tx": ["INSERT INTO CALLS (MODEL, TOKENS, COST, MADE)\nVALUES ('chat-large', 1830, 0.0274,\n        CURRENT_TIMESTAMP);", "COMMIT;"], "q": "SELECT MODEL, SUM(TOKENS) AS TOKENS,\n       SUM(COST) AS COST\n  FROM CALLS\n WHERE MADE >= CURRENT_DATE\n GROUP BY MODEL ORDER BY COST DESC;", "cols": ["MODEL", "TOKENS", "COST"], "rows": [["chat-large", "9120440", "136.8100"], ["embed-small", "48210093", "9.6400"], ["rerank", "1022871", "2.0500"]]},
     uses: ["Retrieval-augmented generation", "Semantic search", "Recommendations", "Agent memory", "Knowledge graphs"],
     faq: [
       { q: "Do I need a separate vector database?", a: "No. Turborel has a VECTOR type with nearest-neighbor indexes, so embeddings live beside the rows they describe and are filtered with ordinary SQL." },
@@ -257,6 +271,7 @@ const list = [
       oltp: "Enrolments, grades and timetables commit as transactions.",
       olap: "Progress, retention and research queries run in parallel.",
     },
+    demo: {"tx": ["UPDATE COURSES SET SEATS_LEFT = SEATS_LEFT - 1\n WHERE CODE = 'MATH-101' AND SEATS_LEFT > 0;", "INSERT INTO ENROLMENTS (STUDENT, COURSE, TERM)\nVALUES (20418, 'MATH-101', '2026F');", "COMMIT;"], "q": "SELECT COURSE, COUNT(*) AS ENROLLED\n  FROM ENROLMENTS\n WHERE TERM = '2026F'\n GROUP BY COURSE ORDER BY ENROLLED DESC\n FETCH FIRST 3 ROWS ONLY;", "cols": ["COURSE", "ENROLLED"], "rows": [["MATH-101", "612"], ["CHEM-110", "488"], ["HIST-205", "301"]]},
     uses: ["Student information systems", "Course enrolment", "Grades and transcripts", "Research datasets", "Teaching SQL"],
     faq: [
       { q: "Is Turborel free for schools and universities?", a: "Yes. It is open source under the BSD-2-Clause Plus Patent License and runs on Linux, macOS and Windows." },
@@ -278,6 +293,7 @@ const list = [
       oltp: "Work orders, batches and quality checks commit as transactions.",
       olap: "Yield, downtime and maintenance analysis run over partitioned sensor tables.",
     },
+    demo: {"tx": ["INSERT INTO CHECKS (BATCH, LINE, PASSED, CHECKED)\nVALUES ('B-9013', 'L2', FALSE, CURRENT_TIMESTAMP);", "COMMIT;"], "q": "SELECT LINE, COUNT(*) AS CHECKS,\n       SUM(CASE WHEN PASSED THEN 1 ELSE 0 END)\n         AS PASSED\n  FROM CHECKS\n WHERE CHECKED >= CURRENT_DATE\n GROUP BY LINE ORDER BY LINE;", "cols": ["LINE", "CHECKS", "PASSED"], "rows": [["L1", "4120", "4087"], ["L2", "3986", "3902"], ["L3", "4231", "4219"]]},
     uses: ["Sensor and machine data", "Production tracking", "Quality control", "Predictive maintenance", "Bills of materials"],
     faq: [
       { q: "Can Turborel run at the edge?", a: "Yes, on a Linux, macOS or Windows machine. Embed it as a library in a Rust program, with no server, and use the same SQL as in the plant." },
@@ -299,6 +315,7 @@ const list = [
       oltp: "Purchases, inventories and matches commit as transactions, so no item is lost or duplicated.",
       olap: "Engagement, retention and revenue reports run live.",
     },
+    demo: {"tx": ["UPDATE WALLETS SET COINS = COINS - 400\n WHERE PLAYER = 7712 AND COINS >= 400;", "INSERT INTO PURCHASES (PLAYER, ITEM, COINS, BOUGHT)\nVALUES (7712, 'skin-ember', 400, CURRENT_TIMESTAMP);", "COMMIT;"], "q": "SELECT ITEM, COUNT(*) AS SOLD\n  FROM PURCHASES\n WHERE BOUGHT >= CURRENT_DATE\n GROUP BY ITEM ORDER BY SOLD DESC\n FETCH FIRST 3 ROWS ONLY;", "cols": ["ITEM", "SOLD"], "rows": [["skin-ember", "9312"], ["pass-season", "4410"], ["emote-wave", "2876"]]},
     uses: ["Player accounts and inventories", "In-game economies", "Content catalogs", "Recommendations", "Event analytics"],
     faq: [
       { q: "Can an in-game economy stay consistent?", a: "Yes. Serializable transactions make each trade or purchase all or nothing, so items and currency are never duplicated." },

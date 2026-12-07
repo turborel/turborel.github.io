@@ -281,7 +281,8 @@ function load() {
             if (text.length > 40) description = truncate(text);
           }
         }
-        const html = md.renderer.render(tokens, md.options, env);
+        let html = md.renderer.render(tokens, md.options, env);
+        if (set.main && p.pagePath === set.base) html = volumeCards(html);
 
         // Breadcrumbs: the set's contents, then each enclosing volume.
         const crumbs = [{ label: `Turborel ${v.title} documentation`, url: target }];
@@ -421,6 +422,25 @@ function load() {
       ? "One entry per release line, newest first. Dev follows main."
       : "No releases yet, so the docs follow main. Each GitHub release adds a version here.",
   };
+}
+
+// On the docs' contents page, the table of volumes becomes cards, each with
+// a strip of gradient along its top, as on Stripe's docs home. The rows come
+// from the table itself, so the docs stay its source.
+function volumeCards(html) {
+  const at = html.indexOf('id="the-volumes"');
+  if (at < 0) return html;
+  const start = html.indexOf('<div class="table-wrap">', at);
+  const end = html.indexOf("</table></div>", start);
+  if (start < 0 || end < 0) return html;
+  const rows = [...html.slice(start, end).matchAll(/<tr>\s*<td><a href="([^"]+)">([^<]+)<\/a><\/td>\s*<td>([\s\S]*?)<\/td>\s*<td>([\s\S]*?)<\/td>\s*<\/tr>/g)];
+  if (!rows.length) return html;
+  const cards = rows.map(([, href, title, , what], i) => {
+    const name = title.replace(/^[IVX]+\.\s*/, "");
+    return `<li class="vc vc-${i % 4}">` +
+      `<div class="vc-tx"><h3><a href="${href}">${name}</a></h3><p>${what}</p></div></li>`;
+  });
+  return html.slice(0, start) + `<ul class="vol-cards">${cards.join("")}</ul>` + html.slice(end + "</table></div>".length);
 }
 
 export default load;
