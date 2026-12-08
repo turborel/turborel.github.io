@@ -10,8 +10,8 @@
   faq: [
     { q: "What is a relational database used for?", a: "A relational database keeps data in tables of rows and columns, linked by keys, and answers questions in SQL. It suits anything that must stay correct, like orders, accounts, records and inventories." },
     { q: "What are OLTP and OLAP?", a: "OLTP is online transaction processing, the many small reads and writes of an application. OLAP is online analytical processing, the large scans and aggregates of reports. Turborel does both on the same tables." },
-    { q: "Do I need a separate data warehouse?", a: "No. Turborel is HTAP. Reports run on the tables your application writes, live and in parallel. A table stays in the row store, the default, or moves to the column store for faster scans, and both take the same transactions. There is nothing to sync or copy." },
-    { q: "Is Turborel open source?", a: "Yes. Turborel is open source under the BSD-2-Clause Plus Patent License, and runs on Linux, macOS and Windows, embedded in a program or as a server." },
+    { q: "Do I need a separate data warehouse?", a: "No. Turborel is HTAP. Reports run on the tables your application writes, live and in parallel. A table stays in the row store, the default, or moves to the column store when it is read in bulk, and both take the same transactions, constraints and recovery. There is nothing to sync or copy." },
+    { q: "Is Turborel open source?", a: "Yes. Turborel is open source under the BSD-2-Clause Plus Patent License, and runs on Linux, macOS and Windows, embedded in a Rust program or as a server." },
   ],
   eleventyComputed: {
     jsonld: (data) => {
@@ -30,6 +30,9 @@
 ---
 {#- The industries, from src/_data/industries.js, each linking to its page. #}
 <main id="content" class="ind">
+  {#- full width behind the header, a slow wash of the brand's colours on a
+      band cut on a slant, drawn by the script at the foot #}
+  <div class="ind-sky" aria-hidden="true"><canvas></canvas></div>
   <header class="wrap ind-top">
     <h1>One database for every industry</h1>
     <p class="ind-lede">Turborel is an HTAP relational database. Pick an industry to see what it runs and which features matter.</p>
@@ -53,10 +56,14 @@
   <section class="ind-band" aria-labelledby="why">
     <div class="wrap ind-sec">
       <h2 id="why">Why one database</h2>
-      <div class="ind-mix three">
-        <div><h3>Transactions</h3><p>Serializable isolation, crash recovery and every constraint checked, on many threads.</p></div>
-        <div><h3>Analytics on the same tables</h3><p>Reports read the tables the application writes, live and in parallel. A table read in bulk can move to the column store and still take every write.</p></div>
-        <div><h3>Every kind of data</h3><p>Vectors, graphs, JSON, XML, spatial and full-text search, all in SQL.</p></div>
+      {#- what one database spares a team, each card over a band of fine
+          lines drawn by the script below. merge, many strands become one.
+          grow, upright strokes that rise from low to tall. guard, strands wound
+          round a closed core #}
+      <div class="ind-why">
+        <div><canvas class="why-art" data-art="merge" aria-hidden="true"></canvas><h3>Nothing to sync</h3><p>No separate warehouse, vector store, graph database or search engine. Every query reads the rows the application just wrote.</p></div>
+        <div><canvas class="why-art" data-art="grow" aria-hidden="true"></canvas><h3>From a laptop to a cluster</h3><p>Start embedded in a Rust program, then run a server, replicas or a cluster of log, page and compute nodes. The SQL stays the same.</p></div>
+        <div><canvas class="why-art" data-art="guard" aria-hidden="true"></canvas><h3>Ready for regulated work</h3><p>Encryption at rest, TLS 1.3 with post-quantum key exchange, roles and privileges, and a statement log per user.</p></div>
       </div>
     </div>
   </section>
@@ -71,3 +78,111 @@
     <p class="ind-credit">Photos from Unsplash, credited on each industry's page.</p>
   </section>
 </main>
+<script>
+// The header's sky. Large soft fields of the brand's colours drift slowly
+// across a band cut on a slant. Still when asked for less motion, paused
+// off screen, light or dark with the theme.
+(function () {
+  var box = document.querySelector(".ind-sky"), c = box && box.querySelector("canvas");
+  if (!c) return;
+  var ctx = c.getContext("2d"), w = 0, h = 0, d = 1, dark = false, on = true, raf = 0;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function size() {
+    var r = box.getBoundingClientRect(); d = Math.min(window.devicePixelRatio || 1, 2);
+    w = Math.round(r.width); h = Math.round(r.height); c.width = w * d; c.height = h * d;
+    dark = document.documentElement.getAttribute("data-theme") === "dark";
+  }
+  // the brand's colours. maroon, oxblood, ember, flame and cream, with the
+  // ribbon's wine and rose
+  var MAROON = [92, 40, 43], OXBLOOD = [42, 16, 18], EMBER = [228, 83, 47], FLAME = [240, 122, 78], CREAM = [241, 221, 210], WINE = [176, 56, 84], ROSE = [222, 80, 116];
+  function rgba(c, a) { return "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + a + ")"; }
+  function blob(x, y, r, col, a) { var g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, rgba(col, a)); g.addColorStop(1, rgba(col, 0)); ctx.fillStyle = g; ctx.fillRect(0, 0, w, h); }
+  // large soft fields, as [x, y, radius] in fractions of the band, a colour
+  // and its strength in dark and in light
+  var FIELDS = [
+    [0.08, 0.15, 0.5, MAROON, 0.95, 0.35],
+    [0.4, 0.4, 0.42, WINE, 0.55, 0.3],
+    [0.7, 0.05, 0.4, EMBER, 0.5, 0.32],
+    [0.92, 0.45, 0.38, FLAME, 0.4, 0.3],
+    [0.58, 0.85, 0.36, ROSE, 0.35, 0.25],
+    [0.28, 0.0, 0.3, CREAM, 0.12, 0.6],
+  ];
+  function frame(t) {
+    t = t / 1000;
+    ctx.setTransform(d, 0, 0, d, 0, 0); ctx.clearRect(0, 0, w, h);
+    // the band, cut on a slant at its foot
+    ctx.save(); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(w, 0); ctx.lineTo(w, h * 0.62); ctx.lineTo(0, h * 0.92); ctx.closePath(); ctx.clip();
+    ctx.fillStyle = dark ? rgba(OXBLOOD, 1) : "#FBF1EE"; ctx.fillRect(0, 0, w, h);
+    FIELDS.forEach(function (f, i) {
+      blob((f[0] + Math.sin(t * 0.08 + i * 2) * 0.07) * w, (f[1] + Math.cos(t * 0.06 + i) * 0.1) * h, Math.max(w, h) * f[2], f[3], dark ? f[4] : f[5]);
+    });
+    ctx.restore();
+  }
+  function loop(t) { frame(t); raf = on && !reduce ? requestAnimationFrame(loop) : 0; }
+  size(); frame(0);
+  if (!reduce) {
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { on = es[0].isIntersecting; if (on && !raf) raf = requestAnimationFrame(loop); }).observe(box);
+    raf = requestAnimationFrame(loop);
+  }
+  var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { size(); frame(performance.now()); }, 150); });
+  new MutationObserver(function () { size(); frame(performance.now()); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+})();
+
+// The art over each "Why one database" card, drawn again on resize and
+// when the theme changes. Fine faint lines, every fourth in the palette.
+(function () {
+  var arts = [].slice.call(document.querySelectorAll(".why-art"));
+  if (!arts.length) return;
+  var HOT = [[222, 80, 116], [240, 164, 58], [168, 228, 206], [176, 56, 84], [228, 160, 52], [228, 83, 47]];
+  function smooth(t) { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }
+  // each art maps a line's place (v, 0 to 1 across the bundle) and a step
+  // along it (u, 0 to 1) to a point
+  var ART = {
+    merge: function (v, u, w, h, i) {
+      var spread = (v - 0.5) * h * 1.3, k = smooth((u - 0.1) / 0.6);
+      var lane = (i % 5 - 2) * h * 0.16;
+      return [u * w, h * 0.52 + spread * (1 - k) * 0.5 + lane * (1 - k) + spread * k * 0.12 + Math.sin(u * 9 + i) * 3 * (1 - k)];
+    },
+    guard: function (v, u, w, h) {
+      var a = u * Math.PI * 2, r = h * (0.18 + v * 0.26), squash = 1.7;
+      return [w * 0.5 + Math.cos(a + v * 2.4) * r * squash, h * 0.5 + Math.sin(a + v * 2.4) * r * (0.9 + 0.2 * Math.sin(a * 3 + v * 6))];
+    },
+  };
+  function paint(c) {
+    var r = c.getBoundingClientRect(), w = Math.round(r.width), h = Math.round(r.height), d = Math.min(window.devicePixelRatio || 1, 2);
+    if (!w || !h) return;
+    c.width = w * d; c.height = h * d;
+    var ctx = c.getContext("2d"), dark = document.documentElement.getAttribute("data-theme") === "dark";
+    ctx.setTransform(d, 0, 0, d, 0, 0); ctx.clearRect(0, 0, w, h);
+    if (c.dataset.art === "grow") return rise(ctx, w, h, dark);
+    var f = ART[c.dataset.art], N = 42, base = dark ? [241, 221, 210] : [92, 40, 43], closed = c.dataset.art === "guard";
+    for (var i = 0; i < N; i++) {
+      var hot = i % 4 === 1, col = hot ? HOT[(i >> 2) % HOT.length] : base;
+      ctx.strokeStyle = "rgba(" + col[0] + "," + col[1] + "," + col[2] + "," + (hot ? (dark ? 0.85 : 0.75) : (dark ? 0.16 : 0.15)) + ")";
+      ctx.lineWidth = hot ? 1.1 : 0.7;
+      ctx.beginPath();
+      for (var s = 0, S = 160; s <= S; s++) {
+        var p = f((i + 0.5) / N, closed ? s / S : -0.04 + s / S * 1.08, w, h, i);
+        s ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]);
+      }
+      ctx.stroke();
+    }
+  }
+  // grow. fine upright strokes from the floor, low on the left and tall on
+  // the right along a soft S, every fourth in the palette
+  function rise(ctx, w, h, dark) {
+    var n = Math.round(w / 5), base = dark ? [241, 221, 210] : [92, 40, 43];
+    for (var i = 0; i < n; i++) {
+      var u = i / (n - 1), k = smooth((u - 0.1) / 0.8), hot = i % 4 === 1, col = hot ? HOT[(i >> 2) % HOT.length] : base;
+      var top = h * (0.86 - k * 0.72) + Math.sin(i * 0.9) * 3;
+      ctx.strokeStyle = "rgba(" + col[0] + "," + col[1] + "," + col[2] + "," + (hot ? (dark ? 0.85 : 0.75) : (dark ? 0.2 : 0.18)) + ")";
+      ctx.lineWidth = hot ? 1.1 : 0.7;
+      ctx.beginPath(); ctx.moveTo(i * w / n + 2, h); ctx.lineTo(i * w / n + 2, top); ctx.stroke();
+    }
+  }
+  function all() { arts.forEach(paint); }
+  all();
+  var t; window.addEventListener("resize", function () { clearTimeout(t); t = setTimeout(all, 150); });
+  new MutationObserver(all).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+})();
+</script>

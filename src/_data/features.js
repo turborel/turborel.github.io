@@ -5,22 +5,22 @@
 export default [
   {
     name: "Standard SQL",
-    text: "SQL-86 through SQL:2023 feature by feature, written from the standards’ own text.",
+    text: "SQL-86 through SQL:2023 feature by feature, written from the standards’ own text. Window functions, grouping sets, recursive queries and <code>MATCH_RECOGNIZE</code> included.",
     example: "SELECT NAME, RANK() OVER (ORDER BY SALARY DESC NULLS LAST) AS R\n  FROM STAFF ORDER BY R;",
   },
   {
     name: "Row or columnar",
-    text: "The row store, the default, for rows fetched by key and changed. The column store for tables read in bulk. Chosen per table, both take every statement in the same transactions, with MVCC, a write-ahead log and crash recovery, up to <code>SERIALIZABLE</code>.",
+    text: "The row store, the default, for rows fetched by key and changed. The column store for tables read in bulk. Chosen per table, both take every statement in one transaction, with MVCC, a write-ahead log and crash recovery, up to <code>SERIALIZABLE</code>.",
     example: "CREATE TABLE VISITS (ID INTEGER PRIMARY KEY, ROOM CHAR(4), MINUTES INTEGER)\n  USING COLUMNSTORE WITH (COLUMNSTORE.ORDER = 'ROOM');",
   },
   {
     name: "Parallel queries",
-    text: "Vectorized execution on every core, tables read in morsels by whichever thread is free. On a replica group, one query spreads across the members.",
+    text: "Vectorized execution on every core, tables read in morsels by whichever thread is free. On a replica group, one query spreads across the members. Big sorts and joins spill to disk, and <code>EXPLAIN ANALYZE</code> shows each step.",
     example: "SET EXECUTOR.SPREAD_MEMBERS = 2;",
   },
   {
     name: "Indexes",
-    text: "B-link trees, hash, R-trees, inverted and reachability indexes, each built in parallel. A cost-based planner picks the right one.",
+    text: "B-link trees and hash indexes, plus kinds of their own for spatial, text and graph data. A cost-based planner picks the right one.",
     example: "CREATE INDEX ZONES_BOUNDARY ON ZONES (BOUNDARY) USING RTREE;\nCREATE INDEX EMPLOYEES_NAME ON EMPLOYEES (NAME) USING HASH;",
   },
   {
@@ -30,7 +30,7 @@ export default [
   },
   {
     name: "Graphs",
-    text: "GQL, SQL/PGQ and openCypher in the same transactions as your tables. PageRank, Louvain, betweenness and more, on as many threads as you allow.",
+    text: "GQL, SQL/PGQ and openCypher, transactional alongside your tables. PageRank, Louvain, betweenness and more, on as many threads as you allow.",
     example: "SELECT * FROM GRAPH_TABLE (BANK\n  MATCH ANY SHORTEST (a WHERE a.owner = 'Scott')-[t]->+(b WHERE b.owner = 'Jay')\n  COLUMNS (SUM(t.amount) AS MOVED));",
   },
   {
@@ -52,11 +52,6 @@ export default [
     name: "Temporal tables",
     text: "Application time, system versioning or both. Ask what a row held at any moment with <code>FOR SYSTEM_TIME AS OF</code>.",
     example: "SELECT ITEM, PRICE FROM FARES FOR SYSTEM_TIME AS OF DATE '2000-01-01';",
-  },
-  {
-    name: "Analytics",
-    text: "Window functions, grouping sets, recursive queries and <code>MATCH_RECOGNIZE</code>. Big sorts and joins spill to disk, and <code>EXPLAIN ANALYZE</code> shows each step.",
-    example: "SELECT * FROM PRICES MATCH_RECOGNIZE (PARTITION BY TICKER ORDER BY D\n  MEASURES MATCH_NUMBER() AS N PATTERN (STRT DOWN+ UP+)\n  DEFINE DOWN AS PRICE < PREV(PRICE), UP AS PRICE > PREV(PRICE)) AS M;",
   },
   {
     name: "Stored logic",
