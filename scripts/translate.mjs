@@ -68,8 +68,8 @@ for (const file of walk(SITE)) {
   // as Eleventy wrote it, should this run twice on one build
   const html = fs.readFileSync(file, "utf8")
     .replace(/<link rel="alternate" hreflang="[^"]+" href="[^"]+">\n/g, "")
-    .replace(/<details class="lang" data-i18n-switch>/, '<details class="lang" data-i18n-switch hidden>')
-    .replace(/<ul class="lang-list" translate="no">[\s\S]*?<\/ul>/, '<ul class="lang-list" translate="no"></ul>');
+    .replace(/<details class="lang([^"]*)" data-i18n-switch>/g, '<details class="lang$1" data-i18n-switch hidden>')
+    .replace(/<ul class="lang-list" translate="no">[\s\S]*?<\/ul>/g, '<ul class="lang-list" translate="no"></ul>');
   const canon = (html.match(/<link rel="canonical" href="([^"]+)"/) || [])[1]?.replace(ORIGIN, "");
   const indexable = url !== "/404.html" && !/http-equiv="refresh"/i.test(html) && !/<meta name="robots" content="noindex/.test(html) && canon === url;
   pages.push({ file, url, html, canon, indexable, bytes: Buffer.byteLength(html) });
@@ -209,7 +209,7 @@ function switchList(canon, current) {
   }).join("")}</ul>`;
 }
 const SWITCH_EMPTY = '<ul class="lang-list" translate="no"></ul>';
-const SWITCH_HIDDEN = /<details class="lang" data-i18n-switch hidden(="")?>/;
+const SWITCH_HIDDEN = /<details class="lang([^"]*)" data-i18n-switch hidden(="")?>/g;
 
 function localize(href, code) {
   const m = href.match(/^(?:https:\/\/turborel\.com)?(\/(?!\/)[^?#]*)([?#].*)?$/);
@@ -245,7 +245,7 @@ for (const lang of live) {
   }
 }
 
-// English pages: the switcher and, on indexed pages, the alternates. Edited
+// English pages: the switchers (the header's and the footer's) and, on indexed pages, the alternates. Edited
 // as text, so their markup stays byte for byte as Eleventy wrote it.
 let touched = 0;
 if (live.length) {
@@ -253,7 +253,7 @@ if (live.length) {
     let html = p.html;
     const canon = p.canon && pages.some((q) => q.url === p.canon && q.indexable) ? p.canon : null;
     if (html.includes(SWITCH_EMPTY)) {
-      html = html.replace(SWITCH_HIDDEN, '<details class="lang" data-i18n-switch>').replace(SWITCH_EMPTY, switchList(canon || "/", "en"));
+      html = html.replace(SWITCH_HIDDEN, '<details class="lang$1" data-i18n-switch>').replaceAll(SWITCH_EMPTY, switchList(canon || "/", "en"));
     }
     if (p.indexable) html = html.replace("</head>", alternates(versions(p.url)) + "</head>");
     if (html !== p.html) { fs.writeFileSync(p.file, html); touched++; }

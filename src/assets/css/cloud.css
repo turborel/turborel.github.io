@@ -98,10 +98,10 @@
 
 /* ---- the language switcher (src/_includes/lang.njk): a globe beside the
    theme switch, opening the languages in two columns, each in its own name ---- */
-.lang { position: relative; order: 4; }
+.lang { position: relative; order: 4; display: flex; align-items: center; }
 .lang[hidden] { display: none; }
 .lang summary {
-  display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; margin: -6px 0;
+  display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; margin: 0;
   border-radius: var(--r-sm); color: #5A4D49; cursor: pointer; list-style: none;
 }
 .lang summary::-webkit-details-marker { display: none; }
@@ -123,8 +123,10 @@
 :where(:root[data-theme="dark"]) .lang-list a { color: #DCCFC8; }
 :where(:root[data-theme="dark"]) .lang-list a:hover { color: #fff; background: rgba(240, 122, 78, 0.12); }
 :where(:root[data-theme="dark"]) .lang-list a[aria-current] { color: #F07A4E; }
-/* the home page's bar: after Cloud, before the menu */
+/* the home page's bar: beside GitHub, before Cloud (and see home.html) */
 .bar .lang { order: 0; }
+/* on phones the bar has no room for it; the footer's switcher serves */
+@media (max-width: 520px) { .lang:not(.lang-foot) { display: none; } }
 @media (max-width: 520px) {
   .lang { position: static; }
   .lang summary { width: 32px; }

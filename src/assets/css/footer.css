@@ -59,6 +59,17 @@
 .tf-legal p { margin: 0; }
 .tf-legal a { color: var(--tf-muted); }
 .tf-legal a:hover { color: #fff; }
+/* the languages, at the end of the row: the globe and the word, the list
+   opening upward, dark as the footer is in both themes */
+.tf .lang-foot { order: 9; margin-left: auto; }
+.tf .lang-foot summary { width: auto; height: auto; gap: 8px; padding: 6px 12px; margin: -6px -12px; font-size: 12.5px; color: var(--tf-muted); }
+.tf .lang-foot summary svg { width: 15px; height: 15px; }
+.tf .lang-foot summary:hover, .tf .lang-foot[open] summary { color: #fff; background: rgba(241, 221, 210, 0.08); }
+.tf .lang-foot .lang-list { top: auto; bottom: calc(100% + 12px); right: -12px; background: #1A1112; }
+.tf .lang-foot .lang-list a { color: #DCCFC8; }
+.tf .lang-foot .lang-list a:hover { color: #fff; background: rgba(240, 122, 78, 0.12); }
+.tf .lang-foot .lang-list a[aria-current] { color: #F07A4E; }
+@media (max-width: 520px) { .tf .lang-foot { position: relative; } .tf .lang-foot .lang-list { left: auto; right: -12px; width: 300px; } }
 
 @media (max-width: 800px) {
   .tf { padding-top: 72px; }

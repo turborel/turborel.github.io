@@ -1,8 +1,9 @@
 {#- The footer on every page, the home page's too (styles in
     assets/css/footer.css). Dark in both themes: the newsletter on one line,
     the name pressed into the ground, the site's pages and accounts in
-    columns, then the copyright (on docs, with the licence) and any
-    footerNote. -#}
+    columns, then the copyright and trademark line (on docs, with the
+    licence), any
+    footerNote and the languages, once one is live. -#}
 <footer class="tf">
   <div class="tf-aur" aria-hidden="true"><i></i><i></i></div>
   <div class="tf-wrap">
@@ -21,11 +22,13 @@
     </div>
     <div class="tf-legal">
       {%- if page.url and page.url.startsWith("/docs/") %}
-      <p>&copy; {{ site.year }} {{ site.company }}. Licensed under the <a href="{{ site.github }}/blob/main/LICENSE">BSD-2-Clause Plus Patent License</a>.</p>
+      <p>&copy; {{ site.year }} {{ site.company }} Licensed under the <a href="{{ site.github }}/blob/main/LICENSE">BSD-2-Clause Plus Patent License</a>. The Turborel name and logos are <a href="/legal/terms/#trademarks">trademarks</a>.</p>
       {%- else %}
-      <p>&copy; {{ site.year }} {{ site.company }}</p>
+      <p>&copy; {{ site.year }} {{ site.company }} The Turborel name and logos are <a href="/legal/terms/#trademarks">trademarks</a>.</p>
       {%- endif %}
       {% if footerNote %}<p>{{ footerNote | safe }}</p>{% endif %}
+      {%- set langFoot = true %}
+      {% include "lang.njk" %}
     </div>
   </div>
 </footer>

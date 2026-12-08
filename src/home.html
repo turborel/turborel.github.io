@@ -79,6 +79,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .bar nav a { text-decoration: none; color: var(--muted); transition: color 0.3s; }
 .bar nav a:hover { color: var(--white); }
 .bar .cloud { order: 0; margin-left: 0; }
+/* the languages beside GitHub, the globe's own padding taken back so it
+   sits as far from GitHub as the links sit from each other */
+.bar .lang { order: 0; margin: 0 -9px 0 -13px; }
 /* menu: the phone menu button (_includes/menu.njk) */
 .menu-toggle { display: none; width: 40px; height: 36px; margin-right: -8px; padding: 0; align-items: center; justify-content: center; border: 0; background: none; color: var(--cream); cursor: pointer; }
 .menu-toggle .bars, .menu-toggle .bars::before, .menu-toggle .bars::after { display: block; width: 18px; height: 1.5px; background: currentColor; transition: transform 0.2s, background-color 0.2s; }
@@ -364,8 +367,8 @@ html:not(.js) .xp { display: none; }
   <div class="pad"><div class="wrap bar">
     <a class="brand" href="/" translate="no"><img src="/assets/turborel-mascot-white.svg" width="28" height="28" alt=""><b>TURBOREL</b></a>
     <nav class="site-nav" id="site-nav" aria-label="Site"><a href="/ecosystem/">Ecosystem</a><a href="/docs/">Docs</a><a href="/blog/">Blog</a><a class="nav-gh" href="{{ site.github }}" aria-label="GitHub" title="GitHub">{{ "github" | icon(19) | safe }}<span>GitHub</span></a></nav>
-    {% include "cloud.njk" %}
     {% include "lang.njk" %}
+    {% include "cloud.njk" %}
     {% include "menu.njk" %}
   </div></div>
 </header>
