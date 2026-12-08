@@ -139,11 +139,6 @@ html::-webkit-scrollbar-track { background: #140C0D; }
 ::-webkit-scrollbar-corner { background: transparent; }
 /* selected text: an ember wash, as on the other pages in dark */
 ::selection { background: rgba(228, 83, 47, 0.4); }
-.cap { position: absolute; left: 50%; bottom: 28px; z-index: 3; translate: -50% 0; display: block; width: 22px; height: 34px; border: 1.2px solid rgba(241, 221, 210, 0.38); border-radius: 11px; transition: border-color 0.3s; }
-@media (max-width: 800px) { .cap { display: none; } }
-.cap:hover { border-color: var(--cream); }
-.cap i { position: absolute; left: 50%; top: 7px; width: 2px; height: 6px; margin-left: -1px; border-radius: 1px; background: var(--ember); animation: wheel 2.2s cubic-bezier(.5, 0, .3, 1) infinite; }
-@keyframes wheel { 0% { opacity: 0; translate: 0 -2px; } 25% { opacity: 1; } 70% { opacity: 0; translate: 0 10px; } 100% { opacity: 0; translate: 0 10px; } }
 /* the strip under the cover, one column per kind of data */
 .strip { border-block: 1px solid var(--hair); background: rgba(241, 221, 210, 0.015); }
 .strip .wrap { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -333,7 +328,6 @@ html::-webkit-scrollbar-track { background: #140C0D; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { transition: none; }
-  .cap i { animation: none; }
   .js .reveal:not(.in) { opacity: 1; translate: none; }
 }
 
@@ -378,7 +372,6 @@ html:not(.js) .xp { display: none; }
   <div class="aur" aria-hidden="true"><i></i><i></i><i></i></div>
   <canvas id="wind" aria-hidden="true"></canvas>
   <canvas id="tint" aria-hidden="true"></canvas>
-  <a class="cap" href="#strip" aria-label="Scroll"><i></i></a>
   <div class="wrap inner">
     <h1 class="big reveal">Relational Is Back, and It Brought Everything You Need to Build</h1>
     <div class="row reveal">
