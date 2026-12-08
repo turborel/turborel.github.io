@@ -19,7 +19,7 @@ export default {
   cloud: {
     url: "https://cloud.turborel.com",
     live: false,
-    // early access, a call booked with the founder, offered under the sign-up
+    // early access, a call booked with us, offered under the sign-up
     call: "https://calendar.app.google/XgXqU3BeGzZXKTN5A",
   },
   // The project's accounts, shown as icons in every page's footer next to
@@ -43,7 +43,7 @@ export default {
   // themes; "" keeps it as it is). Without a url there's no hover colour.
   notice: {
     id: "cloud-early",
-    text: "Turborel Cloud early access is open to a few teams. Talk to the founder →",
+    text: "Turborel Cloud early access is open to a few teams. Talk to us →",
     url: "https://calendar.app.google/XgXqU3BeGzZXKTN5A",
     hover: "#FBE3DA", // pale ember
     hoverDark: "#3A1A17",
