@@ -31,8 +31,8 @@
 /* ---- the card, until Cloud opens: on hover and focus, or .open (tap) ---- */
 .cloud-card {
   position: absolute; top: calc(100% + 12px); right: -8px; z-index: 40; width: 440px; max-width: calc(100vw - 32px);
-  overflow: visible; border-radius: 14px; text-align: left; background: #FFFDF8; color: #24201F;
-  box-shadow: 0 0 0 1px rgba(46, 18, 20, 0.08), 0 24px 50px -16px rgba(20, 6, 8, 0.55);
+  overflow: visible; border-radius: var(--r-lg); text-align: left; background: #FFFDF8; color: #24201F;
+  box-shadow: var(--sh-float);
   opacity: 0; visibility: hidden; translate: 0 -4px; transition: opacity 0.18s, translate 0.18s, visibility 0s 0.18s;
 }
 .cloud-card::before { content: ""; position: absolute; top: -12px; left: 0; right: 0; height: 12px; } /* keeps hover across the gap */
@@ -44,13 +44,13 @@
    right corner and fading out before the words */
 .cloud-card { isolation: isolate; background: #FFFDFC; }
 .cloud-card::after { background: #FFFDFC; box-shadow: -1px -1px 0 rgba(46, 18, 20, 0.08); }
-.cc-art { position: absolute; z-index: -1; top: 0; left: 0; right: 0; width: 100%; height: 150px; border-radius: 14px 14px 0 0; pointer-events: none; -webkit-mask-image: linear-gradient(#000 45%, transparent); mask-image: linear-gradient(#000 45%, transparent); }
+.cc-art { position: absolute; z-index: -1; top: 0; left: 0; right: 0; width: 100%; height: 150px; border-radius: var(--r-lg) var(--r-lg) 0 0; pointer-events: none; -webkit-mask-image: linear-gradient(#000 45%, transparent); mask-image: linear-gradient(#000 45%, transparent); }
 .cc-head { position: relative; padding: 128px 24px 6px; }
 .cloud-card .cc-title { position: relative; margin: 0; font-size: 25px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; color: #2E1214; }
 .cloud-card .cc-lead { position: relative; margin: 8px 0 0; font-size: 14px; line-height: 1.45; color: #5A4D49; }
-.cc-body { position: relative; padding: 14px 24px 22px; }
-.cloud-card .cc-body p { margin: 0 0 10px; font-size: 13.5px; line-height: 1.55; color: #5A4D49; }
-.cloud-card .cc-body .cc-cta { margin-bottom: 12px; color: #2E1214; }
+.cc-body { position: relative; padding: 14px 24px 24px; }
+.cloud-card .cc-body p { margin: 0 0 12px; font-size: 13.5px; line-height: 1.55; color: #5A4D49; }
+.cloud-card .cc-body .cc-cta { margin: 20px 0 14px; padding-top: 18px; border-top: 1px solid rgba(46, 18, 20, 0.1); font-weight: 500; color: #2E1214; }
 /* the sign-up as one pill, as the site's search field, with the site's
    ember pill button inside it, arrow and all */
 .cloud-card .nl-form { position: relative; display: flex; align-items: center; gap: 6px; padding: 4px 4px 4px 16px; background: #fff; border: 1px solid #DCCFC6; border-radius: 999px; transition: border-color 0.2s, box-shadow 0.2s; }
@@ -67,12 +67,12 @@
 .cloud-card .nl-done { margin: 0; font-weight: 600; color: #C8431F; }
 
 /* the card in the dark theme, and always on the ink home page: the panels' ink */
-:where(:root[data-theme="dark"]) .cloud-card { background: #170C0E; color: #F1DDD2; box-shadow: 0 0 0 1px rgba(241, 221, 210, 0.1), 0 24px 50px -16px rgba(0, 0, 0, 0.75); }
+:where(:root[data-theme="dark"]) .cloud-card { background: #170C0E; color: #F1DDD2; box-shadow: var(--sh-float); }
 :where(:root[data-theme="dark"]) .cloud-card::after { background: #170C0E; box-shadow: -1px -1px 0 rgba(241, 221, 210, 0.1); }
 :where(:root[data-theme="dark"]) .cloud-card .cc-title { color: #fff; }
 :where(:root[data-theme="dark"]) .cloud-card .cc-lead { color: #CDBFB8; }
 :where(:root[data-theme="dark"]) .cloud-card .cc-body p { color: #BBA9A2; }
-:where(:root[data-theme="dark"]) .cloud-card .cc-body .cc-cta { color: #F1DDD2; }
+:where(:root[data-theme="dark"]) .cloud-card .cc-body .cc-cta { border-top-color: rgba(241, 221, 210, 0.12); color: #F1DDD2; }
 :where(:root[data-theme="dark"]) .cloud-card .nl-form { background: rgba(241, 221, 210, 0.05); border-color: rgba(241, 221, 210, 0.16); }
 :where(:root[data-theme="dark"]) .cloud-card input { color: #fff; }
 :where(:root[data-theme="dark"]) .cloud-card input::placeholder { color: #8A7873; }
@@ -102,7 +102,7 @@
 .lang[hidden] { display: none; }
 .lang summary {
   display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; margin: -6px 0;
-  border-radius: 8px; color: #5A4D49; cursor: pointer; list-style: none;
+  border-radius: var(--r-sm); color: #5A4D49; cursor: pointer; list-style: none;
 }
 .lang summary::-webkit-details-marker { display: none; }
 .lang summary:hover, .lang[open] summary { color: #2E1214; background: rgba(92, 40, 43, 0.07); }
@@ -111,15 +111,15 @@
   position: absolute; top: calc(100% + 14px); right: -8px; z-index: 40; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
   width: 380px; max-width: calc(100vw - 32px); max-height: min(70vh, 560px); overflow-y: auto; margin: 0; padding: 8px; list-style: none;
   font: 400 14px/1.3 "Work Sans", system-ui, sans-serif; text-align: left;
-  background: #FFFDF8; border-radius: 14px; box-shadow: 0 0 0 1px rgba(46, 18, 20, 0.08), 0 24px 50px -16px rgba(20, 6, 8, 0.45);
+  background: #FFFDF8; border-radius: var(--r-lg); box-shadow: var(--sh-float);
 }
-.lang-list a { display: block; padding: 9px 12px; border-radius: 8px; color: #3B302D; text-decoration: none; }
+.lang-list a { display: block; padding: 9px 12px; border-radius: var(--r-sm); color: #3B302D; text-decoration: none; }
 .lang-list a:hover { color: #2E1214; background: rgba(228, 83, 47, 0.08); text-decoration: none; }
 .lang-list a[aria-current] { color: #C8431F; font-weight: 600; }
 .lang-list a[dir="rtl"] { text-align: right; }
 :where(:root[data-theme="dark"]) .lang summary { color: #CDBFB8; }
 :where(:root[data-theme="dark"]) .lang summary:hover, :where(:root[data-theme="dark"]) .lang[open] summary { color: #fff; background: rgba(241, 221, 210, 0.08); }
-:where(:root[data-theme="dark"]) .lang-list { background: #1A1112; box-shadow: 0 0 0 1px rgba(241, 221, 210, 0.1), 0 24px 50px -16px rgba(0, 0, 0, 0.7); }
+:where(:root[data-theme="dark"]) .lang-list { background: #1A1112; box-shadow: var(--sh-float); }
 :where(:root[data-theme="dark"]) .lang-list a { color: #DCCFC8; }
 :where(:root[data-theme="dark"]) .lang-list a:hover { color: #fff; background: rgba(240, 122, 78, 0.12); }
 :where(:root[data-theme="dark"]) .lang-list a[aria-current] { color: #F07A4E; }

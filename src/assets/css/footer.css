@@ -23,18 +23,20 @@
 
 .tf-join { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 50px; align-items: end; padding-bottom: 12vh; border-bottom: 1px solid var(--tf-hair); }
 .tf-big { margin: 0; font-weight: 200; font-size: clamp(40px, 5vw, 86px); letter-spacing: -0.035em; line-height: 0.98; color: #fff; }
-.tf .nl-form { display: flex; flex-wrap: wrap; gap: 0; border-bottom: 1px solid rgba(241, 221, 210, 0.4); }
-.tf .nl-form.sent { border-color: transparent; }
-.tf .nl-form:focus-within { border-color: var(--tf-ember); }
+/* the sign-up as one pill, as in the Cloud card. the field on the footer's
+   ink, the site's ember button inside it */
+.tf .nl-form { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 6px 6px 6px 22px; background: rgba(241, 221, 210, 0.05); border: 1px solid rgba(241, 221, 210, 0.16); border-radius: 999px; transition: border-color 0.2s, box-shadow 0.2s; }
+.tf .nl-form.sent { padding: 0; background: none; border-color: transparent; }
+.tf .nl-form:focus-within { border-color: var(--tf-ember); box-shadow: 0 0 0 3px rgba(228, 83, 47, 0.22); }
 .tf .nl-form label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.tf .nl-form input { flex: 1; min-width: 0; padding: 16px 0; font: inherit; font-size: 18px; font-weight: 300; color: #fff; background: none; border: 0; border-radius: 0; }
+.tf .nl-form input { flex: 1; min-width: 0; padding: 12px 0; font: inherit; font-size: 17px; font-weight: 300; color: #fff; background: none; border: 0; border-radius: 0; }
 .tf .nl-form input::placeholder { color: var(--tf-faint); }
 .tf .nl-form input:focus { outline: none; }
-.tf .nl-form button { padding: 0 0 0 20px; font: inherit; font-size: 15px; color: #fff; background: none; border: 0; cursor: pointer; }
-.tf .nl-form button:hover { color: var(--tf-ember); }
-.tf .nl-form button span { display: inline-block; color: var(--tf-ember); transition: translate 0.25s; }
-.tf .nl-form button:hover span { translate: 4px 0; }
-.tf .nl-form button:focus-visible { outline: 2px solid var(--tf-ember); outline-offset: 4px; }
+.tf .nl-form button { display: inline-flex; align-items: center; gap: 6px; height: 46px; padding: 0 22px; font: inherit; font-size: 15px; font-weight: 500; color: #fff; background: var(--tf-ember); border: 0; border-radius: 999px; cursor: pointer; white-space: nowrap; transition: background 0.2s; }
+.tf .nl-form button:hover { background: #C9431F; }
+.tf .nl-form button span { display: inline-block; transition: translate 0.2s; }
+.tf .nl-form button:hover span { translate: 3px 0; }
+.tf .nl-form button:focus-visible { outline: 2px solid var(--tf-ember); outline-offset: 3px; }
 .tf .nl-done { flex-basis: 100%; margin: 0; padding: 16px 0; font-size: 17px; font-weight: 300; color: #fff; }
 
 .tf-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px; padding-block: 60px; }

@@ -33,10 +33,10 @@
   }
   .consent button:hover { border-color: #E4532F; color: #E4532F; }
   .consent button:focus-visible { outline: 2px solid #E4532F; outline-offset: 2px; }
-  @media (max-width: 640px) { .consent { right: 16px; flex-wrap: wrap; border-radius: 18px; padding: 14px 14px 12px 18px; } .consent .consent-actions { width: 100%; } .consent button { flex: 1; } }
+  @media (max-width: 640px) { .consent { right: 16px; flex-wrap: wrap; border-radius: var(--r-lg); padding: 14px 14px 12px 18px; } .consent .consent-actions { width: 100%; } .consent button { flex: 1; } }
   @media (prefers-reduced-motion: reduce) { .consent { transition: none; } }
   @media screen {
-    :where(:root[data-theme="dark"]) .consent { color: #E3D8D2; background: rgba(20, 12, 13, 0.92); box-shadow: 0 0 0 1px rgba(241, 221, 210, 0.12), 0 14px 34px rgba(0, 0, 0, 0.6); }
+    :where(:root[data-theme="dark"]) .consent { color: #E3D8D2; background: rgba(20, 12, 13, 0.92); box-shadow: var(--sh-float); }
     :where(:root[data-theme="dark"]) .consent a { color: #F07A4E; }
     :where(:root[data-theme="dark"]) .consent button { border-color: rgba(241, 221, 210, 0.25); background: transparent; color: #FFFFFF; }
     :where(:root[data-theme="dark"]) .consent button:hover { border-color: #E4532F; color: #F07A4E; }
