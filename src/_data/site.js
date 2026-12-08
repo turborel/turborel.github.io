@@ -19,6 +19,8 @@ export default {
   cloud: {
     url: "https://cloud.turborel.com",
     live: false,
+    // early access, a call booked with the founder, offered under the sign-up
+    call: "https://calendar.app.google/XgXqU3BeGzZXKTN5A",
   },
   // The project's accounts, shown as icons in every page's footer next to
   // GitHub. Leave "" to hide one.
@@ -40,11 +42,11 @@ export default {
   // hover / hoverDark colour it while the pointer is on it (light and dark
   // themes; "" keeps it as it is). Without a url there's no hover colour.
   notice: {
-    id: "star-repos",
-    text: "Like what we’re building? Give our repos a ⭐ on GitHub.",
-    url: "https://github.com/turborel",
-    hover: "#FCEFC4", // pale star yellow
-    hoverDark: "#3B3020",
+    id: "cloud-early",
+    text: "Turborel Cloud early access is open to a few teams. Talk to the founder →",
+    url: "https://calendar.app.google/XgXqU3BeGzZXKTN5A",
+    hover: "#FBE3DA", // pale ember
+    hoverDark: "#3A1A17",
   },
   // Google Analytics: loaded only after a reader accepts it in the consent
   // bar (src/_includes/consent.njk). "" drops it, and the bar with it.

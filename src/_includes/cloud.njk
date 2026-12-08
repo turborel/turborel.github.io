@@ -21,6 +21,9 @@
     <p class="cc-cta">Pay only while it runs. Join the newsletter and hear the day it opens.</p>
     {%- set nl = { id: "cloud-email", label: "Email address", show: false, button: 'Notify me <span aria-hidden="true">&rarr;</span>' } %}
     {% include "newsletter-form.njk" %}
+    {%- if site.cloud.call %}
+    <p class="cc-early">Want in early? <a href="{{ site.cloud.call }}" target="_blank" rel="noopener">Talk to the founder <span aria-hidden="true">&rarr;</span></a></p>
+    {%- endif %}
     </div>
   </div>
   {%- endif %}

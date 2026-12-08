@@ -64,6 +64,9 @@
 .cloud-card button[type="submit"]:focus-visible { outline: 2px solid #E4532F; outline-offset: 2px; }
 .cloud-card button[type="submit"] span { display: inline-block; transition: translate 0.2s; }
 .cloud-card button[type="submit"]:hover span { translate: 3px 0; }
+.cloud-card .cc-body .cc-early { margin: 14px 0 0; text-align: center; font-size: 13px; color: #7A6A65; }
+.cloud-card .cc-early a { color: #C8431F; font-weight: 500; text-decoration: none; }
+.cloud-card .cc-early a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .cloud-card .nl-done { margin: 0; font-weight: 600; color: #C8431F; }
 
 /* the card in the dark theme, and always on the ink home page: the panels' ink */
@@ -76,6 +79,8 @@
 :where(:root[data-theme="dark"]) .cloud-card .nl-form { background: rgba(241, 221, 210, 0.05); border-color: rgba(241, 221, 210, 0.16); }
 :where(:root[data-theme="dark"]) .cloud-card input { color: #fff; }
 :where(:root[data-theme="dark"]) .cloud-card input::placeholder { color: #8A7873; }
+:where(:root[data-theme="dark"]) .cloud-card .cc-body .cc-early { color: #9C8A84; }
+:where(:root[data-theme="dark"]) .cloud-card .cc-early a { color: #F07A4E; }
 :where(:root[data-theme="dark"]) .cloud-card .nl-done { color: #F07A4E; }
 
 /* sent: the fields go, the thanks stays */
